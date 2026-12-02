@@ -7,8 +7,8 @@ set -euo pipefail
 # (tests/scripts/dist/.dotfiles flood false positives).
 #
 # Ignore ONLY (not submitted to WordPress.org):
-#   plugin_updater_detected  — WenPai updater + Update URI
-#   trademarked_term         — "wp" in WPSlug / wpslug brand
+#   plugin_updater_detected  : WenPai updater + Update URI
+#   trademarked_term         : "wp" in WPSlug / wpslug brand
 #
 # Usage:
 #   bash scripts/plugin-check.sh [--path=<WP根>] [--zip=dist/foo.zip]

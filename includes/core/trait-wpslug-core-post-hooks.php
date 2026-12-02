@@ -10,7 +10,7 @@ trait WPSlug_Core_Post_Hooks_Trait {
             return $title;
         }
 
-        // Skip during admin menu registration — sanitize_title() is used to
+        // Skip during admin menu registration; sanitize_title() is used to
         // generate hook suffixes, not content slugs.  Stop-word removal would
         // mangle the suffix and break plugins that match it (e.g. AIOWPM).
         if (doing_action('admin_menu') || doing_action('network_admin_menu') || doing_action('user_admin_menu')) {

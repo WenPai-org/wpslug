@@ -38,25 +38,25 @@ Media conversion applies only to newly uploaded filenames. Bulk conversion is an
 * Changed: settings page renders 19 fields through the kit's render_field (selects, toggles, seo_max_words, stop_words_list, media_file_prefix), with the hand-written markup kept as fallback.
 * Changed: admin.js selects fields by name instead of id, so kit-generated ids do not break show/hide or Test API.
 * Added: schema labels for toggles and API credential fields.
-* Changed: zh_CN copy review — terms are 分类项, the separator is 连字符（-） (source string now "Hyphen (-)"), transliteration is consistently 转写 (外文转写), spaces between Chinese and Latin/digits, and the Tools page intro now says the preview is on that page.
+* Changed: zh_CN copy review: terms are 分类项, the separator is 连字符（-） (source string now "Hyphen (-)"), transliteration is consistently 转写 (外文转写), spaces between Chinese and Latin/digits, and the Tools page intro now says the preview is on that page.
 * Fixed: PHP test harness defines WPSLUG_PLUGIN_BASENAME and stubs WP_Query so the suite runs to completion.
 * Note: post type / taxonomy multichecks, per-post-type modes and API credential inputs stay hand-written (runtime choices; Test API button layout).
 
 = 1.3.1 =
 * Removed: leftover Yahnis Elsts plugin-update-checker and updatepulse-updater trees from the public repo; runtime stays WenPai updater (updates.wenpai.net).
 * Added: root LICENSE (GPLv2 or later) in repo and release zip.
-* Fixed: Plugin Check findings — remove production error_log/debug_backtrace, prefix admin template locals, unique-slug via get_posts, load_textdomain without load_plugin_textdomain.
-* Note: plugin_updater_detected and trademarked_term (wp in WPSlug) intentionally ignored — self-hosted via updates.wenpai.net; not submitted to WordPress.org; wp brand retained.
+* Fixed: Plugin Check findings: remove production error_log/debug_backtrace, prefix admin template locals, unique-slug via get_posts, load_textdomain without load_plugin_textdomain.
+* Note: plugin_updater_detected and trademarked_term (wp in WPSlug) intentionally ignored (self-hosted via updates.wenpai.net; not submitted to WordPress.org; wp brand retained).
 
 = 1.3.0 =
-* Added: wenpai-admin-ui 0.2.3 settings shell — overview / settings (simple|advanced) / tools; help is a header link, not a fourth tab.
-* Added: `wp slug` CLI — status, preview, convert [--dry-run] [--yes], doctor. Secrets print as set or empty.
+* Added: wenpai-admin-ui 0.2.3 settings shell: overview / settings (simple|advanced) / tools; help is a header link, not a fourth tab.
+* Added: `wp slug` CLI: status, preview, convert [--dry-run] [--yes], doctor. Secrets print as set or empty.
 * Changed: when conversion is off, hide mode / toggles / settings preview immediately (`.wpslug-when-on`), do not disable inputs.
 * Changed: preview keeps the source title visible; alias appears only with a result; success/fail color the whole frame.
 * Changed: simple conversion mode is a one-column `.field`; without XinSi the three cards are local pinyin / multi-language translation / transliteration.
 * Changed: admin font-weight 400; hierarchy from spacing.
 * Changed: narrow header help/feedback icon-only; 782px checkbox clip and full-width tabs.
-* Changed: help page follows WPSSS structure — quick start + details accordion.
+* Changed: help page follows WPSSS structure: quick start + details accordion.
 * Changed: overview pills use 已开启/未开启 and 已安装/未安装; brand mark is Lucide feather.
 * Changed: hide core update-nag on the shell; relocate third-party top notices into main content.
 * Changed: at ≤782px, select overflow is unlocked and touch uses the system menulist.
@@ -71,7 +71,7 @@ Media conversion applies only to newly uploaded filenames. Bulk conversion is an
 * Changed: trim conversion-mode and XinSi status copy.
 
 = 1.2.4 =
-* Changed: conversion mode labels — Local pinyin / Semantic pinyin (XinSi AI) / Multi-language translation / Transliteration.
+* Changed: conversion mode labels: Local pinyin / Semantic pinyin (XinSi AI) / Multi-language translation / Transliteration.
 * Changed: show WPMind as WenPai XinSi (WPMind) / 文派心思（WPMind）.
 * Fixed: per-post-type strategy table layout in Advanced settings.
 

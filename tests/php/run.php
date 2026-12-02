@@ -412,7 +412,7 @@ check(
     'passes stable wpslug_semantic_pinyin context to WPMind pinyin'
 );
 
-$admin_source = file_get_contents(WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-admin.php');
+$admin_source = implode("\n", array_map('file_get_contents', array_merge([WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-admin.php'], glob(WPSLUG_PLUGIN_DIR . 'includes/admin/*.php') ?: [])));
 check(strpos($admin_source, 'Received input data') === false, 'does not write API credentials to debug logs');
 check(substr_count($admin_source, 'current_user_can("manage_options")') >= 3, 'protects settings page and AJAX endpoints with manage_options');
 check(strpos($admin_source, 'https://wpcy.com/c/wpslug/') === false, 'does not link support to the missing community URL');
@@ -694,7 +694,7 @@ check(in_array('translate', $admin030->visibleSections(['conversion_mode' => 'pi
 check(in_array('translit', $admin030->visibleSections(['conversion_mode' => 'transliteration']), true), 'transliteration section shows in transliteration mode');
 
 $js030 = file_get_contents(WPSLUG_PLUGIN_DIR . 'assets/admin.js');
-$tpl030 = file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/page.php') . file_get_contents(WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-admin.php');
+$tpl030 = file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/page.php') . implode("\n", array_map('file_get_contents', array_merge([WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-admin.php'], glob(WPSLUG_PLUGIN_DIR . 'includes/admin/*.php') ?: [])));
 check(strpos($js030, 'initResetSettings') === false && strpos($js030, 'confirm(') === false, 'admin.js has no confirm() reset with hard-coded defaults');
 check(strpos($js030, 'wpslug-debug-checkboxes') === false && strpos($js030, 'wpslug-test-form-data') === false && strpos($js030, 'console.log') === false, 'admin.js has no debug buttons or console logging');
 check(strpos($js030, 'wpslug-when-on') === false && strpos($js030, 'initTranslationServiceToggle') === false && strpos($js030, 'initConversionModeToggle') === false, 'hand-written show/hide JS is gone (kit depends_on)');

@@ -283,7 +283,7 @@ def lint_kit(root: Path, vendored: bool = False) -> tuple[list[dict], int, int]:
     css_dir = root / "css"
     php_dir = root / "php"
     css_files = sorted(css_dir.glob("*.css")) if css_dir.is_dir() else []
-    php_files = sorted(php_dir.glob("*.php")) if php_dir.is_dir() else []
+    php_files = sorted(php_dir.rglob("*.php")) if php_dir.is_dir() else []
 
     banned_css = (
         (":root", "token on :root"),
@@ -320,6 +320,8 @@ def lint_kit(root: Path, vendored: bool = False) -> tuple[list[dict], int, int]:
     handle_ok = False
     class_guard = 0
     class_decl = 0
+    trait_guard = 0
+    trait_decl = 0
     for f in php_files:
         text = f.read_text(errors="replace")
         if "wenpai-admin-ui" in text and "STYLE_HANDLE" in text:
@@ -328,6 +330,10 @@ def lint_kit(root: Path, vendored: bool = False) -> tuple[list[dict], int, int]:
             class_decl += 1
             if "class_exists" in text:
                 class_guard += 1
+        if "trait Wenpai_Admin_" in text:
+            trait_decl += 1
+            if "trait_exists" in text:
+                trait_guard += 1
         if "function wenpai_admin_ui_register" in text and "function_exists" not in text:
             findings.append({"file": str(f), "kind": "PHP", "why": "register without function_exists"})
 
@@ -337,6 +343,14 @@ def lint_kit(root: Path, vendored: bool = False) -> tuple[list[dict], int, int]:
                 "file": str(php_dir),
                 "kind": "PHP",
                 "why": f"class_exists missing ({class_guard}/{class_decl})",
+            }
+        )
+    if trait_decl and trait_guard < trait_decl:
+        findings.append(
+            {
+                "file": str(php_dir),
+                "kind": "PHP",
+                "why": f"trait_exists missing ({trait_guard}/{trait_decl})",
             }
         )
     if php_files and not handle_ok:
@@ -486,7 +500,7 @@ def lint_plugin_pages(plugin_root: Path) -> tuple[list[dict], str | None]:
         kit_page = in_templates or ("wenpai-app" in text) or ("wenpai-main" in text)
         if (not skip_form) and kit_page and "form-table" in text:
             findings.append({"file": str(path), "kind": kind, "why": "kit page uses form-table"})
-        if "wpcy-app" in text:
+        if _re.search(r"\bwpcy-app\b", text):
             findings.append({"file": str(path), "kind": kind, "why": "product still uses wpcy-app"})
     return findings, None
 
@@ -525,6 +539,9 @@ def lint_plugin_rules(plugin_root):
         posix = path.as_posix()
         if "lib/wenpai-admin-ui" in posix or "/vendor/" in posix or "/node_modules/" in posix:
             continue
+        relative = path.relative_to(plugin_root)
+        if relative.parts and relative.parts[0] in {"tests", "docs", "prototypes", "dist", "build"}:
+            continue
         scanned_php += 1
         text = path.read_text(errors="replace")
         if "Wenpai_Admin_Shell::open" in text:
@@ -532,7 +549,7 @@ def lint_plugin_rules(plugin_root):
         for i, line in enumerate(text.splitlines(), 1):
             for rx, why in PLUGIN_RULES:
                 if rx.search(line):
-                    findings.append({"file": f"{path.relative_to(plugin_root)}:{i}", "kind": "RULE", "why": why})
+                    findings.append({"file": f"{relative}:{i}", "kind": "RULE", "why": why})
     if scanned_php > 0 and not used_shell:
         findings.append({"file": str(plugin_root), "kind": "RULE", "why": "plugin never calls Wenpai_Admin_Shell::open"})
     return findings
@@ -556,6 +573,8 @@ def iter_product_css(plugin_root: Path) -> list[Path]:
         if any(part in posix for part in THIRD_PARTY_CSS):
             continue
         relative = path.relative_to(plugin_root)
+        if relative.parts and relative.parts[0] in {"tests", "docs", "prototypes"}:
+            continue
         if any(part.startswith(".tmp") for part in relative.parts[:-1]):
             continue
         if path.name in NATIVE_EDITOR_FILES or NATIVE_EDITOR_DIRS.intersection(relative.parts[:-1]):
@@ -624,6 +643,16 @@ BANNED_COPY_SUBSTR = (
     "版本化责任",
     "本版不做",
     "不负责",
+    "killSwitch",
+    "Ed25519",
+    "keyId",
+    "example.com",
+    "example.org",
+    "dry_run",
+    "immutable_pkg",
+    "dynamic_css",
+    "Quorum",
+    "Vantages",
 )
 BANNED_COPY_RE = (
     (re.compile(r"插件不(?:切|下载|请求|上传|提供|支持|负责|做|改|承担|兼容)"), "capability disclaimer"),

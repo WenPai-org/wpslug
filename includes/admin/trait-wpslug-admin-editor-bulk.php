@@ -1,0 +1,248 @@
+<?php
+/**
+ * WPSlug Admin post meta box, editor preview AJAX, and bulk actions.
+ *
+ * @package WPSlug
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+trait WPSlug_Admin_Editor_Bulk_Trait
+{
+    public function addPostMetaBox()
+    {
+        global $post;
+
+        if (!$post || !current_user_can("edit_post", $post->ID)) {
+            return;
+        }
+
+        $options = $this->settings->getOptions();
+
+        if (
+            !$options["enable_conversion"] ||
+            !$this->settings->isPostTypeEnabled($post->post_type)
+        ) {
+            return;
+        }
+
+        $wpmind_ready =
+            function_exists("wpmind_is_available") && wpmind_is_available();
+        ?>
+        <div id="wpslug-editor-tools" class="misc-pub-section wpslug-editor-tools" data-post-id="<?php echo esc_attr(
+            (string) $post->ID
+        ); ?>">
+            <strong><?php esc_html_e("WPSlug 预览", "wpslug"); ?></strong>
+            <p class="description" style="margin: 6px 0 8px;">
+                <?php esc_html_e(
+                    "先预览，确认后再写入。不会在自动保存时静默覆盖。",
+                    "wpslug"
+                ); ?>
+                <?php if (!$wpmind_ready): ?>
+                    <?php esc_html_e(
+                        "未启用 WPMind 时将回退本地拼音。",
+                        "wpslug"
+                    ); ?>
+                <?php endif; ?>
+            </p>
+            <p class="wpslug-editor-actions" style="margin: 0 0 8px;">
+                <button type="button" class="button button-secondary wpslug-editor-seo">
+                    <?php esc_html_e("用 AI 生成", "wpslug"); ?>
+                </button>
+                <button type="button" class="button button-secondary wpslug-editor-pinyin">
+                    <?php esc_html_e("用语义拼音", "wpslug"); ?>
+                </button>
+            </p>
+            <p class="wpslug-editor-preview" hidden>
+                <span class="wpslug-editor-preview-label"><?php esc_html_e(
+                    "预览",
+                    "wpslug"
+                ); ?>:</span>
+                <code class="wpslug-editor-preview-value"></code>
+                <button type="button" class="button button-primary button-small wpslug-editor-apply">
+                    <?php esc_html_e("应用到固定链接", "wpslug"); ?>
+                </button>
+            </p>
+            <p class="wpslug-editor-status description" aria-live="polite"></p>
+            <label class="wpslug-disable-section" style="display:block;margin-top:8px;">
+                <input type="checkbox" name="wpslug_disable_conversion" value="1" style="margin-right: 5px;">
+                <?php esc_html_e(
+                    "Disable automatic slug conversion for this post",
+                    "wpslug"
+                ); ?>
+            </label>
+        </div>
+        <?php
+    }
+
+    /**
+     * Editor-side preview: generate a candidate slug without writing the post.
+     */
+    public function ajaxEditorPreview()
+    {
+        check_ajax_referer("wpslug_editor_nonce", "nonce");
+
+        $post_id = isset($_POST["post_id"]) ? absint($_POST["post_id"]) : 0;
+        $text = isset($_POST["text"])
+            ? sanitize_text_field(wp_unslash($_POST["text"]))
+            : "";
+        $feature = isset($_POST["feature"])
+            ? sanitize_key(wp_unslash($_POST["feature"]))
+            : "seo_slug";
+        $post_type = isset($_POST["post_type"])
+            ? sanitize_key(wp_unslash($_POST["post_type"]))
+            : "post";
+
+        if ($post_id > 0) {
+            if (!current_user_can("edit_post", $post_id)) {
+                wp_send_json_error(
+                    ["message" => __("无权编辑此文章。", "wpslug")],
+                    403
+                );
+            }
+            $post = get_post($post_id);
+            if ($post) {
+                $post_type = $post->post_type;
+            }
+        } elseif (!current_user_can("edit_posts")) {
+            wp_send_json_error(
+                ["message" => __("无权生成 slug 预览。", "wpslug")],
+                403
+            );
+        }
+
+        if ($text === "") {
+            wp_send_json_error([
+                "message" => __("请先填写标题。", "wpslug"),
+            ]);
+        }
+
+        if (!in_array($feature, ["seo_slug", "semantic_pinyin", "pinyin"], true)) {
+            $feature = "seo_slug";
+        }
+
+        $options = $this->settings->resolveOptionsForPostType($post_type);
+        $options = $this->settings->applyFeatureToOptions($options, $feature);
+
+        try {
+            $converted = $this->converter->convert($text, $options);
+            $optimized = $this->optimizer->optimize($converted, $options);
+            if ($optimized === "") {
+                wp_send_json_error([
+                    "message" => __(
+                        "生成失败，已可改用本地拼音或稍后重试。",
+                        "wpslug"
+                    ),
+                ]);
+            }
+
+            wp_send_json_success([
+                "slug" => $optimized,
+                "feature" => $feature,
+                "mode" => isset($options["conversion_mode"])
+                    ? $options["conversion_mode"]
+                    : "",
+            ]);
+        } catch (Exception $e) {
+            wp_send_json_error([
+                "message" => __(
+                    "生成失败，已可改用本地拼音或稍后重试。",
+                    "wpslug"
+                ),
+            ]);
+        }
+    }
+
+    public function addBulkAction($bulk_actions)
+    {
+        $options = $this->settings->getOptions();
+        if (!$options["enable_conversion"]) {
+            return $bulk_actions;
+        }
+
+        $modes = $this->settings->getConversionModes();
+        $action_text = sprintf(
+            /* translators: %s: active conversion mode label. */
+            __("Convert Slugs (%s)", "wpslug"),
+            $modes[$options["conversion_mode"]]
+        );
+        $bulk_actions["wpslug-convert"] = $action_text;
+        return $bulk_actions;
+    }
+
+    public function handleBulkAction($redirect_url, $action, $post_ids)
+    {
+        if ($action !== "wpslug-convert") {
+            return $redirect_url;
+        }
+
+        $options = $this->settings->getOptions();
+        $converted_count = 0;
+
+        foreach ($post_ids as $post_id) {
+            if (!current_user_can("edit_post", $post_id)) {
+                continue;
+            }
+
+            $post = get_post($post_id);
+            if (!$post || !$this->settings->isPostTypeEnabled($post->post_type)) {
+                continue;
+            }
+
+            $type_options = $this->settings->resolveOptionsForPostType(
+                $post->post_type
+            );
+            $new_slug = $this->converter->convert(
+                $post->post_title,
+                $type_options
+            );
+            $new_slug = $this->optimizer->optimize($new_slug, $type_options);
+
+            if (!empty($new_slug) && $new_slug !== $post->post_name) {
+                $unique_slug = $this->optimizer->generateUniqueSlug(
+                    $new_slug,
+                    $post->ID,
+                    $post->post_type
+                );
+                wp_update_post([
+                    "ID" => $post->ID,
+                    "post_name" => $unique_slug,
+                ]);
+                $converted_count++;
+            }
+        }
+
+        $redirect_url = add_query_arg(
+            "wpslug-converted",
+            $converted_count,
+            $redirect_url
+        );
+        return $redirect_url;
+    }
+
+    public function bulkActionNotice()
+    {
+        // The value is added by handleBulkAction after WordPress verifies the bulk-action nonce.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if (isset($_GET["wpslug-converted"])) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $count = absint($_GET["wpslug-converted"]);
+            $message = sprintf(
+                /* translators: %d: number of converted slugs. */
+                __("Successfully converted %d slug(s).", "wpslug"),
+                $count
+            );
+            $tip = __(
+                "Bulk Convert is an explicit migration: it rewrites selected posts now and may consume WPMind quota when AI modes are active.",
+                "wpslug"
+            );
+            printf(
+                '<div class="notice notice-success is-dismissible"><p>%s</p><p>%s</p></div>',
+                esc_html($message),
+                esc_html($tip)
+            );
+        }
+    }
+}

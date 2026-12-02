@@ -1,0 +1,395 @@
+<?php
+/**
+ * WPSlug Admin menu, notices, settings registration, and page rendering.
+ *
+ * @package WPSlug
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+trait WPSlug_Admin_Page_Trait
+{
+    public function handleReset()
+    {
+        if (!current_user_can("manage_options")) {
+            wp_die(esc_html__("You do not have sufficient permissions to access this page.", "wpslug"));
+        }
+        check_admin_referer("wpslug_reset");
+        if (empty($_POST["wpslug_reset_confirm"])) {
+            wp_safe_redirect(admin_url("options-general.php?page=wpslug&tab=tools&wpslug_notice=reset-confirm"));
+            exit;
+        }
+        delete_option("wpslug_options");
+        wp_safe_redirect(
+            admin_url(
+                "options-general.php?page=wpslug&tab=tools&settings-updated=true"
+            )
+        );
+        exit;
+    }
+
+
+    /**
+     * Plugins list: Settings before Deactivate.
+     *
+     * @param string[] $links Action links.
+     * @return string[]
+     */
+    public function actionLinks($links)
+    {
+        $url = admin_url("options-general.php?page=wpslug");
+        array_unshift(
+            $links,
+            '<a href="' . esc_url($url) . '">' . esc_html__("设置", "wpslug") . "</a>"
+        );
+        return $links;
+    }
+
+    /**
+     * Give the list table a slug so "View details" appears (Update URI plugins
+     * only get a slug after an update check lands in the transient).
+     *
+     * @param array<string, array<string, mixed>> $plugins Plugins.
+     * @return array<string, array<string, mixed>>
+     */
+    public function injectPluginSlug($plugins)
+    {
+        $file = WPSLUG_PLUGIN_BASENAME;
+        if (isset($plugins[$file]) && empty($plugins[$file]["slug"])) {
+            $plugins[$file]["slug"] = "wpslug";
+        }
+        return $plugins;
+    }
+
+    public function bodyClass($classes)
+    {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
+        if (isset($_GET["page"]) && "wpslug" === sanitize_key(wp_unslash($_GET["page"]))) {
+            $classes .= " wpslug-admin";
+        }
+        // phpcs:enable
+        return $classes;
+    }
+
+    public function addAdminMenu()
+    {
+        if (class_exists("Wenpai_Admin_Menu", false)) {
+            Wenpai_Admin_Menu::register([
+                "slug" => "wpslug",
+                "label" => __("Slug", "wpslug"),
+                "title" => __("WPSlug Settings", "wpslug"),
+                "render" => [$this, "displayAdminPage"],
+            ]);
+            return;
+        }
+        add_options_page(
+            __("WPSlug Settings", "wpslug"),
+            __("Slug", "wpslug"),
+            "manage_options",
+            "wpslug",
+            [$this, "displayAdminPage"]
+        );
+    }
+
+    public function registerSettings()
+    {
+        register_setting("wpslug_settings", "wpslug_options", [
+            "type" => "array",
+            "sanitize_callback" => [$this, "validateOptions"],
+            "default" => [],
+            "show_in_rest" => false,
+        ]);
+
+        add_filter("wp_redirect", [$this, "preventDefaultNotice"], 10, 2);
+
+        // Test Connection (kit field action on the key fields). admin_init runs
+        // on admin-ajax.php before wp_ajax_*; the kit checks the nonce
+        // (_wpnonce, action wpslug_test_api) and manage_options in handle_ajax().
+        $fw = $this->fw();
+        if ($fw) {
+            $fw->ajax_action("wpslug_test_api", [$this, "testApiAction"], ["capability" => "manage_options"]);
+        }
+    }
+
+    public function preventDefaultNotice($location, $status)
+    {
+        if (strpos($location, "page=wpslug") !== false) {
+            if (strpos($location, "settings-updated=true") !== false) {
+                return $location;
+            }
+        }
+        return $location;
+    }
+
+    public function showAdminNotices()
+    {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only admin status parameters.
+        if (isset($_GET["page"]) && "wpslug" === sanitize_key(wp_unslash($_GET["page"]))) {
+            if (isset($_GET["wpslug-error"])) {
+                $error_message = sanitize_text_field(wp_unslash($_GET["wpslug-error"]));
+                echo '<div class="notice notice-error is-dismissible"><p>' .
+                    esc_html($error_message) .
+                    "</p></div>";
+            }
+        }
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+        $quota = $this->settings->pullWpmindQuotaNotice();
+        if (is_array($quota)) {
+            $wpmind_url = admin_url("options-general.php?page=wpmind");
+            echo '<div class="notice notice-warning is-dismissible"><p>';
+            echo esc_html__(
+                "WPMind quota or budget was exceeded while generating a slug. WPSlug fell back to local pinyin so the save was not blocked.",
+                "wpslug"
+            );
+            echo " ";
+            printf(
+                /* translators: %s: WPMind settings URL. */
+                esc_html__(
+                    "Top up credits or switch to your own API key in %s.",
+                    "wpslug"
+                ),
+                '<a href="' . esc_url($wpmind_url) . '">' .
+                    esc_html__("WPMind settings", "wpslug") .
+                    "</a>"
+            );
+            echo "</p></div>";
+        }
+    }
+
+
+    /**
+     * The kit settings instance. The kit is vendored in lib/ and always loaded
+     * (the page shell needs it too), so there is no hand-written fallback.
+     *
+     * @return Wenpai_Admin_Settings|null
+     */
+    private function fw()
+    {
+        return $this->settings->getFramework();
+    }
+
+    /**
+     * Echo one framework field.
+     *
+     * @param string $id Field id.
+     */
+    private function field($id)
+    {
+        $fw = $this->fw();
+        if ($fw) {
+            $fw->render_field($id);
+        }
+    }
+
+    /**
+     * Data attributes that make a hand-written block follow a field (kit depends_on).
+     *
+     * @param array $depends_on Same shape as the schema key.
+     * @return string Leading space included, or ''.
+     */
+    private function dependsAttrs(array $depends_on)
+    {
+        $fw = $this->fw();
+        return $fw ? $fw->depends_on_attrs($depends_on) : "";
+    }
+
+    /**
+     * Same attributes as dependsAttrs(), as an array for Wenpai_Admin_UI attrs.
+     *
+     * @param array $depends_on Same shape as the schema key.
+     * @return array<string, string>
+     */
+    private function dependsAttrList(array $depends_on)
+    {
+        $attrs = [];
+        if (preg_match_all('/([a-zA-Z0-9-]+)="([^"]*)"/', $this->dependsAttrs($depends_on), $m, PREG_SET_ORDER)) {
+            foreach ($m as $pair) {
+                $attrs[$pair[1]] = html_entity_decode($pair[2], ENT_QUOTES);
+            }
+        }
+        return $attrs;
+    }
+
+    /**
+     * Simple-page row: title and description on the left, the kit switch on the right.
+     *
+     * @param string $id Toggle field id.
+     */
+    private function renderSwitchRow($id)
+    {
+        $fw = $this->fw();
+        if (!$fw) {
+            return;
+        }
+        $f = $fw->fields()[$id];
+        $rid = "wpslug-row-" . $id;
+        ob_start();
+        $fw->render_control($id, ["labelledby" => $rid . "-t", "describedby" => $rid . "-d"]);
+        $control = (string) ob_get_clean();
+        echo Wenpai_Admin_UI::row_html([
+            "title" => $f["label"],
+            "title_id" => $rid . "-t",
+            "desc" => $f["desc"],
+            "desc_id" => $rid . "-d",
+            "control_html" => $control,
+            "attrs" => $this->dependsAttrList((array) $f["depends_on"]),
+        ]);
+    }
+
+    private function renderPreviewCard()
+    {
+        ?>
+        <?php
+        echo Wenpai_Admin_UI::card_open_html([
+            "class" => "wpslug-preview",
+            "title" => __("Preview", "wpslug"),
+            "sub" => __("Test your conversion settings with live preview.", "wpslug"),
+            "icon" => "eye",
+            "state" => "accent",
+        ]);
+        ?>
+          <div class="wpslug-preview-fields">
+            <div class="field">
+              <label class="field-label" for="wpslug-preview-input"><?php esc_html_e("原文", "wpslug"); ?></label>
+              <div class="field-ctl"><input type="search" id="wpslug-preview-input" placeholder="<?php esc_attr_e("Enter text to preview conversion...", "wpslug"); ?>" autocomplete="off"></div>
+            </div>
+            <div class="field" id="wpslug-preview-result-row" hidden>
+              <div class="field-label" id="wpslug-preview-result-label"><?php esc_html_e("Slug", "wpslug"); ?></div>
+              <div class="field-ctl"><div class="preview-out" id="wpslug-preview-result" role="status" aria-live="polite" aria-labelledby="wpslug-preview-result-label"></div></div>
+            </div>
+          </div>
+          <p class="meta"><?php esc_html_e("不写进文章。输入后直接显示。", "wpslug"); ?></p>
+        </section>
+        <?php
+    }
+
+    public function displayAdminPage()
+    {
+        if (!current_user_can("manage_options")) {
+            wp_die(
+                esc_html__(
+                    "You do not have sufficient permissions to access this page.",
+                    "wpslug"
+                )
+            );
+        }
+
+        $options = $this->settings->getOptions();
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
+        $tab = isset($_GET["tab"]) ? sanitize_key(wp_unslash($_GET["tab"])) : "overview";
+        $mode = isset($_GET["mode"]) ? sanitize_key(wp_unslash($_GET["mode"])) : "simple";
+        // phpcs:enable
+        if (!in_array($tab, ["overview", "settings", "tools", "help"], true)) {
+            $tab = "overview";
+        }
+        if ($mode !== "advanced") {
+            $mode = "simple";
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin view parameter.
+        $section = isset($_GET["section"]) ? sanitize_key(wp_unslash($_GET["section"])) : "pinyin";
+        $adv_sections = array_intersect_key(
+            $this->settings->advancedSections(),
+            array_flip($this->visibleSections($options))
+        );
+        if (!isset($adv_sections[$section])) {
+            $section = "pinyin";
+        }
+        if (function_exists("wenpai_admin_ui_boot")) {
+            wenpai_admin_ui_boot();
+        }
+        $url = static function ($t, $extra = []) {
+            $args = array_merge(["page" => "wpslug", "tab" => $t], $extra);
+            return admin_url("options-general.php?" . http_build_query($args));
+        };
+        include WPSLUG_PLUGIN_DIR . "templates/admin/page.php";
+    }
+
+    /**
+     * Advanced sections shown for the saved settings. Decided on the server
+     * from saved values (no live switching): transliteration only when it is
+     * the global mode; translation when it is the global mode or a post type
+     * uses multi-language translation. Pinyin is the fallback of every mode,
+     * so it always shows. Fields of a section that is not shown are not in the
+     * form, and validateOptions() keeps their saved values.
+     *
+     * @param array $options Saved options.
+     * @return string[] Section ids.
+     */
+    public function visibleSections($options)
+    {
+        return $this->settings->visibleSections($options);
+    }
+
+    private function renderPinyinSettings($options)
+    {
+        $this->field("pinyin_format");
+        $this->field("pinyin_separator");
+        $this->field("preserve_english");
+        $this->field("preserve_numbers");
+    }
+
+    private function renderTransliterationSettings($options)
+    {
+        $this->field("transliteration_method");
+    }
+
+    /**
+     * Translation. Key fields follow translation_service through depends_on;
+     * Test Connection is a kit field action on google_api_key and
+     * baidu_secret_key; WPMind is the kit read-only status field.
+     */
+    private function renderTranslationSettings($options)
+    {
+        $this->field("translation_service");
+        $this->field("translation_source_lang");
+        $this->field("translation_target_lang");
+        ?>
+        <?php $this->field("google_api_key"); ?>
+        <div class="wpslug-api-actions"<?php echo $this->dependsAttrs(["field" => "translation_service", "value" => "google"]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+            <a href="https://cloud.google.com/translate/docs/setup" target="_blank" rel="noopener noreferrer"><?php esc_html_e("Get API Key", "wpslug"); ?><span class="screen-reader-text"><?php esc_html_e("(opens in a new tab)", "wpslug"); ?></span></a>
+        </div>
+        <?php $this->field("baidu_app_id"); ?>
+        <?php $this->field("baidu_secret_key"); ?>
+        <div class="wpslug-api-actions"<?php echo $this->dependsAttrs(["field" => "translation_service", "value" => "baidu"]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+            <a href="https://fanyi-api.baidu.com/doc/21" target="_blank" rel="noopener noreferrer"><?php esc_html_e("Get API Key", "wpslug"); ?><span class="screen-reader-text"><?php esc_html_e("(opens in a new tab)", "wpslug"); ?></span></a>
+        </div>
+        <?php $this->field("wpmind_status"); ?>
+        <?php
+    }
+
+    /**
+     * SEO. Disabled-with-reason linkage is kit depends_on (mode "disable")
+     * in the schema. conversion_mode is on the simple page, not here: the kit
+     * prints the condition's result against saved values (initial disabled
+     * state and data-wenpai-depends-saved), so no mirror control is needed.
+     */
+    private function renderSEOSettings($options)
+    {
+        $this->field("enable_seo_optimization");
+        $this->field("smart_punctuation");
+        $this->field("mixed_content_optimization");
+        $this->field("remove_stop_words");
+        $this->field("seo_max_words");
+        $this->field("stop_words_list");
+    }
+
+    private function renderMediaSettings($options)
+    {
+        $this->field("disable_file_convert");
+        $this->field("media_conversion_mode");
+        $this->field("media_file_prefix");
+        $this->field("preserve_media_extension");
+    }
+
+    private function renderAdvancedSettings($options)
+    {
+        $this->field("enabled_post_types");
+        $this->field("post_type_modes");
+        $this->field("enabled_taxonomies");
+        $this->field("show_slug_column");
+        $this->field("show_editor_panel");
+    }
+}

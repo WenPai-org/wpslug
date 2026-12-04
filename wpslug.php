@@ -13,6 +13,7 @@ Text Domain: wpslug
 Domain Path: /languages
 Update URI: https://updates.wenpai.net
 Requires at least: 6.0
+Tested up to: 7.2
 Requires PHP: 7.4
 */
 
@@ -101,6 +102,102 @@ class WPSlug
         $this->loadTextdomain();
         $this->core = new WPSlug_Core();
         new WPSlug_Updater( WPSLUG_PLUGIN_BASENAME, WPSLUG_VERSION );
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Cross-plugin WPMind ecosystem integration contract.
+        add_filter('wpmind_ecosystem_integrations', [$this, 'filterWpmindEcosystemIntegrations'], 10, 2);
+    }
+
+    /**
+     * Register WPSlug's active AI integration status with WPMind via the neutral filter contract.
+     *
+     * @param mixed $integrations Existing integration entries.
+     * @param mixed $by_caller    Optional per-caller request/token stats keyed by slug.
+     * @return array<int, array<string, mixed>>
+     */
+    public function filterWpmindEcosystemIntegrations($integrations, $by_caller = [])
+    {
+        if (!is_array($integrations)) {
+            $integrations = [];
+        }
+
+        $settings = $this->getSettings();
+        if ($settings === null && class_exists('WPSlug_Settings', false)) {
+            $settings = new WPSlug_Settings();
+        }
+        $opts = ($settings !== null && method_exists($settings, 'getOptions')) ? $settings->getOptions() : [];
+        if (!is_array($opts)) {
+            $opts = [];
+        }
+
+        $mode = (string) ($opts['conversion_mode'] ?? 'pinyin');
+        $service = (string) ($opts['translation_service'] ?? 'none');
+        $pt_modes = is_array($opts['post_type_modes'] ?? null) ? $opts['post_type_modes'] : [];
+        $ai_modes = ['semantic_pinyin', 'seo_slug', 'ai'];
+        $has_pt_ai = false;
+        foreach ($pt_modes as $pt_mode) {
+            if (in_array((string) $pt_mode, $ai_modes, true)) {
+                $has_pt_ai = true;
+                break;
+            }
+        }
+
+        $features = [];
+        if (in_array($mode, $ai_modes, true) || $has_pt_ai) {
+            $features[] = function_exists('__') ? __('语义拼音', 'wpslug') : '语义拼音';
+        }
+        if ('wpmind' === $service) {
+            $features[] = function_exists('__') ? __('AI 翻译', 'wpslug') : 'AI 翻译';
+        }
+
+        $stats = (is_array($by_caller) && isset($by_caller['wpslug']) && is_array($by_caller['wpslug']))
+            ? $by_caller['wpslug']
+            : ['requests' => 0, 'tokens' => 0];
+        $requests = (int) ($stats['requests'] ?? 0);
+        $tokens = (int) ($stats['tokens'] ?? 0);
+
+        if (empty($features) && $requests <= 0) {
+            $filtered = [];
+            foreach ($integrations as $item) {
+                if (is_array($item) && isset($item['slug']) && 'wpslug' === (string) $item['slug'] && empty($item['requests'])) {
+                    continue;
+                }
+                $filtered[] = $item;
+            }
+            return array_values($filtered);
+        }
+
+        $settings_url = '';
+        if (class_exists('Wenpai_Admin_Menu', false) && method_exists('Wenpai_Admin_Menu', 'url')) {
+            $settings_url = (string) Wenpai_Admin_Menu::url('wpslug');
+        } elseif (function_exists('admin_url')) {
+            $settings_url = (string) admin_url('options-general.php?page=wpslug');
+        }
+
+        $entry = [
+            'slug'         => 'wpslug',
+            'name'         => sprintf('%s（%s）', wpslug_brand_name(), wpslug_plugin_name()),
+            'desc'         => function_exists('__') ? __('文章、分类与媒体别名转换已接入文派心思，复用站点路由与预算。', 'wpslug') : '文章、分类与媒体别名转换已接入文派心思，复用站点路由与预算。',
+            'feature'      => !empty($features) ? implode(' / ', $features) : (function_exists('__') ? __('AI 别名转换', 'wpslug') : 'AI 别名转换'),
+            'icon'         => 'globe',
+            'version'      => defined('WPSLUG_VERSION') ? (string) WPSLUG_VERSION : '',
+            'settings_url' => $settings_url,
+            'requests'     => $requests,
+            'tokens'       => $tokens,
+            'active'       => true,
+        ];
+
+        $replaced = false;
+        foreach ($integrations as $idx => $item) {
+            if (is_array($item) && isset($item['slug']) && 'wpslug' === (string) $item['slug']) {
+                $integrations[$idx] = array_merge($item, $entry);
+                $replaced = true;
+                break;
+            }
+        }
+        if (!$replaced) {
+            $integrations[] = $entry;
+        }
+
+        return array_values($integrations);
     }
 
     private function checkRequirements()

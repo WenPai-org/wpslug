@@ -247,7 +247,9 @@ class WPSlug_Translator {
 
         // WPMind can return WP_Error when the provider is unavailable or rejects the request.
         if (is_wp_error($result)) {
-            (new WPSlug_Settings())->recordWpmindQuotaNotice($result);
+            if (empty($options['read_only'])) {
+                (new WPSlug_Settings())->recordWpmindQuotaNotice($result);
+            }
             if ($debug_mode) {
             }
             return $this->fallbackTranslate($text, $options);
@@ -262,8 +264,10 @@ class WPSlug_Translator {
             return $this->fallbackTranslate($text, $options);
         }
 
-        // 9. 缓存结果（7 天）
-        set_transient($cache_key, $slug, 7 * DAY_IN_SECONDS);
+        // 9. 缓存结果（7 天），纯内存预演时不写入数据库缓存
+        if (empty($options['read_only'])) {
+            set_transient($cache_key, $slug, 7 * DAY_IN_SECONDS);
+        }
 
         if ($debug_mode) {
         }

@@ -23,6 +23,7 @@ class WPSlug_Converter {
         }
 
         $mode = isset($options['conversion_mode']) ? $options['conversion_mode'] : 'pinyin';
+        $read_only = !empty($options['read_only']);
         $start_time = microtime(true);
         
         try {
@@ -43,19 +44,23 @@ class WPSlug_Converter {
                     $result = $this->convertPinyin($text, $options);
             }
             
-            $execution_time = microtime(true) - $start_time;
-            $this->settings->updateConversionStats($mode, true, $execution_time);
+            if (!$read_only) {
+                $execution_time = microtime(true) - $start_time;
+                $this->settings->updateConversionStats($mode, true, $execution_time);
+            }
             
             return $result;
             
         } catch (Exception $e) {
-            $execution_time = microtime(true) - $start_time;
-            $this->settings->updateConversionStats($mode, false, $execution_time);
-            $this->settings->logError('Conversion error in mode ' . $mode . ': ' . $e->getMessage(), array(
-                'text' => $text,
-                'mode' => $mode,
-                'options' => $options
-            ));
+            if (!$read_only) {
+                $execution_time = microtime(true) - $start_time;
+                $this->settings->updateConversionStats($mode, false, $execution_time);
+                $this->settings->logError('Conversion error in mode ' . $mode . ': ' . $e->getMessage(), array(
+                    'text' => $text,
+                    'mode' => $mode,
+                    'options' => $options
+                ));
+            }
             
             return $this->cleanBasicSlug($text, $options);
         }
@@ -69,7 +74,9 @@ class WPSlug_Converter {
                 return $this->cleanBasicSlug($text, $options);
             }
         } catch (Exception $e) {
-            $this->settings->logError('Pinyin conversion error: ' . $e->getMessage());
+            if (empty($options['read_only'])) {
+                $this->settings->logError('Pinyin conversion error: ' . $e->getMessage());
+            }
             return $this->cleanBasicSlug($text, $options);
         }
     }
@@ -111,7 +118,9 @@ class WPSlug_Converter {
 
             // 5. 处理结果
             if (is_wp_error($result)) {
-                $this->settings->recordWpmindQuotaNotice($result);
+                if (empty($options['read_only'])) {
+                    $this->settings->recordWpmindQuotaNotice($result);
+                }
                 if ($debug_mode) {
                 }
                 return $this->convertPinyin($text, $options);
@@ -132,7 +141,9 @@ class WPSlug_Converter {
             return $slug;
 
         } catch (Exception $e) {
-            $this->settings->logError('Semantic pinyin error: ' . $e->getMessage());
+            if (empty($options['read_only'])) {
+                $this->settings->logError('Semantic pinyin error: ' . $e->getMessage());
+            }
             return $this->convertPinyin($text, $options);
         }
     }
@@ -163,7 +174,9 @@ class WPSlug_Converter {
                 return $this->cleanBasicSlug($text, $options);
             }
         } catch (Exception $e) {
-            $this->settings->logError('Transliteration error: ' . $e->getMessage());
+            if (empty($options['read_only'])) {
+                $this->settings->logError('Transliteration error: ' . $e->getMessage());
+            }
             return $this->cleanBasicSlug($text, $options);
         }
     }
@@ -185,7 +198,9 @@ class WPSlug_Converter {
             
             return $this->translator->translate($text, $options);
         } catch (Exception $e) {
-            $this->settings->logError('Translation error: ' . $e->getMessage());
+            if (empty($options['read_only'])) {
+                $this->settings->logError('Translation error: ' . $e->getMessage());
+            }
             return $this->convertPinyin($text, $options);
         }
     }

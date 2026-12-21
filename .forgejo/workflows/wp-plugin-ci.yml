@@ -10,10 +10,14 @@ jobs:
   ci:
     if: github.repository != 'WenPai-org/ci-workflows'
     runs-on: linux-arm64
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PLUGIN_SLUG: wpslug
+      WENPAI_KIT_DIR: lib/wenpai-admin-ui
+      WENPAI_KIT_VERSION: '0.15.0'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
 
       - name: Public docs gate
         run: |
@@ -22,6 +26,80 @@ jobs:
       - name: PHP Parallel Lint
         run: |
           parallel-lint --exclude vendor --exclude node_modules .
+
+      - name: Kit vendor integrity & wenpai-admin-lint
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, os, re, subprocess, sys
+          from pathlib import Path
+
+          kit = Path(os.environ["WENPAI_KIT_DIR"])
+          want = os.environ.get("WENPAI_KIT_VERSION", "").strip()
+          bad = []
+          if not kit.is_dir():
+              print(f"::error::缺少 {kit}（请使用 wenpai-admin-ui/scripts/vendor-into-plugin.sh 同步）")
+              sys.exit(1)
+          ver = (kit / "VERSION").read_text(encoding="utf-8").strip() if (kit / "VERSION").is_file() else ""
+          if not re.fullmatch(r"\d+\.\d+\.\d+(\.\d+)?", ver):
+              bad.append(f"VERSION 格式异常: {ver!r}")
+          if want and ver != want:
+              bad.append(f"VERSION={ver}，期望 WENPAI_KIT_VERSION={want}")
+          need = [
+              "VERSION", "LICENSE", "VENDOR_MANIFEST.sha256", "php/load.php",
+              "php/class-wenpai-admin-loader.php", "php/class-wenpai-admin-shell.php",
+              "php/class-wenpai-admin-icons.php", "php/class-wenpai-admin-menu.php",
+              "css/wenpai-tokens.css", "css/wenpai-admin.css", "css/wenpai-admin-wp.css",
+              "js/wenpai-admin.js", "scripts/wenpai-admin-lint.py", "scripts/lib/__init__.py",
+          ]
+          bad += [f"缺少 {kit / n}" for n in need if not (kit / n).is_file()]
+          for d in ("php/traits", "scripts/lib/lint"):
+              if not (kit / d).is_dir():
+                  bad.append(f"缺少目录 {kit / d}")
+          for d in ("prototypes", "docs", "tokens", "tools", ".git"):
+              if (kit / d).exists():
+                  bad.append(f"禁止将 {kit / d} 带入插件副本")
+
+          manifest = kit / "VENDOR_MANIFEST.sha256"
+          if manifest.is_file():
+              checked = 0
+              for raw in manifest.read_text(encoding="utf-8", errors="replace").splitlines():
+                  line = raw.strip()
+                  if not line or line.startswith("#"):
+                      continue
+                  parts = line.split(None, 1)
+                  if len(parts) != 2:
+                      bad.append("VENDOR_MANIFEST.sha256 格式错误")
+                      break
+                  expected_sha, rel = parts[0], parts[1].lstrip("*")
+                  target = kit / rel
+                  checked += 1
+                  if not target.is_file():
+                      bad.append(f"VENDOR_MANIFEST 缺失文件: {rel}")
+                  elif hashlib.sha256(target.read_bytes()).hexdigest() != expected_sha:
+                      bad.append(f"VENDOR_MANIFEST SHA256 不一致: {rel}")
+              if checked == 0:
+                  bad.append("VENDOR_MANIFEST.sha256 为空")
+
+          files = subprocess.run(["git", "ls-files", "*.php"], capture_output=True, text=True, check=True).stdout.split()
+          for f in files:
+              if f.startswith(str(kit) + "/") or f.startswith("tests/") or "/vendor/" in f or f.startswith("vendor/"):
+                  continue
+              for idx, line in enumerate(Path(f).read_text(errors="replace").splitlines(), 1):
+                  if re.search(r"wenpai-admin-ui/php/class-", line):
+                      bad.append(f"{f}:{idx} 禁止直接 require kit 类文件，只允许 require php/load.php")
+          for item in bad:
+              print(f"::error::{item}")
+          print(f"kit {kit} VERSION={ver}" + ("" if bad else " (VENDOR_MANIFEST.sha256 ok)"))
+          sys.exit(1 if bad else 0)
+          PY
+          python3 lib/wenpai-admin-ui/scripts/wenpai-admin-lint.py --plugin-root . --strict | tee /tmp/wpslug-kit-lint.$$
+          if grep -q 'plugin_pages=SKIP' /tmp/wpslug-kit-lint.$$; then
+            echo "::error::wenpai-admin-lint 未扫描到任何插件后台模板"
+            rm -f /tmp/wpslug-kit-lint.$$
+            exit 1
+          fi
+          rm -f /tmp/wpslug-kit-lint.$$
 
       - name: Verify Node.js toolchain
         run: |
@@ -42,8 +120,41 @@ jobs:
       - name: PHPStan with WordPress stubs
         run: composer phpstan
 
-      - name: PHP behavior tests
-        run: npm run test:php
+      - name: PHP behavior & offline unit tests
+        run: |
+          set -euo pipefail
+          npm run test:php
+          php tests/php/test-m112-modularity.php
+          php tests/php/test-suite-integration.php
+          php tests/test-m166-modularity.php
+          php tests/unit-ecosystem-interop.php
+          php tests/unit-wpslug-abilities.php
+          php tests/unit-uninstall.php
+
+      - name: Candidate package gate (build-candidate.py)
+        run: |
+          set -euo pipefail
+          bash -n scripts/plugin-check.sh
+          python3 scripts/build-candidate.py --check
+          OUT_DIR="$(mktemp -d /tmp/wpslug-candidate.XXXXXX)"
+          STAGE_DIR="$(mktemp -d /tmp/wpslug-pcp.XXXXXX)"
+          trap 'rm -rf "${OUT_DIR}" "${STAGE_DIR}"' EXIT
+          OUT_ZIP="${OUT_DIR}/${PLUGIN_SLUG}-candidate.zip"
+          python3 scripts/build-candidate.py -o "${OUT_ZIP}"
+          FIRST_SHA="$(awk '{print $1}' "${OUT_ZIP}.sha256")"
+          python3 scripts/build-candidate.py -o "${OUT_ZIP}"
+          SECOND_SHA="$(awk '{print $1}' "${OUT_ZIP}.sha256")"
+          test "${FIRST_SHA}" = "${SECOND_SHA}"
+          ( cd "${OUT_DIR}" && sha256sum -c "$(basename "${OUT_ZIP}").sha256" )
+          unzip -t "${OUT_ZIP}" >/dev/null
+          unzip -q "${OUT_ZIP}" -d "${STAGE_DIR}"
+          test -f "${STAGE_DIR}/${PLUGIN_SLUG}/wpslug.php"
+          test -f "${STAGE_DIR}/${PLUGIN_SLUG}/uninstall.php"
+          if command -v wp >/dev/null 2>&1 && wp plugin is-installed plugin-check 2>/dev/null; then
+            bash scripts/plugin-check.sh --zip="${OUT_ZIP}"
+          else
+            echo "::notice::runner 未预装 WP-CLI + plugin-check，发版前由 scripts/plugin-check.sh 强制复核"
+          fi
 
       - name: Audit development dependencies
         run: npm audit --registry=https://registry.npmjs.org

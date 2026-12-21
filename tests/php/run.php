@@ -9,5 +9,6 @@ require __DIR__ . '/suites/bootstrap.php';
 require __DIR__ . '/suites/core-and-updater.php';
 require __DIR__ . '/suites/kit-settings-and-actions.php';
 require __DIR__ . '/suites/kit-tabs-and-editor.php';
+require __DIR__ . '/../unit-uninstall.php';
 
 echo "PASS: {$tests} assertions\n";

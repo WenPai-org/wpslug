@@ -83,13 +83,13 @@ final class WPSlug_Abilities
 
         $label = function_exists('wpslug_brand_name')
             ? wpslug_brand_name()
-            : __('文派素格', 'wpslug');
+            : __('文派别名', 'wpslug');
 
         wp_register_ability_category(
             self::CATEGORY_SLUG,
             array(
                 'label'       => $label,
-                'description' => __('文派素格（WPSlug）别名转换状态读取、纯内存别名预演与中文乱码别名批量修复工具。', 'wpslug'),
+                'description' => __('文派别名（WPSlug）别名转换状态读取、纯内存别名预演与中文乱码别名批量修复工具。', 'wpslug'),
             )
         );
     }

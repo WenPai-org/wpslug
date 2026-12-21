@@ -33,9 +33,9 @@ define("WPSLUG_PLUGIN_BASENAME", plugin_basename(__FILE__));
 require_once WPSLUG_PLUGIN_DIR . "lib/wenpai-admin-ui/php/load.php";
 
 function wpslug_brand_name() {
-    $name = apply_filters("wpslug_brand_name", "文派素格");
+    $name = apply_filters("wpslug_brand_name", "文派别名");
     $name = is_string($name) ? trim($name) : "";
-    return $name !== "" ? $name : "文派素格";
+    return $name !== "" ? $name : "文派别名";
 }
 
 function wpslug_plugin_name() {

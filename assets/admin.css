@@ -128,3 +128,9 @@ body.wenpai-ui-page .wenpai-app .wpslug-wpmind-s1 {
 body.wenpai-ui-page .wenpai-app .wpslug-affiliated-wrap {
     margin-top: var(--wenpai-space-5);
 }
+
+/* Keep kit button links inside rows and notices free of browser underlines. */
+body.wenpai-ui-page .wenpai-app .simple-row .r a.btn,
+body.wenpai-ui-page .wenpai-app .notice a.btn {
+    text-decoration: none;
+}

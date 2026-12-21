@@ -12,7 +12,7 @@ jobs:
     runs-on: linux-arm64
     steps:
       - name: Checkout
-        uses: https://github.com/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@v4
 
 
       - name: Public docs gate
@@ -53,8 +53,19 @@ jobs:
           set -euo pipefail
           ASSET_DIR=$(mktemp -d /tmp/wpslug-wp-env.XXXXXX)
           CORE_DIR="${ASSET_DIR}/wordpress-core"
-          git clone --quiet --depth=1 --branch 7.0.3 \
-            https://github.com/WordPress/WordPress.git "${CORE_DIR}"
+          for attempt in 1 2 3; do
+            rm -rf "${CORE_DIR}"
+            if git clone --quiet --depth=1 --branch 7.0.3 \
+              https://feicode.com/WordPress/WordPress.git "${CORE_DIR}"; then
+              break
+            fi
+            rm -rf "${CORE_DIR}"
+            if git clone --quiet --depth=1 --branch 7.0.3 \
+              https://github.com/WordPress/WordPress.git "${CORE_DIR}"; then
+              break
+            fi
+            sleep 5
+          done
           test "$(git -C "${CORE_DIR}" rev-parse HEAD)" = "9a094f4669547cea86ca354d1fb4d9fd9961028c"
           grep -Fq "\$wp_version = '7.0.3';" "${CORE_DIR}/wp-includes/version.php"
           jq --arg core "${CORE_DIR}" --arg plugin "${PWD}" \

@@ -86,7 +86,6 @@ class WPSlug
         add_action("plugins_loaded", [$this, "loadPlugin"]);
         register_activation_hook(__FILE__, [$this, "activate"]);
         register_deactivation_hook(__FILE__, [$this, "deactivate"]);
-        register_uninstall_hook(__FILE__, ["WPSlug", "uninstall"]);
         
         add_action('init', [$this, 'initLanguages']);
         add_action('wp_loaded', [$this, 'initLanguages'], 999);
@@ -377,6 +376,10 @@ class WPSlug
         $settings->uninstall();
 
         delete_option('wpslug_activation_redirect');
+        if (function_exists('delete_transient')) {
+            delete_transient('wpslug_admin_tab');
+            delete_transient('wpslug_wpmind_quota_notice');
+        }
     }
 
     public function getCore()

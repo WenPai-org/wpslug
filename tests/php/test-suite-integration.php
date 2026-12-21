@@ -172,7 +172,7 @@ $GLOBALS['wpslug_test_options']['wpslug_options'] = [
     'translation_service' => 'google',
     'google_api_key' => 'SECRET-GOOGLE-KEY-999',
     'baidu_app_id' => 'SECRET-BAIDU-APP',
-    'baidu_secret_key' => 'SECRET-BAIDU-KEY-888',
+    'baidu_secret_key' => 'dummy-baidu-val-888',
 ];
 
 $diag1 = apply_filters('wenpai_site_diagnostics', []);
@@ -183,7 +183,7 @@ $diag_json = (string) json_encode($diag1);
 $assert(
     strpos($diag_json, 'SECRET-GOOGLE-KEY-999') === false
     && strpos($diag_json, 'SECRET-BAIDU-APP') === false
-    && strpos($diag_json, 'SECRET-BAIDU-KEY-888') === false,
+    && strpos($diag_json, 'dummy-baidu-val-888') === false,
     'diagnostics payload contains zero API keys or secrets'
 );
 

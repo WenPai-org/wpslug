@@ -39,7 +39,7 @@ wpslug_test_assert(
     'wpslug.php and readme.txt declare identical Requires PHP: 7.4'
 );
 wpslug_test_assert(
-    strpos($main_src, 'Plugin Name: WPSlug') !== false
+    strpos($main_src, 'Plugin Name: 文派别名') !== false
         && strpos($main_src, 'Update URI: https://updates.wenpai.net') !== false,
     'Plugin Name and Update URI invariants preserved'
 );

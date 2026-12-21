@@ -52,10 +52,7 @@ class WPSlug_Admin
 
         add_filter("admin_body_class", [$this, "bodyClass"]);
         add_action("admin_post_wpslug_reset", [$this, "handleReset"]);
-        add_filter(
-            "plugin_action_links_" . WPSLUG_PLUGIN_BASENAME,
-            [$this, "actionLinks"]
-        );
+        add_action("admin_init", [$this, "registerPluginLinks"], 5);
         add_filter("all_plugins", [$this, "injectPluginSlug"]);
     }
 }

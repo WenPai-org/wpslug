@@ -136,7 +136,7 @@ $expected_methods = [
     'WPSlug_Admin' => [
         '__construct',
         'handleReset',
-        'actionLinks',
+        'registerPluginLinks',
         'injectPluginSlug',
         'bodyClass',
         'addAdminMenu',

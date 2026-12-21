@@ -42,6 +42,7 @@ function __($text, $domain = null) { return $text; }
 function sanitize_text_field($value) { return is_scalar($value) ? trim((string) $value) : ''; }
 function sanitize_textarea_field($value) { return sanitize_text_field($value); }
 function sanitize_key($value) { return strtolower(preg_replace('/[^a-z0-9_\-]/i', '', (string) $value)); }
+function sanitize_html_class($class, $fallback = '') { $sanitized = preg_replace('/[^A-Za-z0-9_-]/', '', (string) $class); return '' !== $sanitized ? $sanitized : $fallback; }
 function get_post_types($args = []) { return ['post', 'page', 'product']; }
 function get_taxonomies($args = []) { return ['category', 'post_tag', 'product_cat']; }
 function get_post($id) { return $GLOBALS['wpslug_posts'][$id] ?? null; }
@@ -810,7 +811,7 @@ $saved030 = $admin030->validateOptions([]);
 check(array_keys($saved030) === array_keys((new WPSlug_Settings())->getDefaults()) && !array_key_exists('wpmind_status', $saved030), 'stored option keys are exactly the 1.3.x defaults (status field not stored)');
 
 $page_src = file_get_contents(__DIR__ . '/../../templates/admin/page.php');
-check(strpos($page_src, '"Save Changes"') === false && substr_count($page_src, '"Save Settings"') === 2, 'every settings tab saves with Save Settings');
+check(strpos($page_src, '"Save Changes"') === false && substr_count($page_src, '"保存设置"') === 2, 'every settings tab saves with 保存设置');
 check(strpos($page_src, '把本插件的设置恢复为默认值，不可撤销。') !== false, 'reset card subtitle says what is reset');
 check(strpos($fields['enabled_post_types']['desc'], 'If none are selected') !== false && strpos($fields['enabled_taxonomies']['desc'], 'If none are selected') !== false, 'post type and taxonomy hints say what none selected means');
 

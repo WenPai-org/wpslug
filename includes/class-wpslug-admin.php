@@ -17,6 +17,7 @@ class WPSlug_Admin
     private $settings;
     private $converter;
     private $optimizer;
+    private $page_hook = "";
 
     public function __construct()
     {

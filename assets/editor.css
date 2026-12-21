@@ -1,6 +1,23 @@
 /* Classic submit box + block sidebar: thin WP-style chrome */
+.wpslug-editor-tools .wpslug-editor-desc {
+  margin: 6px 0 8px;
+}
+
+.wpslug-editor-tools .wpslug-editor-actions {
+  margin: 0 0 8px;
+}
+
 .wpslug-editor-tools .wpslug-editor-actions .button {
   margin: 0 4px 4px 0;
+}
+
+.wpslug-editor-tools .wpslug-disable-section {
+  display: block;
+  margin-top: 8px;
+}
+
+.wpslug-editor-tools .wpslug-disable-section input[type="checkbox"] {
+  margin-right: 5px;
 }
 
 .wpslug-editor-tools .wpslug-editor-preview {

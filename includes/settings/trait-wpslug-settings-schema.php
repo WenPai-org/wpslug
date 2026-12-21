@@ -331,7 +331,17 @@ trait WPSlug_Settings_Schema_Trait
      */
     public function getWpmindStatus()
     {
-        if (function_exists("wpmind_is_available") && wpmind_is_available()) {
+        $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_available()
+            : (function_exists("wpmind_is_available") && wpmind_is_available());
+        $wpmind_installed = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_installed_active()
+            : (defined("WPMIND_VERSION") || class_exists("\\WPMind\\WPMind", false) || class_exists("\\WPMind\\Plugin", false));
+        $wpmind_url = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::wpmind_settings_url()
+            : (function_exists("admin_url") ? admin_url("options-general.php?page=wpmind") : "options-general.php?page=wpmind");
+
+        if ($wpmind_ready) {
             return [
                 "level" => "ok",
                 "text" => __("Active", "wpslug"),
@@ -340,24 +350,45 @@ trait WPSlug_Settings_Schema_Trait
                     __("Top up and manage keys in WenPai XinSi. This page does not sell credits.", "wpslug"),
                 ],
                 "link" => [
-                    "url" => function_exists("admin_url") ? admin_url("options-general.php?page=wpmind") : "options-general.php?page=wpmind",
+                    "url" => $wpmind_url,
                     "label" => __("XinSi settings", "wpslug"),
                 ],
             ];
         }
-        return [
+
+        if ($wpmind_installed) {
+            return [
+                "level" => "warn",
+                "text" => __("待配置", "wpslug"),
+                "desc" => [
+                    __("已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。", "wpslug"),
+                ],
+                "link" => [
+                    "url" => $wpmind_url,
+                    "label" => __("配置心思", "wpslug"),
+                ],
+            ];
+        }
+
+        $hide_links = class_exists("WPSlug_Suite_Integration", false)
+            && !empty(WPSlug_Suite_Integration::display()["whitelabel"]);
+
+        $status = [
             "level" => "warn",
             "text" => __("Not active", "wpslug"),
             "desc" => [
                 __("WenPai XinSi is off. Local pinyin still works.", "wpslug"),
             ],
-            "link" => [
+        ];
+        if (!$hide_links) {
+            $status["link"] = [
                 "url" => "https://wpcy.com/mind/",
                 "label" => __("Learn more", "wpslug"),
                 // Off-site: new tab; the kit adds rel="noopener noreferrer" and a screen-reader note.
                 "target" => "_blank",
-            ],
-        ];
+            ];
+        }
+        return $status;
     }
 
     /**

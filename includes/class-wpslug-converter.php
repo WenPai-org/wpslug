@@ -90,7 +90,10 @@ class WPSlug_Converter {
             }
 
             // 2. 检查 WPMind 是否可用
-            if (!function_exists('wpmind_pinyin') || !function_exists('wpmind_is_available') || !wpmind_is_available()) {
+            $wpmind_ok = class_exists('WPSlug_Suite_Integration', false)
+                ? WPSlug_Suite_Integration::is_wpmind_available()
+                : (function_exists('wpmind_is_available') && wpmind_is_available());
+            if (!function_exists('wpmind_pinyin') || !$wpmind_ok) {
                 if ($debug_mode) {
                 }
                 return $this->convertPinyin($text, $options);

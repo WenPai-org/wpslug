@@ -210,8 +210,8 @@ class WPSlug_Translator {
             return $cached;
         }
 
-        // 2. 检查 WPMind 是否可用
-        if (!function_exists('wpmind_is_available') || !wpmind_is_available()) {
+        // 2. 检查 WPMind 是否可用（兼容 wpmind_is_available filter 与函数）
+        if (!$this->isWpmindAvailable()) {
             if ($debug_mode) {
             }
             return $this->fallbackTranslate($text, $options);
@@ -232,24 +232,31 @@ class WPSlug_Translator {
             return $this->fallbackTranslate($text, $options);
         }
 
-        // 5. 调用 WPMind API（语言设置已在前面获取）
-        $start_time = microtime(true);
-        
-        $result = wpmind_translate($text, $source_lang, $target_lang, [
-            'context'     => 'wpslug_seo_slug',
-            'format'      => 'slug',
-            'cache_ttl'   => 86400,  // WPMind 内部缓存 1 天
-            'max_tokens'  => 100,
-            'temperature' => 0.3,
-        ]);
+        // 5. 调用 WPMind API（优先使用 wpmind_translate，否则经由 wpmind_chat 过滤器路由）
+        $result = null;
+        if (function_exists('wpmind_translate')) {
+            $result = wpmind_translate($text, $source_lang, $target_lang, [
+                'context'     => 'wpslug_seo_slug',
+                'format'      => 'slug',
+                'cache_ttl'   => 86400,
+                'max_tokens'  => 100,
+                'temperature' => 0.3,
+            ]);
+        }
 
-        $elapsed_time = round((microtime(true) - $start_time) * 1000);
+        if (null === $result || (is_wp_error($result) && 'wpmind_not_available' === $result->get_error_code())) {
+            $result = $this->translateViaWpmindChat($text, $source_lang, $target_lang);
+        }
 
         // WPMind can return WP_Error when the provider is unavailable or rejects the request.
         if (is_wp_error($result)) {
             (new WPSlug_Settings())->recordWpmindQuotaNotice($result);
             if ($debug_mode) {
             }
+            return $this->fallbackTranslate($text, $options);
+        }
+
+        if (!is_string($result) || '' === trim($result)) {
             return $this->fallbackTranslate($text, $options);
         }
 
@@ -269,6 +276,74 @@ class WPSlug_Translator {
         }
 
         return $slug;
+    }
+
+    /**
+     * Route slug translation through WPMind's `wpmind_chat` filter without separate API keys.
+     *
+     * @param string $text        Source title text.
+     * @param string $source_lang Source language code.
+     * @param string $target_lang Target language code.
+     * @return string|WP_Error|null
+     */
+    public function translateViaWpmindChat($text, $source_lang = 'auto', $target_lang = 'en') {
+        if (!function_exists('apply_filters') || !$this->isWpmindAvailable()) {
+            return null;
+        }
+
+        $messages = array(
+            array(
+                'role'    => 'system',
+                'content' => sprintf(
+                    'Translate the title into a concise SEO URL slug in language "%s". Return only lowercase ASCII words separated by hyphens, with no explanation or punctuation.',
+                    $target_lang
+                ),
+            ),
+            array(
+                'role'    => 'user',
+                'content' => (string) $text,
+            ),
+        );
+
+        $chat_options = array(
+            'context'       => 'wpslug_seo_slug',
+            'caller_plugin' => 'wpslug',
+            'source_lang'   => (string) $source_lang,
+            'target_lang'   => (string) $target_lang,
+            'max_tokens'    => 60,
+            'temperature'   => 0.2,
+        );
+
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WPMind L1 chat contract.
+        $response = apply_filters('wpmind_chat', null, $messages, $chat_options);
+
+        if (is_wp_error($response)) {
+            return $response;
+        }
+        if (is_array($response) && isset($response['content']) && is_string($response['content'])) {
+            return $response['content'];
+        }
+        if (is_string($response)) {
+            return $response;
+        }
+        return null;
+    }
+
+    /**
+     * Check whether WPMind is available via suite integration helper.
+     *
+     * @return bool
+     */
+    private function isWpmindAvailable() {
+        if (class_exists('WPSlug_Suite_Integration', false)) {
+            return WPSlug_Suite_Integration::is_wpmind_available();
+        }
+        $default = function_exists('wpmind_is_available') && (bool) wpmind_is_available();
+        if (function_exists('apply_filters')) {
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WPMind L1 contract.
+            return (bool) apply_filters('wpmind_is_available', $default);
+        }
+        return $default;
     }
 
     private function fallbackTranslate($text, $options) {
@@ -338,7 +413,7 @@ class WPSlug_Translator {
             case 'baidu':
                 return !empty($options['baidu_app_id']) && !empty($options['baidu_secret_key']);
             case 'wpmind':
-                return function_exists('wpmind_is_available') && wpmind_is_available();
+                return $this->isWpmindAvailable();
             case 'none':
             default:
                 return true;

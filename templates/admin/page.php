@@ -9,7 +9,24 @@ defined("ABSPATH") || exit();
 $wpslug_enabled = !empty($options["enable_conversion"]);
 $wpslug_conv = isset($options["conversion_mode"]) ? (string) $options["conversion_mode"] : "pinyin";
 $wpslug_types = is_array($options["enabled_post_types"] ?? null) ? $options["enabled_post_types"] : [];
-$wpslug_mind = function_exists("wpmind_is_available") && wpmind_is_available();
+$wpslug_mind = class_exists("WPSlug_Suite_Integration", false)
+    ? WPSlug_Suite_Integration::is_wpmind_available()
+    : (function_exists("wpmind_is_available") && wpmind_is_available());
+$wpslug_mind_installed = class_exists("WPSlug_Suite_Integration", false)
+    ? WPSlug_Suite_Integration::is_wpmind_installed_active()
+    : ($wpslug_mind || defined("WPMIND_VERSION") || class_exists("\\WPMind\\Plugin", false) || class_exists("\\WPMind\\WPMind", false));
+$wpslug_display = class_exists("WPSlug_Suite_Integration", false)
+    ? WPSlug_Suite_Integration::display()
+    : [
+        "brand" => wpslug_brand_name(),
+        "plugin_name" => wpslug_plugin_name(),
+        "homepage_url" => "https://wpcy.com/slug",
+        "docs_url" => "https://wpcy.com/slug",
+        "feedback_url" => "https://wpcy.com/support",
+        "whitelabel" => false,
+        "hide_links" => false,
+    ];
+$wpslug_wl = !empty($wpslug_display["whitelabel"]);
 $wpslug_modes = $this->settings->getConversionModes();
 $wpslug_notice = "";
 $wpslug_level = "";
@@ -24,17 +41,21 @@ if (isset($_GET["wpslug_notice"]) && "reset-confirm" === $_GET["wpslug_notice"])
     $wpslug_level = "bad";
 }
 // phpcs:enable
-?>
-<?php
 $wpslug_icon = static function ($n) {
     return class_exists("Wenpai_Admin_Icons", false) ? Wenpai_Admin_Icons::svg($n) : "";
 };
+$wpslug_wpmind_url = class_exists("WPSlug_Suite_Integration", false)
+    ? WPSlug_Suite_Integration::wpmind_settings_url()
+    : admin_url("options-general.php?page=wpmind");
+
 Wenpai_Admin_Shell::open([
     "slug" => "wpslug",
-    "name" => wpslug_brand_name(),
+    "name" => $wpslug_display["brand"],
     "mark_html" => $wpslug_icon("feather"),
     "home_url" => $url("overview"),
     "current" => $tab,
+    "row_icon_style" => "bare",
+    "whitelabel" => $wpslug_wl,
     "tabs" => [
         ["id" => "overview", "label" => __("概览", "wpslug"), "url" => $url("overview"), "icon_html" => $wpslug_icon("home")],
         ["id" => "settings", "label" => __("设置", "wpslug"), "url" => $url("settings"), "icon_html" => $wpslug_icon("equalizer")],
@@ -43,10 +64,9 @@ Wenpai_Admin_Shell::open([
     "help_url" => $url("help"),
     "help_label" => __("帮助", "wpslug"),
     "help_icon_html" => $wpslug_icon("help"),
-    "feedback_url" => "https://wpcy.com/support",
+    "feedback_url" => $wpslug_display["feedback_url"],
     "feedback_label" => __("反馈", "wpslug"),
     "feedback_icon_html" => $wpslug_icon("feedback"),
-    "main_class" => "help" === $tab ? "wpslug-help" : "",
     "new_tab_label" => __("(opens in a new tab)", "wpslug"),
 ]);
 ?>
@@ -56,18 +76,22 @@ Wenpai_Admin_Shell::open([
     }
     ?>
     <?php if ("" !== $wpslug_notice) : ?>
-    <div class="wenpai-notice-wrap">
-      <div class="notice <?php echo esc_attr($wpslug_level); ?>"><span><?php echo esc_html($wpslug_notice); ?></span></div>
-    </div>
+    <?php
+    Wenpai_Admin_UI::notice([
+        "level" => $wpslug_level ?: "info",
+        "text" => $wpslug_notice,
+        "fade" => "ok" === $wpslug_level,
+    ]);
+    ?>
     <?php endif; ?>
 
 <?php if ("overview" === $tab) : ?>
-    <div class="wenpai-page-head">
-      <div>
-        <h1 class="wenpai-h1"><?php esc_html_e("概览", "wpslug"); ?></h1>
-        <p class="wenpai-lede"><?php esc_html_e("将标题改写成拼音或翻译别名，可按文章类型分别选用。", "wpslug"); ?></p>
-      </div>
-    </div>
+    <?php
+    Wenpai_Admin_Shell::page_head(
+        __("概览", "wpslug"),
+        __("将标题改写成拼音或翻译别名，可按文章类型分别选用。", "wpslug")
+    );
+    ?>
     <div class="wenpai-stack">
       <?php if (!$wpslug_enabled) : ?>
       <?php
@@ -83,50 +107,97 @@ Wenpai_Admin_Shell::open([
       ]);
       ?>
       <?php endif; ?>
-      <section class="card">
-        <h2 class="section-title"><?php esc_html_e("运行状态", "wpslug"); ?></h2>
-        <?php
-        echo Wenpai_Admin_UI::row_html([
-            "icon" => "flash",
-            "state" => $wpslug_enabled ? "ok" : "warn",
-            "title" => __("转换模式", "wpslug"),
-            "desc" => $wpslug_enabled ? ($wpslug_modes[$wpslug_conv] ?? $wpslug_conv) : __("未启用。", "wpslug"),
-            "pill" => ["text" => $wpslug_enabled ? __("已开启", "wpslug") : __("未开启", "wpslug"), "state" => $wpslug_enabled ? "ok" : "warn"],
-        ]);
-        echo Wenpai_Admin_UI::row_html([
-            "icon" => "sparkle",
-            "state" => $wpslug_mind ? "ok" : "",
-            "title" => __("文派心思", "wpslug"),
-            "desc" => $wpslug_mind ? __("已装好。充值请到文派心思。", "wpslug") : __("装上后才能用语义拼音和翻译。", "wpslug"),
-            "pill" => ["text" => $wpslug_mind ? __("已安装", "wpslug") : __("未安装", "wpslug"), "state" => $wpslug_mind ? "ok" : ""],
-        ]);
-        echo Wenpai_Admin_UI::row_html([
-            "icon" => "info",
-            "state" => "ok",
-            "title" => __("文章类型范围", "wpslug"),
-            "desc" => implode("、", $wpslug_types),
-            "right_html" => '<span class="scope">' . esc_html(implode(" / ", $wpslug_types)) . '</span>',
-        ]);
-        ?>
-      </section>
+      <?php
+      echo Wenpai_Admin_UI::card_open_html([
+          "title" => __("运行状态", "wpslug"),
+          "tile" => false,
+      ]);
+      echo Wenpai_Admin_UI::row_html([
+          "icon" => "flash",
+          "state" => $wpslug_enabled ? "ok" : "warn",
+          "title" => __("转换模式", "wpslug"),
+          "tip" => __("可在设置页切换本地拼音、语义拼音、多语言翻译或外语音译。", "wpslug"),
+          "desc" => $wpslug_enabled ? ($wpslug_modes[$wpslug_conv] ?? $wpslug_conv) : __("未启用。", "wpslug"),
+          "pill" => [
+              "text" => $wpslug_enabled ? __("已开启", "wpslug") : __("未开启", "wpslug"),
+              "state" => $wpslug_enabled ? "ok" : "warn",
+          ],
+      ]);
+
+      $wpslug_mind_ctl = "";
+      $wpslug_mind_state = "";
+      $wpslug_mind_desc = __("未安装时本地拼音仍可正常使用。", "wpslug");
+      $wpslug_mind_pill = ["text" => __("未安装", "wpslug"), "state" => "mute"];
+      if ($wpslug_mind) {
+          $wpslug_mind_state = "ok";
+          $wpslug_mind_desc = __("已联动文派心思。额度与模型配置请到文派心思管理。", "wpslug");
+          $wpslug_mind_pill = ["text" => __("已联动", "wpslug"), "state" => "ok"];
+          $wpslug_mind_ctl = Wenpai_Admin_UI::button_html([
+              "label" => __("打开心思", "wpslug"),
+              "href" => $wpslug_wpmind_url,
+              "variant" => "ghost",
+              "size" => "sm",
+          ]);
+      } elseif ($wpslug_mind_installed) {
+          $wpslug_mind_state = "warn";
+          $wpslug_mind_desc = __("已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。", "wpslug");
+          $wpslug_mind_pill = ["text" => __("待配置", "wpslug"), "state" => "warn"];
+          $wpslug_mind_ctl = Wenpai_Admin_UI::button_html([
+              "label" => __("配置心思", "wpslug"),
+              "href" => $wpslug_wpmind_url,
+              "variant" => "secondary",
+              "size" => "sm",
+          ]);
+      } elseif (!$wpslug_wl) {
+          $wpslug_mind_ctl = Wenpai_Admin_UI::button_html([
+              "label" => __("了解心思", "wpslug"),
+              "href" => "https://wpcy.com/mind",
+              "target" => "_blank",
+              "variant" => "ghost",
+              "size" => "sm",
+          ]);
+      }
+      echo Wenpai_Admin_UI::row_html([
+          "icon" => "sparkle",
+          "state" => $wpslug_mind_state,
+          "title" => __("文派心思", "wpslug"),
+          "tip" => __("语义拼音与 AI 翻译复用文派心思的模型路由和额度，未安装时自动使用本地拼音。", "wpslug"),
+          "desc" => $wpslug_mind_desc,
+          "pill" => $wpslug_mind_pill,
+          "control_html" => $wpslug_mind_ctl,
+      ]);
+
+      $wpslug_scope_text = !empty($wpslug_types)
+          ? implode(" / ", $wpslug_types)
+          : __("全部公开文章类型", "wpslug");
+      echo Wenpai_Admin_UI::row_html([
+          "icon" => "info",
+          "state" => "ok",
+          "title" => __("文章类型范围", "wpslug"),
+          "tip" => __("未勾选任何文章类型时，默认作用于全部公开文章类型；可在高级设置「内容类型」中调整。", "wpslug"),
+          "right_html" => '<span class="scope">' . esc_html($wpslug_scope_text) . '</span>',
+      ]);
+      echo Wenpai_Admin_UI::card_close_html();
+      ?>
     </div>
 
 <?php elseif ("settings" === $tab) : ?>
-    <div class="wenpai-page-head">
-      <div>
-        <h1 class="wenpai-h1"><?php esc_html_e("设置", "wpslug"); ?></h1>
-        <p class="wenpai-lede"><?php echo "advanced" === $mode ? esc_html__("一次只看一组。预览在这页下面。", "wpslug") : esc_html__("选好模式后，在下面直接看别名。", "wpslug"); ?></p>
-      </div>
-      <?php
-      echo Wenpai_Admin_UI::mode_switch_html([
-          "label" => __("设置深度", "wpslug"),
-          "items" => [
-              ["label" => __("简单", "wpslug"), "href" => $url("settings", ["mode" => "simple"]), "current" => "simple" === $mode],
-              ["label" => __("Advanced", "wpslug"), "href" => $url("settings", ["mode" => "advanced", "section" => $section]), "current" => "advanced" === $mode],
-          ],
-      ]);
-      ?>
-    </div>
+    <?php
+    $wpslug_mode_switch = Wenpai_Admin_UI::mode_switch_html([
+        "label" => __("设置深度", "wpslug"),
+        "items" => [
+            ["label" => __("简单", "wpslug"), "href" => $url("settings", ["mode" => "simple"]), "current" => "simple" === $mode],
+            ["label" => __("高级", "wpslug"), "href" => $url("settings", ["mode" => "advanced", "section" => $section]), "current" => "advanced" === $mode],
+        ],
+    ]);
+    Wenpai_Admin_Shell::page_head(
+        __("设置", "wpslug"),
+        "advanced" === $mode
+            ? __("一次只看一组。预览在这页下面。", "wpslug")
+            : __("选好模式后，在下面直接看别名。", "wpslug"),
+        $wpslug_mode_switch
+    );
+    ?>
     <div class="wenpai-stack">
     <?php if ("advanced" === $mode) : ?>
     <?php
@@ -158,12 +229,10 @@ Wenpai_Admin_Shell::open([
           <?php
           $wpslug_fw = $this->settings->getFramework();
           $wpslug_on_attrs = $wpslug_fw ? $wpslug_fw->depends_on_attrs(["field" => "enable_conversion", "value" => true]) : "";
-          ?>
-          <?php
           $wpslug_control = "";
           if ($wpslug_fw) {
               ob_start();
-              $wpslug_fw->render_control("enable_conversion", ["labelledby" => "wpslug-row-enable_conversion-t", "describedby" => "wpslug-row-enable_conversion-d"]);
+              $wpslug_fw->render_control("enable_conversion", ["labelledby" => "wpslug-row-enable_conversion-t"]);
               $wpslug_control = (string) ob_get_clean();
           }
           echo Wenpai_Admin_UI::row_html([
@@ -171,16 +240,30 @@ Wenpai_Admin_Shell::open([
               "state" => "accent",
               "title" => __("Enable Plugin", "wpslug"),
               "title_id" => "wpslug-row-enable_conversion-t",
-              "desc" => __("Enable automatic slug conversion for your content", "wpslug"),
-              "desc_id" => "wpslug-row-enable_conversion-d",
+              "tip" => __("Enable automatic slug conversion for your content", "wpslug"),
               "control_html" => $wpslug_control,
           ]);
           ?>
           <div class="wpslug-on-group"<?php echo $wpslug_on_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kit-escaped data attributes. ?>>
           <div class="wpslug-mode-field">
             <?php if ($wpslug_fw) { $wpslug_fw->render_field("conversion_mode"); } ?>
-            <?php if (!$wpslug_mind) : ?>
-            <div class="notice info"><span><?php esc_html_e("Install WenPai XinSi (WPMind) for semantic pinyin (XinSi AI) and multi-language translation. Until then, local pinyin remains available.", "wpslug"); ?></span></div>
+            <?php if (!$wpslug_mind && $wpslug_mind_installed) : ?>
+            <?php
+            Wenpai_Admin_UI::notice([
+                "level" => "warn",
+                "wrap" => false,
+                "text_html" => esc_html__("已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。", "wpslug")
+                    . ' <a href="' . esc_url($wpslug_wpmind_url) . '">' . esc_html__("配置心思", "wpslug") . "</a>",
+            ]);
+            ?>
+            <?php elseif (!$wpslug_mind && !$wpslug_wl) : ?>
+            <?php
+            Wenpai_Admin_UI::notice([
+                "level" => "info",
+                "wrap" => false,
+                "text" => __("未安装时本地拼音仍可正常使用。安装文派心思后可使用语义拼音与多语言翻译。", "wpslug"),
+            ]);
+            ?>
             <?php endif; ?>
           </div>
           <?php $this->renderSwitchRow("auto_convert"); ?>
@@ -188,7 +271,7 @@ Wenpai_Admin_Shell::open([
           <?php $this->renderSwitchRow("force_lowercase"); ?>
           </div>
           <div class="card-foot">
-            <button type="submit" class="btn btn-primary"><?php esc_html_e("Save Settings", "wpslug"); ?></button>
+            <button type="submit" class="btn btn-primary"><?php esc_html_e("保存设置", "wpslug"); ?></button>
           </div>
         </section>
         <?php else : ?>
@@ -206,31 +289,29 @@ Wenpai_Admin_Shell::open([
                 continue;
             }
             $wpslug_meta = $adv_sections[$wpslug_section_id];
-            // Kit 0.10 group contract: same markers as Wenpai_Admin_UI::group_attrs()
-            // (card_open_html takes an attrs array, not a raw attribute string).
             $wpslug_card_attrs = ["data-wenpai-group" => $wpslug_section_id];
             if ($section !== $wpslug_section_id) {
                 $wpslug_card_attrs["hidden"] = true;
                 $wpslug_card_attrs["data-wenpai-view-hidden"] = true;
             }
+            echo Wenpai_Admin_UI::card_open_html([
+                "title" => $wpslug_meta["label"],
+                "sub" => $wpslug_meta["sub"],
+                "icon" => $wpslug_meta["icon"],
+                "state" => "accent",
+                "attrs" => $wpslug_card_attrs,
+            ]);
+            $this->{$wpslug_method}($options);
+            if ($section === $wpslug_section_id) :
             ?>
-        <?php
-        echo Wenpai_Admin_UI::card_open_html([
-            "title" => $wpslug_meta["label"],
-            "sub" => $wpslug_meta["sub"],
-            "icon" => $wpslug_meta["icon"],
-            "state" => "accent",
-            "attrs" => $wpslug_card_attrs,
-        ]);
-        ?>
-          <?php $this->{$wpslug_method}($options); ?>
-          <?php if ($section === $wpslug_section_id) : ?>
           <div class="card-foot">
-            <button type="submit" class="btn btn-primary"><?php esc_html_e("Save Settings", "wpslug"); ?></button>
+            <button type="submit" class="btn btn-primary"><?php esc_html_e("保存设置", "wpslug"); ?></button>
           </div>
-          <?php endif; ?>
-        </section>
-        <?php endforeach; ?>
+            <?php endif; ?>
+        <?php
+            echo Wenpai_Admin_UI::card_close_html();
+        endforeach;
+        ?>
         <?php endif; ?>
     </form>
     <?php
@@ -246,12 +327,12 @@ Wenpai_Admin_Shell::open([
     </div>
 
 <?php elseif ("tools" === $tab) : ?>
-    <div class="wenpai-page-head">
-      <div>
-        <h1 class="wenpai-h1"><?php esc_html_e("工具", "wpslug"); ?></h1>
-        <p class="wenpai-lede"><?php esc_html_e("本页可直接预览别名，不写进文章。重置是危险动作，要先勾选确认。", "wpslug"); ?></p>
-      </div>
-    </div>
+    <?php
+    Wenpai_Admin_Shell::page_head(
+        __("工具", "wpslug"),
+        __("本页可直接预览别名，不写进文章。重置是危险动作，要先勾选确认。", "wpslug")
+    );
+    ?>
     <div class="wenpai-stack">
       <?php $this->renderPreviewCard(); ?>
       <?php
@@ -277,174 +358,212 @@ Wenpai_Admin_Shell::open([
             <button type="submit" class="btn btn-danger" data-wenpai-need-apply disabled><?php esc_html_e("Reset to Defaults", "wpslug"); ?></button>
           </div>
         </form>
-      </section>
+      <?php echo Wenpai_Admin_UI::card_close_html(); ?>
     </div>
 <?php elseif ("help" === $tab) : ?>
-    <div class="wenpai-page-head">
-      <div>
-        <h1 class="wenpai-h1"><?php esc_html_e("帮助", "wpslug"); ?></h1>
-        <p class="wenpai-lede"><?php esc_html_e("新保存的标题按所选模式写成拉丁字母别名。", "wpslug"); ?></p>
-      </div>
-    </div>
     <?php
-    echo Wenpai_Admin_UI::card_open_html([
-        "class" => "wpslug-help-card",
-        "title" => __("快速开始", "wpslug"),
-        "sub" => __("首次配置按以下顺序完成。", "wpslug"),
-        "icon" => "flash",
-        "state" => "ok",
+    Wenpai_Admin_Shell::page_head(
+        __("帮助", "wpslug"),
+        __("新保存的标题按所选模式写成拉丁字母别名。", "wpslug")
+    );
+
+    $wpslug_diag_items = [
+        [
+            "label" => __("当前版本", "wpslug"),
+            "value" => WPSLUG_VERSION,
+        ],
+        [
+            "label" => __("WordPress / PHP", "wpslug"),
+            "value" => "WP " . get_bloginfo("version") . " / PHP " . PHP_VERSION,
+        ],
+        [
+            "label" => __("转换模式", "wpslug"),
+            "value" => $wpslug_enabled ? ($wpslug_modes[$wpslug_conv] ?? $wpslug_conv) : __("未启用", "wpslug"),
+        ],
+        [
+            "label" => __("文派心思", "wpslug"),
+            "value" => $wpslug_mind
+                ? __("已联动", "wpslug")
+                : ($wpslug_mind_installed ? __("待配置", "wpslug") : __("未安装", "wpslug")),
+        ],
+    ];
+    $wpslug_copy_lines = [];
+    foreach ($wpslug_diag_items as $wpslug_ditem) {
+        $wpslug_copy_lines[] = $wpslug_ditem["label"] . ": " . $wpslug_ditem["value"];
+    }
+
+    $wpslug_quick_links = [
+        [
+            "icon" => "equalizer",
+            "title" => __("前往设置", "wpslug"),
+            "desc" => __("切换转换模式、调整拼音与翻译配置。", "wpslug"),
+            "href" => $url("settings"),
+        ],
+    ];
+    if ("" !== $wpslug_display["docs_url"]) {
+        $wpslug_quick_links[] = [
+            "icon" => "info",
+            "title" => __("使用文档", "wpslug"),
+            "desc" => __("查看模式说明、WP-CLI 与常见问题。", "wpslug"),
+            "href" => $wpslug_display["docs_url"],
+            "target" => "_blank",
+            "official" => true,
+        ];
+    }
+    if ("" !== $wpslug_display["feedback_url"]) {
+        $wpslug_quick_links[] = [
+            "icon" => "feedback",
+            "title" => __("问题反馈", "wpslug"),
+            "desc" => __("反馈转换兼容问题或功能建议。", "wpslug"),
+            "href" => $wpslug_display["feedback_url"],
+            "target" => "_blank",
+            "official" => true,
+        ];
+    }
+
+    $wpslug_help_new_tab = __("(opens in a new tab)", "wpslug");
+    Wenpai_Admin_UI::help_page([
+        "slug" => "wpslug",
+        "whitelabel" => $wpslug_wl,
+        "new_tab_label" => $wpslug_help_new_tab,
+        "quick_links" => $wpslug_quick_links,
+        "faq_title" => __("使用指南与常见问题", "wpslug"),
+        "groups" => [
+            [
+                "title" => __("快速开始", "wpslug"),
+                "desc" => __("首次配置按以下顺序完成。", "wpslug"),
+                "icon" => "flash",
+                "numbered" => true,
+                "open" => true,
+                "steps" => [
+                    [
+                        "title" => sprintf(
+                            /* translators: %s: Enable Plugin label */
+                            __("打开「%s」", "wpslug"),
+                            __("Enable Plugin", "wpslug")
+                        ),
+                        "body" => __("关掉后新保存的不再改，已经写进文章的别名不动。", "wpslug"),
+                    ],
+                    [
+                        "title" => __("选一种模式", "wpslug"),
+                        "body" => sprintf(
+                            /* translators: 1: Local pinyin, 2: Multi-language translation, 3: Foreign Language Transliteration */
+                            __("%1\$s、%2\$s或%3\$s。没装心思时没有语义拼音。", "wpslug"),
+                            __("Local pinyin", "wpslug"),
+                            __("Multi-language translation", "wpslug"),
+                            __("Foreign Language Transliteration", "wpslug")
+                        ),
+                    ],
+                    [
+                        "title" => __("预览别名", "wpslug"),
+                        "body" => __("设置页下面输入标题，立刻看到结果，不写进文章。", "wpslug"),
+                    ],
+                ],
+            ],
+            [
+                "title" => __("后台页面与转换模式", "wpslug"),
+                "desc" => __("各页面职责与四种模式说明，失败会退回本地拼音。", "wpslug"),
+                "icon" => "equalizer",
+                "open" => false,
+                "steps" => [
+                    [
+                        "title" => __("概览 / 设置 / 工具 / 文章列表", "wpslug"),
+                        "body" => __("概览查看开关与范围；设置支持简单与高级分组保存；工具提供独立预览和重置；批量改已有内容在文章列表执行。", "wpslug"),
+                    ],
+                    [
+                        "title" => __("Local pinyin", "wpslug"),
+                        "body" => __("本插件按字转拼音。没装心思时也用这个。", "wpslug"),
+                    ],
+                    [
+                        "title" => __("Multi-language translation", "wpslug"),
+                        "body" => __("标题先译成目标语言再生成别名。可复用文派心思或自备翻译密钥。", "wpslug"),
+                    ],
+                    [
+                        "title" => __("Foreign Language Transliteration", "wpslug"),
+                        "body" => __("西里尔、阿拉伯、希腊等字母转成拉丁字母。", "wpslug"),
+                    ],
+                    [
+                        "title" => __("Semantic pinyin", "wpslug"),
+                        "body" => __("用文派心思按词语分词生成拼音，安装并启用心思后自动出现。", "wpslug"),
+                    ],
+                ],
+            ],
+            [
+                "title" => __("常见问题", "wpslug"),
+                "desc" => __("关掉启用、预览、回退、重置与密钥安全。", "wpslug"),
+                "icon" => "help",
+                "open" => false,
+                "steps" => [
+                    [
+                        "title" => sprintf(
+                            /* translators: %s: Enable Plugin label */
+                            __("关掉「%s」后，已经写进文章的别名会怎样？", "wpslug"),
+                            __("Enable Plugin", "wpslug")
+                        ),
+                        "body" => __("不动。新保存的不再改。模式和三项开关会立刻藏起来，保存过的值还在。", "wpslug"),
+                    ],
+                    [
+                        "title" => __("翻译或转写失败能保存吗？", "wpslug"),
+                        "body" => __("能。退回本地拼音，保存不会中断。", "wpslug"),
+                    ],
+                    [
+                        "title" => __("重置会清掉文章别名吗？", "wpslug"),
+                        "body" => __("不会。只清本插件选项，且重置前要先勾选确认。", "wpslug"),
+                    ],
+                    [
+                        "title" => __("翻译密钥空着是什么意思？", "wpslug"),
+                        "body" => __("不改已保存的值。页面上不会再回显明文密钥。", "wpslug"),
+                    ],
+                ],
+            ],
+            [
+                "title" => __("WP-CLI", "wpslug"),
+                "desc" => __("在已激活插件的站点上可用。", "wpslug"),
+                "icon" => "server",
+                "open" => false,
+                "steps" => [
+                    [
+                        "title" => __("常用命令", "wpslug"),
+                        "body_html" => '<pre class="wenpai-code"><code>wp slug status' . "\n"
+                            . 'wp slug preview "你好，世界"' . "\n"
+                            . 'wp slug convert 123 --dry-run' . "\n"
+                            . 'wp slug doctor</code></pre><p>' . esc_html__("不要在命令行里粘贴翻译密钥。", "wpslug") . "</p>",
+                    ],
+                ],
+            ],
+        ],
+        "diagnostics" => [
+            "title" => __("环境与支持信息", "wpslug"),
+            "meta" => __("提交支持工单时可复制附带，不含任何密钥。", "wpslug"),
+            "icon" => "info",
+            "items" => $wpslug_diag_items,
+            "copy_text" => implode("\n", $wpslug_copy_lines),
+        ],
     ]);
+
+    if (method_exists("Wenpai_Admin_UI", "affiliated_plugins")) {
+        echo '<div class="wpslug-affiliated-wrap">';
+        Wenpai_Admin_UI::affiliated_plugins([
+            "current_slug" => "wpslug",
+            "only" => ["wp-china-yes", "wpmind"],
+            "synergies" => [
+                "wp-china-yes" => __("共享文派生态中枢、菜单收纳、白标配置与全站诊断汇总。", "wpslug"),
+                "wpmind" => __("为语义拼音与多语言英文别名提供统一 AI 模型路由，免重复填写密钥。", "wpslug"),
+            ],
+            "show_all_drawer" => false,
+            "show_partners" => false,
+            "whitelabel" => $wpslug_wl,
+        ]);
+        echo "</div>";
+    }
     ?>
-      <ol class="wpslug-help-steps">
-        <li>
-          <strong><?php
-            printf(
-                /* translators: %s: Enable Plugin label */
-                esc_html__("打开「%s」", "wpslug"),
-                esc_html__("Enable Plugin", "wpslug")
-            );
-            ?></strong>
-          <span><?php esc_html_e("关掉后新保存的不再改，已经写进文章的别名不动。", "wpslug"); ?></span>
-          <a class="btn btn-secondary" href="<?php echo esc_url($url("settings")); ?>"><?php esc_html_e("去设置", "wpslug"); ?></a>
-        </li>
-        <li>
-          <strong><?php esc_html_e("选一种模式", "wpslug"); ?></strong>
-          <span><?php echo esc_html(
-              sprintf(
-                  /* translators: 1: Local pinyin, 2: Multi-language translation, 3: Foreign Language Transliteration */
-                  __("%1\$s、%2\$s或%3\$s。没装心思时没有语义拼音。", "wpslug"),
-                  __("Local pinyin", "wpslug"),
-                  __("Multi-language translation", "wpslug"),
-                  __("Foreign Language Transliteration", "wpslug")
-              )
-          ); ?></span>
-        </li>
-        <li>
-          <strong><?php esc_html_e("预览别名", "wpslug"); ?></strong>
-          <span><?php esc_html_e("设置页下面输入标题，立刻看到结果，不写进文章。", "wpslug"); ?></span>
-        </li>
-      </ol>
-    </section>
-    <div class="wpslug-help-stack">
-      <details class="card wpslug-help-details" open>
-        <summary>
-          <?php echo Wenpai_Admin_UI::tile_html(["icon" => "home"]); ?>
-          <span class="wpslug-help-summary-text">
-            <strong><?php esc_html_e("后台页面", "wpslug"); ?></strong>
-            <span><?php esc_html_e("概览、设置、工具各负责什么。", "wpslug"); ?></span>
-          </span>
-        </summary>
-        <div class="wpslug-help-body">
-          <dl class="wpslug-help-dl">
-            <dt><?php esc_html_e("概览", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("转换是否开启、心思是否装了、哪些文章类型会改别名。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("设置 · 简单", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("启用、转换模式、自动转换 / 仅发布时 / 强制小写。预览在这张表单下面。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("设置 · 高级", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("拼音、转写、翻译、SEO、媒体、内容类型。一次打开一组，没打开的保存时不会被改掉。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("工具", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("再留一份预览，以及重置。重置要先勾选确认。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("文章列表", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("批量改已有内容在文章列表，不在工具页。", "wpslug"); ?></dd>
-          </dl>
-        </div>
-      </details>
-      <details class="card wpslug-help-details">
-        <summary>
-          <?php echo Wenpai_Admin_UI::tile_html(["icon" => "equalizer"]); ?>
-          <span class="wpslug-help-summary-text">
-            <strong><?php esc_html_e("转换模式", "wpslug"); ?></strong>
-            <span><?php esc_html_e("按标题语言选。失败会退回本地拼音，保存不会中断。", "wpslug"); ?></span>
-          </span>
-        </summary>
-        <div class="wpslug-help-body">
-          <dl class="wpslug-help-dl">
-            <dt><?php esc_html_e("Local pinyin", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("本插件按字转拼音。没装心思时也用这个。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("Multi-language translation", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("标题要先译成另一种语言再写成别名。需要心思或自备翻译服务。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("Foreign Language Transliteration", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("西里尔、阿拉伯、希腊等字母转成拉丁字母。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("Semantic pinyin", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("用文派心思生成。装了心思才会出现。", "wpslug"); ?></dd>
-          </dl>
-        </div>
-      </details>
-      <details class="card wpslug-help-details">
-        <summary>
-          <?php echo Wenpai_Admin_UI::tile_html(["icon" => "help"]); ?>
-          <span class="wpslug-help-summary-text">
-            <strong><?php esc_html_e("常见问题", "wpslug"); ?></strong>
-            <span><?php esc_html_e("关掉启用、预览、重置、批量。", "wpslug"); ?></span>
-          </span>
-        </summary>
-        <div class="wpslug-help-body">
-          <dl class="wpslug-help-dl">
-            <dt><?php
-              printf(
-                  /* translators: %s: Enable Plugin label */
-                  esc_html__("关掉「%s」后，已经写进文章的别名会怎样？", "wpslug"),
-                  esc_html__("Enable Plugin", "wpslug")
-              );
-              ?></dt>
-            <dd><?php esc_html_e("不动。新保存的不再改。模式和三项开关会立刻藏起来，保存过的值还在。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("预览会写进文章吗？", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("不会。设置页下面输入标题，立刻看到结果。启用关掉时，设置页这份跟着藏；工具页那份还在。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("没装心思能用吗？", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("能。用本地拼音。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("翻译或转写失败能保存吗？", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("能。退回本地拼音，保存不会中断。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("重置会清掉文章别名吗？", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("不会。只清本插件选项。要先勾选确认。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("批量改已有内容在哪？", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("文章列表。", "wpslug"); ?></dd>
-            <dt><?php esc_html_e("翻译密钥空着是什么意思？", "wpslug"); ?></dt>
-            <dd><?php esc_html_e("不改已保存的值。页面上不会再显示密钥。", "wpslug"); ?></dd>
-          </dl>
-        </div>
-      </details>
-      <details class="card wpslug-help-details">
-        <summary>
-          <?php echo Wenpai_Admin_UI::tile_html(["icon" => "server"]); ?>
-          <span class="wpslug-help-summary-text">
-            <strong><?php esc_html_e("WP-CLI", "wpslug"); ?></strong>
-            <span><?php esc_html_e("在已激活插件的站点上可用。", "wpslug"); ?></span>
-          </span>
-        </summary>
-        <div class="wpslug-help-body">
-          <pre class="wenpai-code"><code>wp slug status
-wp slug preview "你好，世界"
-wp slug convert 123 --dry-run
-wp slug doctor</code></pre>
-          <p class="wpslug-help-note"><?php esc_html_e("完整说明在文档站。不要在命令行里粘贴翻译密钥。", "wpslug"); ?></p>
-        </div>
-      </details>
-      <?php
-      echo Wenpai_Admin_UI::card_open_html([
-          "class" => "wpslug-help-card",
-          "title" => __("需要更多帮助", "wpslug"),
-          "sub" => __("产品文档与工单支持请访问 wpcy.com。", "wpslug"),
-          "icon" => "feedback",
-      ]);
-      ?>
-        <div class="card-foot start">
-          <a class="btn btn-secondary" href="https://wpcy.com/slug" target="_blank" rel="noopener"><?php echo class_exists("Wenpai_Admin_Icons", false) ? Wenpai_Admin_Icons::svg("external") : ""; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e("打开文档", "wpslug"); ?></a>
-          <a class="btn btn-ghost" href="https://wpcy.com/support" target="_blank" rel="noopener"><?php esc_html_e("提交反馈", "wpslug"); ?></a>
-        </div>
-      </section>
-    </div>
 <?php endif; ?>
 
 <?php
 Wenpai_Admin_Shell::close([
-    "version" => wpslug_plugin_name() . " " . WPSLUG_VERSION,
-    "links" => [["url" => "https://wpcy.com/slug", "label" => __("文档", "wpslug")], ["url" => "https://wpcy.com/support", "label" => __("支持", "wpslug")]],
+    "version" => $wpslug_display["plugin_name"] . " " . WPSLUG_VERSION,
+    "doc_url" => $wpslug_display["docs_url"],
+    "doc_label" => __("使用文档", "wpslug"),
+    "whitelabel" => $wpslug_wl,
     "new_tab_label" => __("(opens in a new tab)", "wpslug"),
-    "feedback" => [
-        "category_id" => 15,
-        "tags" => ["wpslug", "bug"],
-        "plugin_slug" => "wpslug",
-        "plugin_version" => WPSLUG_VERSION,
-        "label" => __("问题反馈", "wpslug"),
-    ],
 ]);

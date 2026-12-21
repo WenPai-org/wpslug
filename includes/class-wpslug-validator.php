@@ -217,10 +217,15 @@ class WPSlug_Validator {
             
             // WPMind 需要已配置
             if ($service === 'wpmind') {
-                if (!function_exists('wpmind_is_available')) {
-                    $errors[] = __('WPMind plugin is not installed.', 'wpslug');
-                } elseif (!wpmind_is_available()) {
-                    $errors[] = __('WPMind is not configured. Please configure it in WPMind settings.', 'wpslug');
+                $wpmind_ready = class_exists('WPSlug_Suite_Integration', false)
+                    ? WPSlug_Suite_Integration::is_wpmind_available()
+                    : (function_exists('wpmind_is_available') && wpmind_is_available());
+                if (!$wpmind_ready) {
+                    if (!function_exists('wpmind_is_available') && !class_exists('\\WPMind\\WPMind', false)) {
+                        $errors[] = __('WPMind plugin is not installed.', 'wpslug');
+                    } else {
+                        $errors[] = __('WPMind is not configured. Please configure it in WPMind settings.', 'wpslug');
+                    }
                 }
             }
         }

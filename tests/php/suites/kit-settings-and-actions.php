@@ -223,6 +223,6 @@ $saved030 = $admin030->validateOptions([]);
 check(array_keys($saved030) === array_keys((new WPSlug_Settings())->getDefaults()) && !array_key_exists('wpmind_status', $saved030), 'stored option keys are exactly the 1.3.x defaults (status field not stored)');
 
 $page_src = file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/page.php');
-check(strpos($page_src, '"Save Changes"') === false && substr_count($page_src, '"Save Settings"') === 2, 'every settings tab saves with Save Settings');
+check(strpos($page_src, '"Save Changes"') === false && substr_count($page_src, '"保存设置"') === 2, 'every settings tab saves with 保存设置');
 check(strpos($page_src, '把本插件的设置恢复为默认值，不可撤销。') !== false, 'reset card subtitle says what is reset');
 check(strpos($fields['enabled_post_types']['desc'], 'If none are selected') !== false && strpos($fields['enabled_taxonomies']['desc'], 'If none are selected') !== false, 'post type and taxonomy hints say what none selected means');

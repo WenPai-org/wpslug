@@ -18,12 +18,19 @@ trait WPSlug_Settings_Catalog_Trait
             "pinyin" => __("Local pinyin", "wpslug"),
         ];
 
-        if (function_exists("wpmind_is_available") && wpmind_is_available()) {
+        $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_available()
+            : (function_exists("wpmind_is_available") && wpmind_is_available());
+        $wpmind_installed = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_installed_active()
+            : class_exists("\\WPMind\\WPMind", false);
+
+        if ($wpmind_ready) {
             $modes["semantic_pinyin"] = __(
                 "Semantic pinyin",
                 "wpslug"
             );
-        } elseif (class_exists("\\WPMind\\WPMind")) {
+        } elseif ($wpmind_installed) {
             $modes["semantic_pinyin"] = __(
                 "Semantic pinyin (requires WenPai XinSi)",
                 "wpslug"
@@ -65,7 +72,14 @@ trait WPSlug_Settings_Catalog_Trait
         ];
         
         // WenPai XinSi (WPMind) first; Google/Baidu stay as BYOK pipelines.
-        if (function_exists("wpmind_is_available") && wpmind_is_available()) {
+        $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_available()
+            : (function_exists("wpmind_is_available") && wpmind_is_available());
+        $wpmind_installed = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_installed_active()
+            : class_exists("\\WPMind\\WPMind", false);
+
+        if ($wpmind_ready) {
             $services = array_merge(
                 [
                     "wpmind" => __(
@@ -75,7 +89,7 @@ trait WPSlug_Settings_Catalog_Trait
                 ],
                 $services
             );
-        } elseif (class_exists("\\WPMind\\WPMind")) {
+        } elseif ($wpmind_installed) {
             $services["wpmind"] = __(
                 "WenPai XinSi (WPMind) (Not Configured)",
                 "wpslug"
@@ -229,7 +243,11 @@ trait WPSlug_Settings_Catalog_Trait
         ];
 
         // Content Types: semantic pinyin only when WPMind is installed/ready.
-        if (function_exists("wpmind_is_available") && wpmind_is_available()) {
+        $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_available()
+            : (function_exists("wpmind_is_available") && wpmind_is_available());
+
+        if ($wpmind_ready) {
             $features = [
                 "inherit" => $features["inherit"],
                 "semantic_pinyin" => __(

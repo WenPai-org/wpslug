@@ -28,14 +28,15 @@ trait WPSlug_Admin_Editor_Bulk_Trait
             return;
         }
 
-        $wpmind_ready =
-            function_exists("wpmind_is_available") && wpmind_is_available();
+        $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_available()
+            : (function_exists("wpmind_is_available") && wpmind_is_available());
         ?>
         <div id="wpslug-editor-tools" class="misc-pub-section wpslug-editor-tools" data-post-id="<?php echo esc_attr(
             (string) $post->ID
         ); ?>">
             <strong><?php esc_html_e("WPSlug 预览", "wpslug"); ?></strong>
-            <p class="description" style="margin: 6px 0 8px;">
+            <p class="description wpslug-editor-desc">
                 <?php esc_html_e(
                     "先预览，确认后再写入。不会在自动保存时静默覆盖。",
                     "wpslug"
@@ -47,7 +48,7 @@ trait WPSlug_Admin_Editor_Bulk_Trait
                     ); ?>
                 <?php endif; ?>
             </p>
-            <p class="wpslug-editor-actions" style="margin: 0 0 8px;">
+            <p class="wpslug-editor-actions">
                 <button type="button" class="button button-secondary wpslug-editor-seo">
                     <?php esc_html_e("用 AI 生成", "wpslug"); ?>
                 </button>
@@ -66,8 +67,8 @@ trait WPSlug_Admin_Editor_Bulk_Trait
                 </button>
             </p>
             <p class="wpslug-editor-status description" aria-live="polite"></p>
-            <label class="wpslug-disable-section" style="display:block;margin-top:8px;">
-                <input type="checkbox" name="wpslug_disable_conversion" value="1" style="margin-right: 5px;">
+            <label class="wpslug-disable-section">
+                <input type="checkbox" name="wpslug_disable_conversion" value="1">
                 <?php esc_html_e(
                     "Disable automatic slug conversion for this post",
                     "wpslug"

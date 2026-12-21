@@ -65,8 +65,8 @@ trait WPSlug_Settings_Validation_Trait
     public function getFrameworkStrings()
     {
         return [
-            "on" => __("On", "wpslug"),
-            "off" => __("Off", "wpslug"),
+            "on" => __("已开启", "wpslug"),
+            "off" => __("未开启", "wpslug"),
             "secret_saved" => __("A value is saved and is not shown for security. Leave empty to keep it.", "wpslug"),
             "secret_empty" => __("Not filled in yet.", "wpslug"),
             "secret_clear" => __("Clear the saved value", "wpslug"),

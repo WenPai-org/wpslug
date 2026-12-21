@@ -27,6 +27,9 @@ trait WPSlug_Admin_Assets_Ajax_Trait
         if (!$options["enable_conversion"]) {
             return;
         }
+        $settings_url = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::settings_url(["tab" => "settings"])
+            : admin_url("options-general.php?page=wpslug&tab=settings");
         ?>
         <div class="notice notice-info">
             <p>
@@ -38,9 +41,7 @@ trait WPSlug_Admin_Assets_Ajax_Trait
                     "Your slugs are automatically converted based on your WP Slug settings.",
                     "wpslug"
                 ); ?>
-                <a href="<?php echo esc_url(admin_url(
-                    "options-general.php?page=wpslug&tab=settings"
-                )); ?>" class="button button-small" style="margin-left: 10px;">
+                <a href="<?php echo esc_url($settings_url); ?>" class="button button-small">
                     <?php esc_html_e("Configure WP Slug", "wpslug"); ?>
                 </a>
             </p>
@@ -79,7 +80,15 @@ trait WPSlug_Admin_Assets_Ajax_Trait
 
     public function enqueueScripts($hook)
     {
-        if ("toplevel_page_wpslug" === $hook || "settings_page_wpslug" === $hook) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page slug check for asset scoping.
+        $current_page = isset($_GET["page"]) ? sanitize_key(wp_unslash($_GET["page"])) : "";
+        $is_wpslug_page = "toplevel_page_wpslug" === $hook
+            || "settings_page_wpslug" === $hook
+            || ("" !== $this->page_hook && $hook === $this->page_hook)
+            || (is_string($hook) && "_page_wpslug" === substr($hook, -12))
+            || "wpslug" === $current_page;
+
+        if ($is_wpslug_page) {
             $this->enqueueSettingsAssets();
             return;
         }
@@ -205,8 +214,9 @@ trait WPSlug_Admin_Assets_Ajax_Trait
             true
         );
 
-        $wpmind_ready =
-            function_exists("wpmind_is_available") && wpmind_is_available();
+        $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_available()
+            : (function_exists("wpmind_is_available") && wpmind_is_available());
 
         wp_localize_script("wpslug-editor", "wpslugEditor", [
             "ajaxUrl" => admin_url("admin-ajax.php"),

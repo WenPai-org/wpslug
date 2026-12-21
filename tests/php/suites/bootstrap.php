@@ -110,6 +110,14 @@ class WP_Error {
     public function get_error_data() { return null; }
 }
 
+if (!function_exists('sanitize_html_class')) {
+    function sanitize_html_class($c, $fallback = '') {
+        $s = preg_replace('/[^A-Za-z0-9_-]/', '', (string) $c);
+        return '' === $s ? (string) $fallback : $s;
+    }
+}
+
+require WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-suite-integration.php';
 require WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-validator.php';
 require WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-settings.php';
 require WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-pinyin.php';

@@ -17,16 +17,15 @@ trait WPSlug_Admin_Page_Trait
             wp_die(esc_html__("You do not have sufficient permissions to access this page.", "wpslug"));
         }
         check_admin_referer("wpslug_reset");
+        $tools_url = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::settings_url(["tab" => "tools"])
+            : admin_url("options-general.php?page=wpslug&tab=tools");
         if (empty($_POST["wpslug_reset_confirm"])) {
-            wp_safe_redirect(admin_url("options-general.php?page=wpslug&tab=tools&wpslug_notice=reset-confirm"));
+            wp_safe_redirect(add_query_arg("wpslug_notice", "reset-confirm", $tools_url));
             exit;
         }
         delete_option("wpslug_options");
-        wp_safe_redirect(
-            admin_url(
-                "options-general.php?page=wpslug&tab=tools&settings-updated=true"
-            )
-        );
+        wp_safe_redirect(add_query_arg("settings-updated", "true", $tools_url));
         exit;
     }
 
@@ -39,7 +38,9 @@ trait WPSlug_Admin_Page_Trait
      */
     public function actionLinks($links)
     {
-        $url = admin_url("options-general.php?page=wpslug");
+        $url = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::settings_url()
+            : admin_url("options-general.php?page=wpslug");
         array_unshift(
             $links,
             '<a href="' . esc_url($url) . '">' . esc_html__("设置", "wpslug") . "</a>"
@@ -76,21 +77,27 @@ trait WPSlug_Admin_Page_Trait
     public function addAdminMenu()
     {
         if (class_exists("Wenpai_Admin_Menu", false)) {
-            Wenpai_Admin_Menu::register([
+            $hook = Wenpai_Admin_Menu::register([
                 "slug" => "wpslug",
                 "label" => __("Slug", "wpslug"),
                 "title" => __("WPSlug Settings", "wpslug"),
                 "render" => [$this, "displayAdminPage"],
             ]);
+            if (is_string($hook)) {
+                $this->page_hook = $hook;
+            }
             return;
         }
-        add_options_page(
+        $hook = add_options_page(
             __("WPSlug Settings", "wpslug"),
             __("Slug", "wpslug"),
             "manage_options",
             "wpslug",
             [$this, "displayAdminPage"]
         );
+        if (is_string($hook)) {
+            $this->page_hook = $hook;
+        }
     }
 
     public function registerSettings()
@@ -138,7 +145,9 @@ trait WPSlug_Admin_Page_Trait
 
         $quota = $this->settings->pullWpmindQuotaNotice();
         if (is_array($quota)) {
-            $wpmind_url = admin_url("options-general.php?page=wpmind");
+            $wpmind_url = class_exists("WPSlug_Suite_Integration", false)
+                ? WPSlug_Suite_Integration::wpmind_settings_url()
+                : admin_url("options-general.php?page=wpmind");
             echo '<div class="notice notice-warning is-dismissible"><p>';
             echo esc_html__(
                 "WPMind quota or budget was exceeded while generating a slug. WPSlug fell back to local pinyin so the save was not blocked.",
@@ -227,13 +236,12 @@ trait WPSlug_Admin_Page_Trait
         $f = $fw->fields()[$id];
         $rid = "wpslug-row-" . $id;
         ob_start();
-        $fw->render_control($id, ["labelledby" => $rid . "-t", "describedby" => $rid . "-d"]);
+        $fw->render_control($id, ["labelledby" => $rid . "-t"]);
         $control = (string) ob_get_clean();
         echo Wenpai_Admin_UI::row_html([
             "title" => $f["label"],
             "title_id" => $rid . "-t",
-            "desc" => $f["desc"],
-            "desc_id" => $rid . "-d",
+            "tip" => $f["desc"],
             "control_html" => $control,
             "attrs" => $this->dependsAttrList((array) $f["depends_on"]),
         ]);
@@ -301,8 +309,11 @@ trait WPSlug_Admin_Page_Trait
             wenpai_admin_ui_boot();
         }
         $url = static function ($t, $extra = []) {
-            $args = array_merge(["page" => "wpslug", "tab" => $t], $extra);
-            return admin_url("options-general.php?" . http_build_query($args));
+            $args = array_merge(["tab" => $t], $extra);
+            if (class_exists("WPSlug_Suite_Integration", false)) {
+                return WPSlug_Suite_Integration::settings_url($args);
+            }
+            return admin_url("options-general.php?" . http_build_query(array_merge(["page" => "wpslug"], $args)));
         };
         include WPSLUG_PLUGIN_DIR . "templates/admin/page.php";
     }
@@ -337,12 +348,71 @@ trait WPSlug_Admin_Page_Trait
     }
 
     /**
+     * Render the S1 dual-state contextual linkage row for WPMind in translation settings.
+     *
+     * Active: shows synced state + direct button to WPMind settings.
+     * Inactive + non-whitelabel: calm suggestion pointing to wpcy.com/mind.
+     * Inactive + whitelabel: hidden.
+     *
+     * @return void
+     */
+    private function renderWpmindTranslationSlot()
+    {
+        if (!class_exists("Wenpai_Admin_UI", false)) {
+            return;
+        }
+        $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_available()
+            : (function_exists("wpmind_is_available") && wpmind_is_available());
+        $wpmind_installed = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::is_wpmind_installed_active()
+            : ($wpmind_ready || defined("WPMIND_VERSION") || class_exists("\\WPMind\\Plugin", false) || class_exists("\\WPMind\\WPMind", false));
+        $display = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::display()
+            : ["homepage_url" => "https://wpcy.com/slug", "docs_url" => "https://wpcy.com/slug", "whitelabel" => false];
+        if (!$wpmind_ready && !$wpmind_installed && !empty($display["whitelabel"])) {
+            return;
+        }
+        $wpmind_url = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::wpmind_settings_url()
+            : admin_url("options-general.php?page=wpmind");
+
+        if ($wpmind_ready) {
+            $state = "ok";
+            $desc = __("英文翻译模式已可直接复用文派心思模型路由，无需重复填写第三方翻译密钥。", "wpslug");
+            $pill = ["text" => __("已联动文派心思", "wpslug"), "state" => "ok"];
+            $btn = ["label" => __("打开心思", "wpslug"), "href" => $wpmind_url, "variant" => "secondary", "size" => "sm"];
+        } elseif ($wpmind_installed) {
+            $state = "warn";
+            $desc = __("已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。", "wpslug");
+            $pill = ["text" => __("待配置", "wpslug"), "state" => "warn"];
+            $btn = ["label" => __("配置心思", "wpslug"), "href" => $wpmind_url, "variant" => "secondary", "size" => "sm"];
+        } else {
+            $state = "";
+            $desc = __("未安装时本地拼音仍可正常使用。安装文派心思后可复用统一 AI 模型路由，免重复填写翻译密钥。", "wpslug");
+            $pill = ["text" => __("未安装", "wpslug"), "state" => "mute"];
+            $btn = ["label" => __("了解心思", "wpslug"), "href" => "https://wpcy.com/mind", "target" => "_blank", "variant" => "ghost", "size" => "sm"];
+        }
+
+        echo Wenpai_Admin_UI::row_html([
+            "class" => "wpslug-wpmind-s1",
+            "icon" => "sparkle",
+            "state" => $state,
+            "title" => __("文派心思模型路由", "wpslug"),
+            "desc" => $desc,
+            "pill" => $pill,
+            "control_html" => Wenpai_Admin_UI::button_html($btn),
+        ]);
+    }
+
+    /**
      * Translation. Key fields follow translation_service through depends_on;
      * Test Connection is a kit field action on google_api_key and
-     * baidu_secret_key; WPMind is the kit read-only status field.
+     * baidu_secret_key; WPMind is the kit read-only status field plus S1 slot.
      */
     private function renderTranslationSettings($options)
     {
+        $this->renderWpmindTranslationSlot();
         $this->field("translation_service");
         $this->field("translation_source_lang");
         $this->field("translation_target_lang");

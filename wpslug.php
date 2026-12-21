@@ -100,6 +100,7 @@ class WPSlug
 
         $this->loadDependencies();
         $this->loadTextdomain();
+        WPSlug_Suite_Integration::init();
         WPSlug_Abilities::init();
         $this->core = new WPSlug_Core();
         new WPSlug_Updater( WPSLUG_PLUGIN_BASENAME, WPSLUG_VERSION );
@@ -227,6 +228,7 @@ class WPSlug
     private function loadDependencies()
     {
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-validator.php";
+        require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-suite-integration.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-settings.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-pinyin.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-optimizer.php";
@@ -419,7 +421,10 @@ if (is_admin()) {
             // Read-only activation context flag supplied by WordPress core.
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             if (!isset($_GET['activate-multi'])) {
-                wp_safe_redirect(admin_url('options-general.php?page=wpslug'));
+                $redirect = class_exists('WPSlug_Suite_Integration', false)
+                    ? WPSlug_Suite_Integration::settings_url()
+                    : admin_url('options-general.php?page=wpslug');
+                wp_safe_redirect($redirect);
                 exit;
             }
         }

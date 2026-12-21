@@ -31,21 +31,24 @@ trait WPSlug_Admin_Page_Trait
 
 
     /**
-     * Plugins list: Settings before Deactivate.
+     * Register standardized WordPress Plugins list (`plugins.php`) action and row meta links.
      *
-     * @param string[] $links Action links.
-     * @return string[]
+     * @return void
      */
-    public function actionLinks($links)
+    public function registerPluginLinks()
     {
-        $url = class_exists("WPSlug_Suite_Integration", false)
-            ? WPSlug_Suite_Integration::settings_url()
-            : admin_url("options-general.php?page=wpslug");
-        array_unshift(
-            $links,
-            '<a href="' . esc_url($url) . '">' . esc_html__("设置", "wpslug") . "</a>"
+        if (!defined("WPSLUG_PLUGIN_FILE") || !class_exists("Wenpai_Admin_Shell", false)) {
+            return;
+        }
+        Wenpai_Admin_Shell::register_plugin_links(
+            WPSLUG_PLUGIN_FILE,
+            [
+                "slug" => "wpslug",
+                "menu_slug" => "wpslug",
+                "homepage_url" => "https://wpcy.com/slug",
+                "docs_url" => "https://wpcy.com/document",
+            ]
         );
-        return $links;
     }
 
     /**

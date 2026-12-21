@@ -1,12 +1,12 @@
 <?php
 
 /*
-Plugin Name: WPSlug
+Plugin Name: 文派别名
 Plugin URI: https://wpcy.com/slug
-Description: Advanced slug management plugin with Chinese Pinyin support and SEO optimization.
+Description: 文派别名（WPSlug）：自动将文章、页面、分类与媒体的中文标题转为拼音或英文固定链接别名，支持与文派心思联动翻译。
 Version: 1.3.3
-Author: WPCY.COM
-Author URI: https://wpcy.com/slug
+Author: 文派开源
+Author URI: https://wpcy.com
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: wpslug
@@ -22,6 +22,7 @@ if (!defined("ABSPATH")) {
 }
 
 define("WPSLUG_VERSION", "1.3.3");
+define("WPSLUG_PLUGIN_FILE", __FILE__);
 define("WPSLUG_PLUGIN_DIR", plugin_dir_path(__FILE__));
 define("WPSLUG_PLUGIN_URL", plugin_dir_url(__FILE__));
 define("WPSLUG_PLUGIN_BASENAME", plugin_basename(__FILE__));

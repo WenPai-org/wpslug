@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall cleanup for WPSlug (文派素格).
+ * Uninstall cleanup for WPSlug (文派别名).
  *
  * Removes WPSlug-owned options, transients, and scheduled hooks on single-site
  * and multisite installations while preserving post, term, and media slugs as

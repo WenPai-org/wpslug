@@ -145,7 +145,7 @@ Wenpai_Admin_Shell::open([
           $wpslug_mind_ctl = Wenpai_Admin_UI::button_html([
               "label" => __("配置心思", "wpslug"),
               "href" => $wpslug_wpmind_url,
-              "variant" => "secondary",
+              "variant" => "ghost",
               "size" => "sm",
           ]);
       } elseif (!$wpslug_wl) {
@@ -253,7 +253,13 @@ Wenpai_Admin_Shell::open([
                 "level" => "warn",
                 "wrap" => false,
                 "text_html" => esc_html__("已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。", "wpslug")
-                    . ' <a href="' . esc_url($wpslug_wpmind_url) . '">' . esc_html__("配置心思", "wpslug") . "</a>",
+                    . " "
+                    . Wenpai_Admin_UI::button_html([
+                        "label" => __("配置心思", "wpslug"),
+                        "href" => $wpslug_wpmind_url,
+                        "variant" => "ghost",
+                        "size" => "sm",
+                    ]),
             ]);
             ?>
             <?php elseif (!$wpslug_mind && !$wpslug_wl) : ?>

@@ -142,6 +142,9 @@ class WPSlug_Suite_Integration
      */
     public static function is_wpmind_available()
     {
+        if (class_exists('WPSlug_Eco_Services', false) && !WPSlug_Eco_Services::is_enabled('wpmind_ai_gateway')) {
+            return false;
+        }
         $default = function_exists('wpmind_is_available') && (bool) wpmind_is_available();
         if (function_exists('apply_filters')) {
             return (bool) apply_filters('wpmind_is_available', $default); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WPMind L1 contract.

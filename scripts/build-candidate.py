@@ -58,8 +58,11 @@ REQUIRED_RUNTIME_PATHS = (
     "readme.txt",
     "LICENSE",
     "templates/admin/page.php",
+    "includes/class-wenpai-updater.php",
+    "includes/class-wpslug-eco-services.php",
     "lib/wenpai-admin-ui/VERSION",
     "lib/wenpai-admin-ui/php/load.php",
+    "lib/wenpai-admin-ui/core/load.php",
 )
 
 

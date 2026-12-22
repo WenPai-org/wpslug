@@ -247,7 +247,7 @@ trait WPSlug_Core_Post_Hooks_Trait {
             '自動草稿',
         );
         if (function_exists('__')) {
-            $placeholders[] = __('Auto Draft'); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- Match WP core auto-draft title.
+            $placeholders[] = __('Auto Draft', 'wpslug');
         }
 
         return in_array($normalized, $placeholders, true);

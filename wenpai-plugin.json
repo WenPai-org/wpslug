@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "slug": "wpslug",
+  "name_zh": "文派别名",
+  "name_en": "WPSlug",
+  "tagline_zh": "自动将文章、页面、分类与媒体的中文标题转为拼音或英文固定链接别名，支持与文派心思联动翻译。",
+  "tier": "A",
+  "brand_style": "wenpai",
+  "channel": "wenpai",
+  "multisite_profile": "M1",
+  "lifecycle": "active",
+  "version": "1.3.3",
+  "requires_wp": "6.0",
+  "tested_wp": "7.2",
+  "requires_php": "7.4",
+  "urls": {
+    "home": "https://wpcy.com/slug",
+    "docs": "https://wpcy.com/document",
+    "support": "https://meta.cyberforums.com/new-topic?category_id=2&tags=wpslug"
+  },
+  "affiliated_plugins": [
+    "wp-china-yes",
+    "wpmind",
+    "wpbridge"
+  ],
+  "include_paths": [
+    "wpslug.php",
+    "uninstall.php",
+    "readme.txt",
+    "LICENSE",
+    "assets",
+    "includes",
+    "languages",
+    "lib",
+    "templates"
+  ]
+}

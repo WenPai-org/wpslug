@@ -1,9 +1,9 @@
 <?php
 
 /*
-Plugin Name: 文派别名
+Plugin Name: 文派素格
 Plugin URI: https://wpcy.com/slug
-Description: 文派别名（WPSlug）：自动将文章、页面、分类与媒体的中文标题转为拼音或英文固定链接别名，支持与文派心思联动翻译。
+Description: 文派素格（WPSlug）：自动将文章、页面、分类与媒体的中文标题转为拼音或英文固定链接别名，支持与文派心思联动翻译。
 Version: 1.3.3
 Author: 文派开源
 Author URI: https://wpcy.com
@@ -34,9 +34,9 @@ define("WPSLUG_PLUGIN_BASENAME", plugin_basename(__FILE__));
 require_once WPSLUG_PLUGIN_DIR . "lib/wenpai-admin-ui/php/load.php";
 
 function wpslug_brand_name() {
-    $name = apply_filters("wpslug_brand_name", "文派别名");
+    $name = apply_filters("wpslug_brand_name", "文派素格");
     $name = is_string($name) ? trim($name) : "";
-    return $name !== "" ? $name : "文派别名";
+    return $name !== "" ? $name : "文派素格";
 }
 
 function wpslug_plugin_name() {

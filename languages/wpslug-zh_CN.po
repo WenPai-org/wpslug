@@ -25,7 +25,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: wpslug.php includes/class-wpslug-admin.php:662
 msgid "WPSlug"
-msgstr "文派别名"
+msgstr "文派素格"
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
@@ -67,7 +67,7 @@ msgstr "文派别名设置"
 msgid ""
 "WPMind quota or budget was exceeded while generating a slug. WPSlug fell "
 "back to local pinyin so the save was not blocked."
-msgstr "生成别名时文派心思额度或预算不足。文派别名已回退本地拼音，保存未中断。"
+msgstr "生成别名时文派心思额度或预算不足。文派素格已回退本地拼音，保存未中断。"
 
 #. translators: %s: WPMind settings URL.
 #: includes/class-wpslug-admin.php:189
@@ -154,15 +154,15 @@ msgstr "获取 API 密钥"
 
 #: includes/class-wpslug-admin.php:480
 msgid "WP Slug Plugin Active"
-msgstr "文派别名插件已激活"
+msgstr "文派素格插件已激活"
 
 #: includes/class-wpslug-admin.php:484
 msgid "Your slugs are automatically converted based on your WP Slug settings."
-msgstr "您的别名根据您的文派别名设置自动转换。"
+msgstr "您的别名根据您的文派素格设置自动转换。"
 
 #: includes/class-wpslug-admin.php:491
 msgid "Configure WP Slug"
-msgstr "配置文派别名"
+msgstr "配置文派素格"
 
 #: includes/class-wpslug-admin.php:598
 msgid "Converting..."
@@ -219,7 +219,7 @@ msgstr "先预览，确认后再写入。不会在自动保存时静默覆盖。
 
 #: includes/class-wpslug-admin.php:688
 msgid "You are not allowed to manage WPSlug settings."
-msgstr "你没有权限管理文派别名设置。"
+msgstr "你没有权限管理文派素格设置。"
 
 #: includes/class-wpslug-admin.php:760
 msgid "Could not connect to Google Translate. Please check the key."
@@ -247,7 +247,7 @@ msgstr "连接正常。"
 
 #: includes/class-wpslug-admin.php:818
 msgid "WPSlug 预览"
-msgstr "文派别名预览"
+msgstr "文派素格预览"
 
 #: includes/class-wpslug-admin.php:852
 msgid "Disable automatic slug conversion for this post"
@@ -1396,19 +1396,19 @@ msgstr "支持"
 
 #: wpslug.php:111
 msgid "WPSlug requires PHP 7.4 or higher. Please upgrade your PHP version."
-msgstr "文派别名需要 PHP 7.4 或更高版本。请升级 PHP。"
+msgstr "文派素格需要 PHP 7.4 或更高版本。请升级 PHP。"
 
 #: wpslug.php:120
 msgid ""
 "WPSlug requires WordPress 6.0 or higher. Please upgrade your WordPress "
 "version."
-msgstr "文派别名需要 WordPress 6.0 或更高版本。请升级 WordPress。"
+msgstr "文派素格需要 WordPress 6.0 或更高版本。请升级 WordPress。"
 
 #: wpslug.php:188
 msgid ""
 "WP Slug plugin requirements not met. Please check your PHP and WordPress "
 "versions."
-msgstr "文派别名插件要求未满足。请检查您的 PHP 和 WordPress 版本。"
+msgstr "文派素格插件要求未满足。请检查您的 PHP 和 WordPress 版本。"
 
 #: wpslug.php:189 wpslug.php:209
 msgid "Plugin Activation Error"

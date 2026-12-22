@@ -8,6 +8,7 @@ from .css_rules import (
     TOKENS_CSS,
     WPCY_TOKENS_CSS,
     _FALLBACK,
+    inline_styles,
     lint_inline_styles,
     raw_colors,
     spacing_scale,
@@ -64,7 +65,6 @@ BANNED_COPY_SUBSTR = (
     "Quorum",
     "Vantages",
     "文派对象存储",
-    "文派素格",
     "文派桥接",
     "Git It Write",
 )

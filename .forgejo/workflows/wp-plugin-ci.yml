@@ -165,9 +165,22 @@ jobs:
           set -euo pipefail
           ASSET_DIR=$(mktemp -d /tmp/wpslug-wp-env.XXXXXX)
           CORE_DIR="${ASSET_DIR}/wordpress-core"
-          TARBALL="${ASSET_DIR}/wordpress-7.0.3.tar.gz"
-          if curl --http1.1 --retry 2 --connect-timeout 15 --max-time 60 -fsSL \
-            "https://downloads.wenpai.net/release/wordpress-7.0.3.tar.gz" -o "${TARBALL}"; then
+          CACHE_DIR="${HOME}/.cache/wpslug"
+          mkdir -p "${CACHE_DIR}"
+          TARBALL="${CACHE_DIR}/wordpress-7.0.3.tar.gz"
+          if [ ! -s "${TARBALL}" ] || ! tar -tzf "${TARBALL}" >/dev/null 2>&1; then
+            TMP_TB="${TARBALL}.part.$$"
+            for attempt in 1 2 3 4; do
+              if curl --http1.1 -C - --retry 3 --connect-timeout 20 --max-time 300 -fsSL \
+                "https://downloads.wenpai.net/release/wordpress-7.0.3.tar.gz" -o "${TMP_TB}" && \
+                tar -tzf "${TMP_TB}" >/dev/null 2>&1; then
+                mv -f "${TMP_TB}" "${TARBALL}"
+                break
+              fi
+              sleep 3
+            done
+          fi
+          if [ -s "${TARBALL}" ] && tar -tzf "${TARBALL}" >/dev/null 2>&1; then
             mkdir -p "${CORE_DIR}"
             tar -xzf "${TARBALL}" --strip-components=1 -C "${CORE_DIR}"
           else

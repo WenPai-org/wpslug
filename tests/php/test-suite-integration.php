@@ -104,7 +104,7 @@ function wp_create_nonce($action = '') { return 'nonce-' . $action; }
 function wp_kses($html, $allowed = []) { return (string) $html; }
 function wp_kses_allowed_html($context = 'post') { return []; }
 function is_wp_error($thing) { return $thing instanceof WP_Error; }
-function wpslug_brand_name() { return '文派别名'; }
+function wpslug_brand_name() { return '文派素格'; }
 function wpslug_plugin_name() { return 'WPSlug'; }
 
 class WP_Error {
@@ -146,7 +146,7 @@ WPSlug_Suite_Integration::init();
 
 // 1. L0: wenpai_plugin_display default and white-label masking.
 $display_default = WPSlug_Suite_Integration::display();
-$assert('文派别名' === $display_default['brand'] && 'WPSlug' === $display_default['plugin_name'], 'default display brand and plugin_name');
+$assert('文派素格' === $display_default['brand'] && 'WPSlug' === $display_default['plugin_name'], 'default display brand and plugin_name');
 $assert('https://wpcy.com/slug' === $display_default['docs_url'] && false === $display_default['whitelabel'], 'default display exposes wpcy.com/slug docs_url');
 
 add_filter('wenpai_plugin_display', static function ($defaults, $slug) {

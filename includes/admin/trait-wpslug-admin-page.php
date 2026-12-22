@@ -79,6 +79,9 @@ trait WPSlug_Admin_Page_Trait
 
     public function addAdminMenu()
     {
+        if (class_exists("WPSlug_Multisite_Store", false) && WPSlug_Multisite_Store::should_hide_subsite_menu()) {
+            return;
+        }
         if (class_exists("Wenpai_Admin_Menu", false)) {
             $hook = Wenpai_Admin_Menu::register([
                 "slug" => "wpslug",

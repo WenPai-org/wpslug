@@ -169,10 +169,13 @@ trait WPSlug_Settings_Validation_Trait
     public function validateOptions($options)
     {
         $fw = $this->getFramework();
-        if ($fw) {
-            return $fw->sanitize(is_array($options) ? $options : []);
+        $validated = $fw
+            ? $fw->sanitize(is_array($options) ? $options : [])
+            : $this->validateOptionsLegacy($options);
+        if (is_array($validated) && class_exists("WPSlug_Multisite_Store", false)) {
+            $validated = WPSlug_Multisite_Store::enforce_subsite_locks($validated);
         }
-        return $this->validateOptionsLegacy($options);
+        return $validated;
     }
 
     public function validateOptionsLegacy($options)

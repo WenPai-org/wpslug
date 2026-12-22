@@ -84,9 +84,11 @@ trait WPSlug_Admin_Assets_Ajax_Trait
         $current_page = isset($_GET["page"]) ? sanitize_key(wp_unslash($_GET["page"])) : "";
         $is_wpslug_page = "toplevel_page_wpslug" === $hook
             || "settings_page_wpslug" === $hook
+            || "settings_page_wpslug-network" === $hook
             || ("" !== $this->page_hook && $hook === $this->page_hook)
             || (is_string($hook) && "_page_wpslug" === substr($hook, -12))
-            || "wpslug" === $current_page;
+            || "wpslug" === $current_page
+            || "wpslug-network" === $current_page;
 
         if ($is_wpslug_page) {
             $this->enqueueSettingsAssets();

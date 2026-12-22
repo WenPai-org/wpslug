@@ -10,9 +10,14 @@ parameters:
         - includes/class-wpslug-admin.php
         - includes/class-wenpai-updater.php
         - includes/class-wpslug-eco-services.php
+        - includes/class-wpslug-multisite-store.php
+        - includes/class-wpslug-multisite-ui.php
+        - includes/class-wpslug-telemetry.php
+        - includes/Demo
     scanDirectories:
         - includes
         - lib/wenpai-admin-ui/core
+        - lib/wenpai-admin-ui/php
     scanFiles:
         - lib/wenpai-admin-ui/php/class-wenpai-admin-menu.php
         - includes/class-wpslug-settings.php

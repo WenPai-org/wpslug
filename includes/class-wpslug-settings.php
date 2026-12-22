@@ -71,6 +71,17 @@ class WPSlug_Settings
     public function getOptions()
     {
         $options = get_option($this->option_name, []);
+        $options = is_array($options) ? $options : [];
+        if (
+            function_exists("is_multisite") &&
+            is_multisite() &&
+            class_exists("WPSlug_Multisite_Store", false)
+        ) {
+            return WPSlug_Multisite_Store::resolve_effective_options(
+                $this->defaults,
+                $options
+            );
+        }
         return wp_parse_args($options, $this->defaults);
     }
 

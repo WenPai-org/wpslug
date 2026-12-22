@@ -104,8 +104,12 @@ class WPSlug
 
         $this->loadDependencies();
         $this->loadTextdomain();
+        WPSlug_Multisite_Store::register_cleanup_hook();
         WPSlug_Suite_Integration::init();
         WPSlug_Abilities::init();
+        if (is_admin()) {
+            WPSlug_Multisite_UI::init();
+        }
         $this->core = new WPSlug_Core();
         $this->updater = new WPSlug_Updater( WPSLUG_PLUGIN_BASENAME, WPSLUG_VERSION );
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Cross-plugin WPMind ecosystem integration contract.
@@ -232,6 +236,9 @@ class WPSlug
     private function loadDependencies()
     {
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-validator.php";
+        require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-multisite-store.php";
+        require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-multisite-ui.php";
+        require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-telemetry.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-suite-integration.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-settings.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-pinyin.php";
@@ -243,6 +250,8 @@ class WPSlug
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-eco-services.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-abilities.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wenpai-updater.php";
+        require_once WPSLUG_PLUGIN_DIR . "includes/Demo/DemoCatalog.php";
+        require_once WPSLUG_PLUGIN_DIR . "includes/Demo/DemoFixtures.php";
 
         if (is_admin()) {
             require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-admin.php";
@@ -250,7 +259,9 @@ class WPSlug
 
         if (defined("WP_CLI") && WP_CLI) {
             require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-cli.php";
+            require_once WPSLUG_PLUGIN_DIR . "includes/Demo/DemoCliCommand.php";
             WP_CLI::add_command("slug", "WPSlug_CLI");
+            WP_CLI::add_command("wpslug demo", "\\WPSlug\\Demo\\DemoCliCommand");
         }
     }
 
@@ -324,7 +335,13 @@ class WPSlug
             if ($this->core) {
                 $this->core->deactivate();
             }
-            
+
+            if (class_exists('WPSlug_Telemetry', false)) {
+                WPSlug_Telemetry::clear_scheduled_cron();
+            } elseif (function_exists('wp_clear_scheduled_hook')) {
+                wp_clear_scheduled_hook('wenpai_core_usage_beacon_wpslug');
+            }
+
             delete_option('wpslug_activation_redirect');
             
         } catch (Exception $e) {
@@ -381,10 +398,25 @@ class WPSlug
         $settings = new WPSlug_Settings();
         $settings->uninstall();
 
-        delete_option('wpslug_activation_redirect');
+        foreach (
+            [
+                'wpslug_activation_redirect',
+                'wpslug_ms_store',
+                'wpslug_telemetry_opt_in',
+                'wpslug_eco_services',
+                '_wpslug_demo_backup',
+                '_wpslug_demo_state',
+                '_wpslug_demo_meta',
+            ] as $extra_opt
+        ) {
+            delete_option($extra_opt);
+        }
         if (function_exists('delete_transient')) {
             delete_transient('wpslug_admin_tab');
             delete_transient('wpslug_wpmind_quota_notice');
+        }
+        if (function_exists('wp_clear_scheduled_hook')) {
+            wp_clear_scheduled_hook('wenpai_core_usage_beacon_wpslug');
         }
     }
 

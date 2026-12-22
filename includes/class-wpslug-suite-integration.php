@@ -441,7 +441,7 @@ class WPSlug_Suite_Integration
             'name' => $entry_name,
             'desc' => $linked
                 ? __('文章、分类与媒体别名转换已接入文派心思，复用站点模型路由与额度。', 'wpslug')
-                : __('已安装文派素格，开启语义拼音或 AI 翻译后即可复用文派心思模型路由。', 'wpslug'),
+                : __('已安装文派别名，开启语义拼音或 AI 翻译后即可复用文派心思模型路由。', 'wpslug'),
             'feature' => !empty($snapshot['ai_features'])
                 ? implode(' / ', $snapshot['ai_features'])
                 : __('AI 别名转换', 'wpslug'),

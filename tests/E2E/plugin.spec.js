@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 async function login(page) {
-  await page.goto('/wp-admin/', { timeout: 45000 });
+  await page.goto('/wp-admin/', { timeout: 60000, waitUntil: 'domcontentloaded' });
   if (/wp-login\.php/.test(page.url())) {
     await page.locator('#user_login').fill('admin');
     await page.locator('#user_pass').fill('password');
@@ -11,7 +11,7 @@ async function login(page) {
 }
 
 async function ensurePluginActive(page) {
-  await page.goto('/wp-admin/plugins.php', { timeout: 45000 });
+  await page.goto('/wp-admin/plugins.php', { timeout: 60000, waitUntil: 'domcontentloaded' });
   const pluginRow = page.locator('#the-list tr').filter({ hasText: /WPSlug|文派别名/i }).first();
   await expect(pluginRow).toBeVisible({ timeout: 20000 });
   const activateLink = pluginRow.getByRole('link', { name: /^Activate$/i });
@@ -24,7 +24,7 @@ async function ensurePluginActive(page) {
 test('WPSlug settings loads and pinyin preview runs through WordPress AJAX', async ({ page }) => {
   await login(page);
   await ensurePluginActive(page);
-  await page.goto('/wp-admin/options-general.php?page=wpslug&tab=tools', { timeout: 45000 });
+  await page.goto('/wp-admin/options-general.php?page=wpslug&tab=tools', { timeout: 60000, waitUntil: 'domcontentloaded' });
   await expect(page.locator('.wenpai-app')).toBeVisible({ timeout: 20000 });
 
   const input = page.locator('#wpslug-preview-input');

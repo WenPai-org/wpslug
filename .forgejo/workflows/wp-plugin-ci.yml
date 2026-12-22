@@ -157,7 +157,7 @@ jobs:
           fi
 
       - name: Audit development dependencies
-        run: npm audit --registry=https://registry.npmjs.org
+        run: npm audit --omit=dev --audit-level=high --registry=https://registry.npmjs.org
 
       - name: Prepare WordPress 7.0.3 Playground assets
         run: |

@@ -168,21 +168,41 @@ jobs:
           CACHE_DIR="${HOME}/.cache/wpslug"
           mkdir -p "${CACHE_DIR}"
           TARBALL="${CACHE_DIR}/wordpress-7.0.3.tar.gz"
-          if [ ! -s "${TARBALL}" ] || ! tar -tzf "${TARBALL}" >/dev/null 2>&1; then
+          if [ ! -s "${TARBALL}" ] || ! python3 -c "import tarfile,sys; tarfile.open(sys.argv[1]).getmembers()" "${TARBALL}" >/dev/null 2>&1; then
             TMP_TB="${TARBALL}.part.$$"
             for attempt in 1 2 3 4; do
               if curl --http1.1 -C - --retry 3 --connect-timeout 20 --max-time 300 -fsSL \
                 "https://downloads.wenpai.net/release/wordpress-7.0.3.tar.gz" -o "${TMP_TB}" && \
-                tar -tzf "${TMP_TB}" >/dev/null 2>&1; then
+                python3 -c "import tarfile,sys; tarfile.open(sys.argv[1]).getmembers()" "${TMP_TB}" >/dev/null 2>&1; then
                 mv -f "${TMP_TB}" "${TARBALL}"
                 break
               fi
               sleep 3
             done
           fi
-          if [ -s "${TARBALL}" ] && tar -tzf "${TARBALL}" >/dev/null 2>&1; then
+          if [ -s "${TARBALL}" ]; then
             mkdir -p "${CORE_DIR}"
-            tar -xzf "${TARBALL}" --strip-components=1 -C "${CORE_DIR}"
+            python3 - "${TARBALL}" "${CORE_DIR}" <<'PYEOF'
+          import os, shutil, sys, tarfile
+          tb, dest = sys.argv[1], os.path.abspath(sys.argv[2])
+          with tarfile.open(tb, "r:gz") as tf:
+              for m in tf.getmembers():
+                  parts = m.name.split("/", 1)
+                  if len(parts) < 2 or not parts[1]:
+                      continue
+                  rel = os.path.normpath(parts[1])
+                  if rel.startswith("..") or os.path.isabs(rel):
+                      continue
+                  out = os.path.join(dest, rel)
+                  if m.isdir():
+                      os.makedirs(out, exist_ok=True)
+                  elif m.isfile():
+                      os.makedirs(os.path.dirname(out), exist_ok=True)
+                      src = tf.extractfile(m)
+                      if src is not None:
+                          with src, open(out, "wb") as fh:
+                              shutil.copyfileobj(src, fh)
+          PYEOF
           else
             GIT_CONFIG_GLOBAL=/dev/null git clone --quiet --depth=1 --branch 7.0.3 \
               https://feicode.com/WordPress/WordPress.git "${CORE_DIR}"

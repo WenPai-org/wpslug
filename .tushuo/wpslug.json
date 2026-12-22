@@ -1,0 +1,154 @@
+{
+  "name": "wpslug",
+  "title": "文派素格（WPSlug）快速上手与配置教程",
+  "plugin": "wpslug",
+  "preset": "tutorial",
+  "wpAdminPath": "options-general.php?page=wpslug&tab=overview",
+  "readyWait": 800,
+  "setup": [
+    {
+      "waitFor": ".wenpai-app",
+      "timeout": 10000
+    }
+  ],
+  "shots": [
+    {
+      "name": "overview",
+      "title": "查看别名转换总览与运行状态",
+      "caption": "进入文派素格概览页，可快速确认当前转换模式、文派心思联动状态以及生效文章类型范围。",
+      "do": [
+        {
+          "waitFor": ".wenpai-stack",
+          "timeout": 10000
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": ".wenpai-stack .card .wenpai-row:nth-of-type(1)",
+          "label": "确认当前别名转换开关与生效模式"
+        },
+        {
+          "n": 2,
+          "sel": ".wenpai-stack .card .wenpai-row:nth-of-type(2)",
+          "label": "查看文派心思 AI 模型路由联动状态"
+        },
+        {
+          "n": 3,
+          "sel": ".wenpai-stack .card .wenpai-row:nth-of-type(3)",
+          "label": "核对自动转换覆盖的公开文章类型"
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "title": "选择转换模式并配置自动转换开关",
+      "caption": "切换至设置页签，开启插件并选用本地拼音、语义拼音或翻译模式，按需开启仅发布时转换与强制小写。",
+      "do": [
+        {
+          "click": "a[href*=\"tab=settings\"]"
+        },
+        {
+          "waitFor": "#wpslug-settings-form",
+          "timeout": 10000
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": ".wpslug-simple .wenpai-row:first-of-type",
+          "label": "开启文派素格自动别名转换总开关"
+        },
+        {
+          "n": 2,
+          "sel": ".wpslug-mode-field",
+          "label": "选择本地拼音、语义拼音、多语言翻译或外语音译"
+        },
+        {
+          "n": 3,
+          "sel": "#wpslug-settings-form button[type=\"submit\"]",
+          "label": "保存当前转换配置"
+        }
+      ],
+      "masks": [
+        {
+          "sel": "input[type=\"password\"]",
+          "style": "blur"
+        },
+        {
+          "sel": "input[name*=\"google_api_key\"]",
+          "style": "blur"
+        },
+        {
+          "sel": "input[name*=\"baidu_app_id\"]",
+          "style": "blur"
+        },
+        {
+          "sel": "input[name*=\"baidu_secret_key\"]",
+          "style": "blur"
+        }
+      ]
+    },
+    {
+      "name": "tools-preview",
+      "title": "实时预览标题转别名效果与安全重置",
+      "caption": "在工具页签输入任意中文标题即可实时预览生成的拉丁别名（不写入文章），并支持带确认门的重置操作。",
+      "do": [
+        {
+          "click": "a[href*=\"tab=tools\"]"
+        },
+        {
+          "waitFor": "#wpslug-preview-input",
+          "timeout": 10000
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "#wpslug-preview-input",
+          "label": "输入测试标题即时查看别名转换结果"
+        },
+        {
+          "n": 2,
+          "sel": ".wenpai-gate",
+          "label": "重置全部选项前须先勾选安全确认门"
+        }
+      ]
+    },
+    {
+      "name": "help-and-privacy",
+      "title": "隐私优先的匿名统计开关与官方文档入口",
+      "caption": "在帮助页签中，匿名使用情况统计默认关闭，由站长按需自愿开启；所有文档链接统一指向文派官方文档。",
+      "do": [
+        {
+          "click": "a[href*=\"tab=help\"]"
+        },
+        {
+          "waitFor": "[data-wenpai-telemetry-card=\"1\"]",
+          "timeout": 10000
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "[data-wenpai-telemetry-card=\"1\"]",
+          "label": "按需开启或保持关闭匿名统计（默认关闭、零个人数据）"
+        },
+        {
+          "n": 2,
+          "sel": ".wenpai-footer a[href*=\"wpcy.com\"], footer a[href*=\"wpcy.com\"]",
+          "label": "打开文派官方文档与常见问题"
+        }
+      ]
+    }
+  ]
+}

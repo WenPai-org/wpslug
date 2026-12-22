@@ -21,10 +21,16 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 function wpslug_uninstall_site_data() {
     $options = array(
         'wpslug_options',
+        'wpslug_ms_store',
         'wpslug_conversion_stats',
         'wpslug_error_log',
         'wpslug_cache',
         'wpslug_activation_redirect',
+        'wpslug_telemetry_opt_in',
+        'wpslug_eco_services',
+        '_wpslug_demo_backup',
+        '_wpslug_demo_state',
+        '_wpslug_demo_meta',
     );
 
     if ( function_exists( 'delete_option' ) ) {
@@ -90,8 +96,9 @@ function wpslug_uninstall_site_data() {
 
     if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
         $hooks = array(
-            'wpslug_cleanup_cache' => true,
-            'wpslug_daily_cleanup' => true,
+            'wpslug_cleanup_cache'            => true,
+            'wpslug_daily_cleanup'            => true,
+            'wenpai_core_usage_beacon_wpslug' => true,
         );
 
         if ( function_exists( '_get_cron_array' ) ) {
@@ -127,10 +134,15 @@ function wpslug_uninstall_network_data() {
         foreach (
             array(
                 'wpslug_options',
+                'wpslug_ms_store',
                 'wpslug_conversion_stats',
                 'wpslug_error_log',
                 'wpslug_cache',
                 'wpslug_activation_redirect',
+                'wenpai_core_hide_subsite_menu_wpslug',
+                '_wpslug_demo_backup',
+                '_wpslug_demo_state',
+                '_wpslug_demo_meta',
             ) as $option_name
         ) {
             delete_site_option( $option_name );

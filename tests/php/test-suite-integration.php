@@ -279,7 +279,9 @@ $s1_wl = (string) ob_get_clean();
 $assert('' === trim($s1_wl), 'S1 slot hides completely when inactive and white-labeled');
 
 // 7. Page template contracts: row_icon_style bare, D-53 minimal footer, D-54 help_page & affiliated_plugins.
-$tpl = (string) file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/page.php');
+$tpl = (string) file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/page.php')
+    . "\n"
+    . (string) file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/help.php');
 $assert(strpos($tpl, '"row_icon_style" => "bare"') !== false, 'Shell::open sets row_icon_style => bare');
 $assert(strpos($tpl, 'Wenpai_Admin_UI::help_page(') !== false, 'Help tab uses D-54 Wenpai_Admin_UI::help_page()');
 $assert(strpos($tpl, 'Wenpai_Admin_UI::affiliated_plugins(') !== false && strpos($tpl, '["wp-china-yes", "wpmind"]') !== false, 'Help tab uses affiliated_plugins allowlist [wp-china-yes, wpmind]');

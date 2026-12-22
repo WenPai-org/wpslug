@@ -131,6 +131,7 @@ jobs:
           php tests/unit-wpslug-abilities.php
           php tests/unit-uninstall.php
           php tests/unit-plugincore-wave4.php
+          php tests/unit-golden-template-v0162.php
 
       - name: Candidate package gate (build-candidate.py)
         run: |

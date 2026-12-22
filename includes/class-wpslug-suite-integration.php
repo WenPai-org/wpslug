@@ -34,9 +34,17 @@ class WPSlug_Suite_Integration
             return;
         }
 
-        add_filter('wenpai_site_diagnostics', [__CLASS__, 'filter_site_diagnostics']);
-        add_filter('wenpai_admin_ui_site_diagnostics', [__CLASS__, 'filter_site_diagnostics']);
-        add_filter('wpcy_service_status', [__CLASS__, 'filter_service_status'], 10, 2);
+        $via_registrar = false;
+        if (class_exists('WPSlug_Telemetry', false)) {
+            WPSlug_Telemetry::init();
+            $via_registrar = WPSlug_Telemetry::register_suite();
+        }
+
+        if (!$via_registrar) {
+            add_filter('wenpai_site_diagnostics', [__CLASS__, 'filter_site_diagnostics']);
+            add_filter('wenpai_admin_ui_site_diagnostics', [__CLASS__, 'filter_site_diagnostics']);
+            add_filter('wpcy_service_status', [__CLASS__, 'filter_service_status'], 10, 2);
+        }
         add_filter('wpmind_ecosystem_integrations', [__CLASS__, 'filter_wpmind_ecosystem_integrations'], 10, 2);
 
         self::$initialized = true;
@@ -51,6 +59,9 @@ class WPSlug_Suite_Integration
     public static function reset_for_tests()
     {
         self::$initialized = false;
+        if (class_exists('WPSlug_Telemetry', false)) {
+            WPSlug_Telemetry::reset_for_tests();
+        }
     }
 
     /**

@@ -32,6 +32,9 @@ define("WPSLUG_PLUGIN_BASENAME", plugin_basename(__FILE__));
 // later (inside plugins_loaded@10) the boot hook never fired, so the settings
 // framework, and its secret handling, was missing on options.php saves.
 require_once WPSLUG_PLUGIN_DIR . "lib/wenpai-admin-ui/php/load.php";
+if (is_readable(WPSLUG_PLUGIN_DIR . "lib/wenpai-admin-ui/core/load.php")) {
+    require_once WPSLUG_PLUGIN_DIR . "lib/wenpai-admin-ui/core/load.php";
+}
 
 function wpslug_brand_name() {
     $name = apply_filters("wpslug_brand_name", "文派素格");
@@ -73,6 +76,7 @@ class WPSlug
 {
     private static $instance = null;
     private $core = null;
+    private $updater = null;
 
     public static function getInstance()
     {
@@ -84,7 +88,7 @@ class WPSlug
 
     private function __construct()
     {
-        add_action("plugins_loaded", [$this, "loadPlugin"]);
+        add_action("plugins_loaded", [$this, "loadPlugin"], 10);
         register_activation_hook(__FILE__, [$this, "activate"]);
         register_deactivation_hook(__FILE__, [$this, "deactivate"]);
         
@@ -103,7 +107,7 @@ class WPSlug
         WPSlug_Suite_Integration::init();
         WPSlug_Abilities::init();
         $this->core = new WPSlug_Core();
-        new WPSlug_Updater( WPSLUG_PLUGIN_BASENAME, WPSLUG_VERSION );
+        $this->updater = new WPSlug_Updater( WPSLUG_PLUGIN_BASENAME, WPSLUG_VERSION );
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Cross-plugin WPMind ecosystem integration contract.
         add_filter('wpmind_ecosystem_integrations', [$this, 'filterWpmindEcosystemIntegrations'], 10, 2);
     }
@@ -236,6 +240,7 @@ class WPSlug
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-translator.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-converter.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-core.php";
+        require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-eco-services.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wpslug-abilities.php";
         require_once WPSLUG_PLUGIN_DIR . "includes/class-wenpai-updater.php";
 
@@ -386,6 +391,16 @@ class WPSlug
     public function getCore()
     {
         return $this->core;
+    }
+
+    public function getUpdater()
+    {
+        return $this->updater;
+    }
+
+    public function getEcoServiceGuard()
+    {
+        return class_exists('WPSlug_Eco_Services', false) ? WPSlug_Eco_Services::guard() : null;
     }
 
     public function getSettings()

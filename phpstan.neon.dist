@@ -9,8 +9,10 @@ parameters:
         - includes/class-wpslug-translator.php
         - includes/class-wpslug-admin.php
         - includes/class-wenpai-updater.php
+        - includes/class-wpslug-eco-services.php
     scanDirectories:
         - includes
+        - lib/wenpai-admin-ui/core
     scanFiles:
         - lib/wenpai-admin-ui/php/class-wenpai-admin-menu.php
         - includes/class-wpslug-settings.php

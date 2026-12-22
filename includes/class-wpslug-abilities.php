@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once __DIR__ . '/class-wpslug-eco-services.php';
 require_once __DIR__ . '/abilities/trait-wpslug-abilities-definitions.php';
 require_once __DIR__ . '/abilities/trait-wpslug-abilities-batch-scanner.php';
 require_once __DIR__ . '/abilities/trait-wpslug-abilities-executors.php';

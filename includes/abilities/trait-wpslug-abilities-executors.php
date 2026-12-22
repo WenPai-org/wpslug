@@ -57,6 +57,15 @@ trait WPSlug_Abilities_Executors_Trait
         }
 
         $stop_words = array_values(array_filter($settings->getStopWords(), 'strlen'));
+        $eco_services = class_exists('WPSlug_Eco_Services', false)
+            ? WPSlug_Eco_Services::status_snapshot()
+            : array();
+        $updater_via_plugincore = false;
+        if (class_exists('WPSlug_Updater', false) && WPSlug_Updater::get_instance() !== null) {
+            $updater_via_plugincore = WPSlug_Updater::get_instance()->is_using_plugin_core();
+        } elseif (class_exists('\\WenPai\\PluginCore\\Updater\\UpdaterClient', false)) {
+            $updater_via_plugincore = true;
+        }
 
         return array(
             'plugin_version'          => defined('WPSLUG_VERSION') ? (string) WPSLUG_VERSION : '',
@@ -106,6 +115,8 @@ trait WPSlug_Abilities_Executors_Trait
                 'baidu'  => trim((string) (isset($options['baidu_app_id']) ? $options['baidu_app_id'] : '')) !== ''
                     && trim((string) (isset($options['baidu_secret_key']) ? $options['baidu_secret_key'] : '')) !== '',
             ),
+            'eco_services'            => $eco_services,
+            'updater_via_plugincore'  => $updater_via_plugincore,
             'findings'                => $findings,
         );
     }

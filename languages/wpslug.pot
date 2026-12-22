@@ -1,287 +1,430 @@
-# Copyright (C) 2026 WPCY.COM
+# Copyright (C) 2026 文派开源
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSlug 1.3.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpslug-settings-030\n"
+"Project-Id-Version: 文派素格 1.3.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpslug\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T03:12:38+00:00\n"
+"POT-Creation-Date: 2026-12-22T06:29:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpslug\n"
 
 #. Plugin Name of the plugin
 #: wpslug.php
-#: includes/class-wpslug-admin.php:662
-msgid "WPSlug"
+#: includes/class-wpslug-abilities.php:87
+msgid "文派素格"
 msgstr ""
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: wpslug.php
 msgid "https://wpcy.com/slug"
 msgstr ""
 
 #. Description of the plugin
 #: wpslug.php
-msgid "Advanced slug management plugin with Chinese Pinyin support and SEO optimization."
+msgid "文派素格（WPSlug）：自动将文章、页面、分类与媒体的中文标题转为拼音或英文固定链接别名，支持与文派心思联动翻译。"
 msgstr ""
 
 #. Author of the plugin
 #: wpslug.php
-msgid "WPCY.COM"
+msgid "文派开源"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:56
-#: includes/class-wpslug-admin.php:294
-msgid "You do not have sufficient permissions to access this page."
+#. Author URI of the plugin
+#: wpslug.php
+msgid "https://wpcy.com"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:84
-#: templates/admin/page.php:40
-#: templates/admin/page.php:116
-msgid "设置"
+#: includes/abilities/trait-wpslug-abilities-batch-scanner.php:72
+msgid "target 必须是 all、posts 或 terms。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:120
-#: includes/class-wpslug-admin.php:128
-#: includes/class-wpslug-admin.php:281
-#: includes/class-wpslug-core.php:427
-msgid "Slug"
+#: includes/abilities/trait-wpslug-abilities-definitions.php:42
+#: includes/abilities/trait-wpslug-abilities-definitions.php:43
+msgid "读取别名转换状态"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:121
-#: includes/class-wpslug-admin.php:127
-msgid "WPSlug Settings"
+#: includes/abilities/trait-wpslug-abilities-definitions.php:44
+msgid "只读返回当前转换模式（拼音、多语言翻译、WPMind 语义拼音或外文转写）、词库与分隔符配置、启用范围（文章、页面、分类法与媒体）以及 WPMind 接入状态，不含任何敏感凭据。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:182
-msgid "WPMind quota or budget was exceeded while generating a slug. WPSlug fell back to local pinyin so the save was not blocked."
+#: includes/abilities/trait-wpslug-abilities-definitions.php:60
+#: includes/abilities/trait-wpslug-abilities-definitions.php:61
+msgid "纯内存预演别名转换"
 msgstr ""
 
-#. translators: %s: WPMind settings URL.
-#: includes/class-wpslug-admin.php:189
+#: includes/abilities/trait-wpslug-abilities-definitions.php:62
+msgid "输入最多 50 条标题或文本数组及可选转换模式，在纯内存中计算并返回建议别名列表，零数据库写入。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:73
+msgid "待预演转换的标题或文本数组（单次最多 50 条）。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:80
+msgid "texts 的兼容字段：待预演转换的标题数组（单次最多 50 条）。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:85
+msgid "可选转换模式，未传时默认使用当前站点配置模式。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:98
+#: includes/abilities/trait-wpslug-abilities-definitions.php:99
+msgid "批量扫描并修复中文或乱码别名"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:100
+msgid "按条件扫描含中文、百分号编码或乱码别名的文章与分类项。默认 dry_run 为 true，仅返回最多 100 条精确修改前后对照列表；仅在显式传 dry_run 为 false（若存在 WPBEE_Connect_Confirm 确认门则联动校验 confirm_token）时执行批量更新并返回每条旧新别名便于回滚。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:110
+msgid "扫描范围：posts（文章与页面）、terms（分类项）或 all（两者）。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:114
+msgid "可选：限定单个文章类型（如 post、page）。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:119
+msgid "可选：限定多个文章类型列表。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:123
+msgid "可选：限定文章状态（如 publish、draft、any）。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:127
+msgid "可选：限定单个分类法（如 category、post_tag）。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:132
+msgid "可选：限定多个分类法列表。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:140
+msgid "可选：仅扫描指定的文章 ID 或分类项 ID 列表。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:145
+msgid "可选：指定本次修复使用的转换模式，默认沿用站点配置。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:152
+msgid "单次返回与更新的条数上限（1 至 100，超出自动截断为 100）。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:157
+msgid "默认 true 仅预演前后对照列表；显式传 false 才执行写入。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:161
+msgid "可选：当 WPBEE_Connect_Confirm 确认门启用时，提交第二阶段写入所需的确认令牌。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-executors.php:25
+msgid "权限不足，读取别名转换状态需要 manage_options 权限。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-executors.php:135
+msgid "权限不足，预演别名转换需要 edit_posts 权限。"
+msgstr ""
+
+#: includes/abilities/trait-wpslug-abilities-executors.php:151
+msgid "请传入非空的 texts 标题或文本数组。"
+msgstr ""
+
+#. translators: %d: maximum number of preview items allowed per call.
+#: includes/abilities/trait-wpslug-abilities-executors.php:161
 #, php-format
-msgid "Top up credits or switch to your own API key in %s."
+msgid "单次预演最多支持 %d 条文本。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:194
-msgid "WPMind settings"
+#: includes/abilities/trait-wpslug-abilities-executors.php:178
+#: includes/abilities/trait-wpslug-abilities-executors.php:253
+msgid "不支持的别名转换模式。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:271
-#: includes/class-wpslug-admin.php:597
-msgid "Preview"
+#: includes/abilities/trait-wpslug-abilities-executors.php:192
+msgid "texts 数组中的每一项都必须是字符串。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:272
-msgid "Test your conversion settings with live preview."
+#: includes/abilities/trait-wpslug-abilities-executors.php:226
+msgid "权限不足，批量修复别名需要 manage_options 权限。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:277
-msgid "原文"
+#: includes/abilities/trait-wpslug-abilities-executors.php:239
+msgid "limit 必须是不小于 1 的整数。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:278
-msgid "Enter text to preview conversion..."
-msgstr ""
-
-#: includes/class-wpslug-admin.php:285
-msgid "不写进文章。输入后直接显示。"
-msgstr ""
-
-#: includes/class-wpslug-admin.php:316
-msgid "Pinyin"
-msgstr ""
-
-#: includes/class-wpslug-admin.php:318
-msgid "Configure Chinese characters to Pinyin romanization."
-msgstr ""
-
-#: includes/class-wpslug-admin.php:321
-msgid "Transliteration"
-msgstr ""
-
-#: includes/class-wpslug-admin.php:323
-msgid "Convert foreign scripts (Cyrillic, Arabic, Greek) to Latin alphabet."
-msgstr ""
-
-#: includes/class-wpslug-admin.php:326
-msgid "Translation"
-msgstr ""
-
-#: includes/class-wpslug-admin.php:328
-msgid "Use online translation services to convert text to English slugs."
-msgstr ""
-
-#: includes/class-wpslug-admin.php:331
-msgid "SEO Optimization"
-msgstr ""
-
-#: includes/class-wpslug-admin.php:333
-msgid "Optimize slugs for better search engine performance and user experience."
-msgstr ""
-
-#: includes/class-wpslug-admin.php:336
-msgid "Media Files"
-msgstr ""
-
-#: includes/class-wpslug-admin.php:338
-msgid "Configure how media file names are handled during upload."
-msgstr ""
-
-#: includes/class-wpslug-admin.php:341
-msgid "Content Types"
-msgstr ""
-
-#: includes/class-wpslug-admin.php:343
-msgid "哪些文章类型和分类法参与转换。"
-msgstr ""
-
-#: includes/class-wpslug-admin.php:415
-#: includes/class-wpslug-admin.php:420
-msgid "Get API Key"
-msgstr ""
-
-#: includes/class-wpslug-admin.php:480
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:36
 msgid "WP Slug Plugin Active"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:484
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:40
 msgid "Your slugs are automatically converted based on your WP Slug settings."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:491
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:45
 msgid "Configure WP Slug"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:598
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:159
+#: includes/admin/trait-wpslug-admin-page.php:260
+msgid "Preview"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:160
 msgid "Converting..."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:599
-#: includes/class-wpslug-admin.php:707
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:161
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:273
 msgid "Please enter some text to preview."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:600
-#: includes/class-wpslug-admin.php:725
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:162
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:291
 msgid "Conversion failed. Please check your settings."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:663
-#: includes/class-wpslug-admin.php:833
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:228
+msgid "WPSlug"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:229
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:53
 msgid "用 AI 生成"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:664
-#: includes/class-wpslug-admin.php:836
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:230
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:56
 msgid "用语义拼音"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:665
-#: includes/class-wpslug-admin.php:846
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:231
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:66
 msgid "应用到固定链接"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:666
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:232
 msgid "生成中…"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:667
-#: includes/class-wpslug-admin.php:899
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:233
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:119
 msgid "请先填写标题。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:668
-#: includes/class-wpslug-admin.php:840
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:234
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:60
 msgid "预览"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:669
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:235
 msgid "已写入固定链接，保存后生效。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:670
-#: includes/class-wpslug-admin.php:915
-#: includes/class-wpslug-admin.php:931
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:236
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:135
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:151
 msgid "生成失败，已可改用本地拼音或稍后重试。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:671
-#: includes/class-wpslug-admin.php:825
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:237
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:45
 msgid "未启用 WPMind 时将回退本地拼音。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:675
-#: includes/class-wpslug-admin.php:820
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:241
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:40
 msgid "先预览，确认后再写入。不会在自动保存时静默覆盖。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:688
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:254
 msgid "You are not allowed to manage WPSlug settings."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:760
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:326
 msgid "Could not connect to Google Translate. Please check the key."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:762
-#: includes/class-wpslug-settings.php:813
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:328
+#: includes/settings/trait-wpslug-settings-schema.php:127
 msgid "Enter the API key first."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:765
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:331
 msgid "Could not connect to Baidu Translate. Please check the key."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:767
-#: includes/class-wpslug-settings.php:825
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:333
+#: includes/settings/trait-wpslug-settings-schema.php:139
 msgid "Enter the App ID and Secret Key first."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:770
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:336
 msgid "Could not run the test. Please choose a translation service first."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:790
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:356
 msgid "Connected."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:818
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:38
 msgid "WPSlug 预览"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:852
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:72
 msgid "Disable automatic slug conversion for this post"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:882
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:102
 msgid "无权编辑此文章。"
 msgstr ""
 
-#: includes/class-wpslug-admin.php:892
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:112
 msgid "无权生成 slug 预览。"
 msgstr ""
 
 #. translators: %s: active conversion mode label.
-#: includes/class-wpslug-admin.php:949
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:169
 #, php-format
 msgid "Convert Slugs (%s)"
 msgstr ""
 
 #. translators: %d: number of converted slugs.
-#: includes/class-wpslug-admin.php:1015
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:235
 #, php-format
 msgid "Successfully converted %d slug(s)."
 msgstr ""
 
-#: includes/class-wpslug-admin.php:1018
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:238
 msgid "Bulk Convert is an explicit migration: it rewrites selected posts now and may consume WPMind quota when AI modes are active."
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:17
+#: includes/admin/trait-wpslug-admin-page.php:286
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:85
+#: includes/admin/trait-wpslug-admin-page.php:96
+#: includes/admin/trait-wpslug-admin-page.php:273
+#: includes/core/trait-wpslug-core-term-media-columns.php:155
+msgid "Slug"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:86
+#: includes/admin/trait-wpslug-admin-page.php:95
+msgid "WPSlug Settings"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:155
+msgid "WPMind quota or budget was exceeded while generating a slug. WPSlug fell back to local pinyin so the save was not blocked."
+msgstr ""
+
+#. translators: %s: WPMind settings URL.
+#: includes/admin/trait-wpslug-admin-page.php:162
+#, php-format
+msgid "Top up credits or switch to your own API key in %s."
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:167
+msgid "WPMind settings"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:261
+msgid "Test your conversion settings with live preview."
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:269
+msgid "原文"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:270
+msgid "Enter text to preview conversion..."
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:277
+msgid "不写进文章。输入后直接显示。"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:387
+msgid "英文翻译模式已可直接复用文派心思模型路由，无需重复填写第三方翻译密钥。"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:388
+msgid "已联动文派心思"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:389
+#: templates/admin/page.php:138
+msgid "打开心思"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:392
+#: includes/settings/trait-wpslug-settings-schema.php:364
+#: templates/admin/page.php:145
+#: templates/admin/page.php:261
+msgid "已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:393
+#: includes/class-wpslug-suite-integration.php:316
+#: includes/settings/trait-wpslug-settings-schema.php:362
+#: templates/admin/page.php:146
+#: templates/admin/page.php:402
+msgid "待配置"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:394
+#: includes/settings/trait-wpslug-settings-schema.php:368
+#: templates/admin/page.php:148
+#: templates/admin/page.php:264
+msgid "配置心思"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:397
+msgid "未安装时本地拼音仍可正常使用。安装文派心思后可复用统一 AI 模型路由，免重复填写翻译密钥。"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:398
+#: templates/admin/page.php:132
+#: templates/admin/page.php:402
+msgid "未安装"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:399
+#: templates/admin/page.php:155
+msgid "了解心思"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:406
+msgid "文派心思模型路由"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:428
+#: includes/admin/trait-wpslug-admin-page.php:433
+msgid "Get API Key"
+msgstr ""
+
+#: includes/admin/trait-wpslug-admin-page.php:428
+#: includes/admin/trait-wpslug-admin-page.php:433
+#: includes/settings/trait-wpslug-settings-validation.php:91
+#: templates/admin/page.php:70
+#: templates/admin/page.php:439
+#: templates/admin/page.php:583
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-wpslug-abilities.php:93
+msgid "文派素格（WPSlug）别名转换状态读取、纯内存别名预演与中文乱码别名批量修复工具。"
 msgstr ""
 
 #: includes/class-wpslug-cli.php:43
@@ -334,1058 +477,1449 @@ msgstr ""
 msgid "%d conversion problem(s)."
 msgstr ""
 
-#: includes/class-wpslug-core.php:444
+#: includes/class-wpslug-suite-integration.php:270
+msgid "本地拼音"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:271
+#: includes/class-wpslug-suite-integration.php:288
+#: wpslug.php:151
+msgid "语义拼音"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:272
+msgid "多语言翻译"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:273
+msgid "外语音译"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:278
+#: templates/admin/page.php:165
+#: templates/admin/page.php:399
+msgid "文派心思"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:279
+msgid "Google 翻译"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:280
+msgid "百度翻译"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:281
+msgid "未配置服务"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:291
+#: wpslug.php:154
+msgid "AI 翻译"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:312
+#: templates/admin/page.php:396
+msgid "未启用"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:313
+msgid "自动别名转换未开启"
+msgstr ""
+
+#. translators: %s: active conversion mode label
+#: includes/class-wpslug-suite-integration.php:319
+#, php-format
+msgid "模式：%s，需完善翻译或文派心思配置（当前回退本地拼音）"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:324
+msgid "运行中"
+msgstr ""
+
+#. translators: 1: conversion mode label, 2: translation service label
+#: includes/class-wpslug-suite-integration.php:328
+#, php-format
+msgid "已开启 · %1$s（%2$s）"
+msgstr ""
+
+#. translators: %s: active conversion mode label
+#: includes/class-wpslug-suite-integration.php:335
+#, php-format
+msgid "已开启 · %s"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:405
+msgid "管理设置"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:406
+msgid "前往配置"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:443
+msgid "文章、分类与媒体别名转换已接入文派心思，复用站点模型路由与额度。"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:444
+msgid "已安装文派别名，开启语义拼音或 AI 翻译后即可复用文派心思模型路由。"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:447
+#: wpslug.php:185
+msgid "AI 别名转换"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:453
+#: templates/admin/page.php:136
+#: templates/admin/page.php:401
+msgid "已联动"
+msgstr ""
+
+#: includes/class-wpslug-suite-integration.php:453
+msgid "未开启 AI"
+msgstr ""
+
+#: includes/class-wpslug-validator.php:211
+#: includes/settings/trait-wpslug-settings-diagnostics.php:267
+msgid "Google API key is required for Google Translate service."
+msgstr ""
+
+#: includes/class-wpslug-validator.php:215
+#: includes/settings/trait-wpslug-settings-diagnostics.php:277
+msgid "Baidu App ID and Secret Key are required for Baidu Translate service."
+msgstr ""
+
+#: includes/class-wpslug-validator.php:225
+msgid "WPMind plugin is not installed."
+msgstr ""
+
+#: includes/class-wpslug-validator.php:227
+msgid "WPMind is not configured. Please configure it in WPMind settings."
+msgstr ""
+
+#: includes/class-wpslug-validator.php:247
+#: includes/settings/trait-wpslug-settings-diagnostics.php:286
+msgid "PHP 7.4 or higher is required."
+msgstr ""
+
+#: includes/class-wpslug-validator.php:251
+#: includes/settings/trait-wpslug-settings-diagnostics.php:289
+msgid "WordPress 6.0 or higher is required."
+msgstr ""
+
+#: includes/class-wpslug-validator.php:255
+#: includes/settings/trait-wpslug-settings-diagnostics.php:295
+msgid "PHP mbstring extension is required."
+msgstr ""
+
+#: includes/class-wpslug-validator.php:259
+#: includes/settings/trait-wpslug-settings-diagnostics.php:298
+msgid "PHP JSON extension is required."
+msgstr ""
+
+#: includes/core/trait-wpslug-core-post-hooks.php:250
+msgid "Auto Draft"
+msgstr ""
+
+#: includes/core/trait-wpslug-core-term-media-columns.php:172
 msgid "N/A"
 msgstr ""
 
-#: includes/class-wpslug-core.php:459
+#: includes/core/trait-wpslug-core-term-media-columns.php:187
 msgid "Error"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:150
-msgid "On"
+#: includes/settings/trait-wpslug-settings-catalog.php:18
+#: includes/settings/trait-wpslug-settings-catalog.php:242
+#: templates/admin/page.php:467
+#: templates/admin/page.php:489
+msgid "Local pinyin"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:151
-msgid "Off"
+#: includes/settings/trait-wpslug-settings-catalog.php:29
+#: includes/settings/trait-wpslug-settings-catalog.php:253
+#: templates/admin/page.php:501
+msgid "Semantic pinyin"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:152
+#: includes/settings/trait-wpslug-settings-catalog.php:34
+msgid "Semantic pinyin (requires WenPai XinSi)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:40
+#: includes/settings/trait-wpslug-settings-catalog.php:241
+#: templates/admin/page.php:468
+#: templates/admin/page.php:493
+msgid "Multi-language translation"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:41
+#: templates/admin/page.php:469
+#: templates/admin/page.php:497
+msgid "Foreign Language Transliteration"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:52
+msgid "Basic Character Mapping"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:56
+msgid "iconv Transliteration"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:60
+msgid "PHP Intl Extension"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:69
+msgid "None"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:70
+msgid "Google Translate"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:71
+msgid "Baidu Translate"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:85
+msgid "XinSi AI (Recommended)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:93
+msgid "WenPai XinSi (WPMind) (Not Configured)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:158
+msgid "Auto Detect"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:159
+msgid "Chinese (Simplified)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:160
+msgid "Chinese (Traditional)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:161
+msgid "English"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:162
+msgid "Spanish"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:163
+msgid "French"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:164
+msgid "German"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:165
+msgid "Japanese"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:166
+msgid "Korean"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:167
+msgid "Russian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:168
+msgid "Arabic"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:169
+msgid "Italian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:170
+msgid "Portuguese"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:171
+msgid "Dutch"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:172
+msgid "Polish"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:173
+msgid "Turkish"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:174
+msgid "Swedish"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:175
+msgid "Danish"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:176
+msgid "Norwegian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:177
+msgid "Finnish"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:178
+msgid "Czech"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:179
+msgid "Hungarian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:180
+msgid "Romanian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:181
+msgid "Bulgarian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:182
+msgid "Croatian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:183
+msgid "Slovak"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:184
+msgid "Slovenian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:185
+msgid "Estonian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:186
+msgid "Latvian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:187
+msgid "Lithuanian"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:188
+msgid "Maltese"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:189
+msgid "Greek"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:190
+msgid "Welsh"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:240
+msgid "Use global conversion mode"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:362
+msgid "Invalid import data format."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-catalog.php:387
+msgid "Failed to update options."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-diagnostics.php:143
+msgid "Normal Conversion (same as content)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-diagnostics.php:144
+msgid "MD5 Hash (generates unique hash)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-diagnostics.php:145
+msgid "No Conversion (keep original)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:47
+msgid "Not available with first-letter pinyin. Switch to full pinyin to turn it on."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:53
+msgid "SEO optimization is off. Turn it on to use this."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:54
+msgid "Stop word removal is off. Turn it on to use this."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:60
+msgid "Automatic file name conversion is disabled. Turn off the switch above to use this."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:67
+msgid "Test Connection"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:70
+msgid "Testing"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:89
+#: templates/admin/page.php:246
+#: templates/admin/page.php:458
+#: templates/admin/page.php:516
+msgid "Enable Plugin"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:90
+#: templates/admin/page.php:248
+msgid "Enable automatic slug conversion for your content"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:94
+msgid "Conversion Mode"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:95
+msgid "Choose local pinyin, semantic pinyin (XinSi AI), multi-language translation, or transliteration."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:100
+msgid "Auto Convert"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:101
+msgid "Automatically convert slugs when saving posts and terms"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:105
+msgid "Convert on Publish Only"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:106
+msgid "Only convert post slugs when status is publish or future (skips draft autosaves)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:110
+msgid "Force Lowercase"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:111
+msgid "Convert all slugs to lowercase for consistency"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:114
+msgid "Preserve English letters in mixed content"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:115
+msgid "Preserve numbers in slugs"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:116
+msgid "Pinyin Format"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:116
+msgid "Choose between full pinyin or first letters only. First letter mode creates very concise URLs and automatically disables SEO optimization."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:116
+msgid "Full Pinyin (ni-hao)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:116
+msgid "First Letter Only (n-h)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:117
+msgid "Word Separator"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:117
+msgid "Choose the separator between pinyin words."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:117
+msgid "Hyphen (-)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:117
+msgid "Underscore (_)"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:117
+msgid "No Separator"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:118
+msgid "Transliteration Method"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:118
+msgid "Choose the transliteration method. iconv and Intl provide better accuracy if available."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:119
+msgid "Translation Service"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:119
+msgid "Choose translation service. Useful for non-English content to generate English slugs."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:120
+msgid "Source Language"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:120
+msgid "Source language for translation. Auto-detect is recommended."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:121
+msgid "Target Language"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:121
+msgid "Target language for translation. English is recommended for SEO."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:124
+msgid "API Key"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:125
+msgid "Enter your Google Translate API key."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:130
+msgid "App ID"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:131
+msgid "Enter your Baidu Translate App ID."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:136
+msgid "Secret Key"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:137
+msgid "Enter your Baidu Translate Secret Key."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:143
+msgid "Post Types"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:144
+msgid "Select post types to apply slug conversion. If none are selected, every post type is converted."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:149
+msgid "Default strategy per post type"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:150
+msgid "Optional overrides per post type. Example: posts → multi-language translation; products → semantic pinyin (XinSi AI). Choose “use global” to follow the conversion mode above."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:152
+msgid "Post type"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:153
+msgid "Default feature"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:159
+msgid "Taxonomies"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:160
+msgid "Select taxonomies to apply slug conversion. If none are selected, every taxonomy is converted."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:163
+msgid "Disable automatic file name conversion for uploaded media"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:163
+msgid "When checked, media files will not be converted automatically."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:164
+msgid "Media Conversion Mode"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:164
+msgid "Choose how media file names should be processed. MD5 creates unique hashes for file names."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:165
+msgid "Media File Prefix"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:165
+msgid "Optional prefix to add to all media file names (e.g., \"img-\", \"file-\")."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:166
+msgid "Always preserve the original file extension"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:166
+msgid "Ensures file extensions are kept even when using MD5 conversion."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:167
+msgid "Show slug column in post and page lists for easy reference"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:168
+msgid "Show the slug preview panel in the block editor sidebar"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:168
+msgid "Adds the AI and semantic pinyin preview buttons to the block editor sidebar. When off, the panel and its script are not loaded."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:169
+msgid "Enable SEO-friendly slug optimization"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:169
+msgid "Apply SEO best practices to generated slugs."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:170
+msgid "Intelligently handle punctuation marks"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:170
+msgid "Convert colons, semicolons, and other punctuation to hyphens or remove them."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:171
+msgid "Optimize mixed language and number content"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:171
+msgid "Better handling of content mixing languages with numbers and English text."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:172
+msgid "Remove common stop words from slugs"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:172
+msgid "Remove words like \"the\", \"a\", \"an\", \"and\", etc. to create cleaner slugs."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:173
+msgid "Maximum Words"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:173
+msgid "Maximum number of words to keep in slug for SEO optimization."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:174
+msgid "Stop Words List"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:174
+msgid "Comma-separated list of stop words to remove from slugs."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:219
+msgid "WenPai XinSi"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:240
+msgid "Pinyin"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:242
+msgid "Configure Chinese characters to Pinyin romanization."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:245
+msgid "Transliteration"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:247
+msgid "Convert foreign scripts (Cyrillic, Arabic, Greek) to Latin alphabet."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:250
+msgid "Translation"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:252
+msgid "Use online translation services to convert text to English slugs."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:255
+msgid "SEO Optimization"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:257
+msgid "Optimize slugs for better search engine performance and user experience."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:260
+msgid "Media Files"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:262
+msgid "Configure how media file names are handled during upload."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:265
+msgid "Content Types"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:267
+msgid "哪些文章类型和分类法参与转换。"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:347
+msgid "Active"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:350
+msgid "Top up and manage keys in WenPai XinSi. This page does not sell credits."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:354
+msgid "XinSi settings"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:378
+msgid "Not active"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:380
+msgid "WenPai XinSi is off. Local pinyin still works."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:386
+msgid "Learn more"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:402
+msgid "本插件按字转拼音。"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:403
+msgid "文派心思生成拼音；连不上就用本插件拼音。"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:404
+msgid "先译成英文，再做成别名。"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-schema.php:405
+msgid "外文字母改成拉丁字母。"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:68
+#: templates/admin/page.php:123
+msgid "已开启"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:69
+#: templates/admin/page.php:123
+msgid "未开启"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:70
 msgid "A value is saved and is not shown for security. Leave empty to keep it."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:153
+#: includes/settings/trait-wpslug-settings-validation.php:71
 msgid "Not filled in yet."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:154
+#: includes/settings/trait-wpslug-settings-validation.php:72
 msgid "Clear the saved value"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:155
-#: templates/admin/page.php:19
+#: includes/settings/trait-wpslug-settings-validation.php:73
+#: templates/admin/page.php:36
 msgid "Settings saved."
 msgstr ""
 
 #. translators: %d: number of settings that were not saved.
-#: includes/class-wpslug-settings.php:157
+#: includes/settings/trait-wpslug-settings-validation.php:75
 #, php-format
 msgid "Could not save %d settings. Please follow the hint under each field."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:158
+#: includes/settings/trait-wpslug-settings-validation.php:76
 msgid "This value is not valid. The previous setting was kept."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:159
+#: includes/settings/trait-wpslug-settings-validation.php:77
 msgid "Saving…"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:160
+#: includes/settings/trait-wpslug-settings-validation.php:78
 msgid "The other settings were saved."
 msgstr ""
 
 #. translators: %d: total number of fields with errors.
-#: includes/class-wpslug-settings.php:162
+#: includes/settings/trait-wpslug-settings-validation.php:80
 #, php-format
 msgid "and %d more"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:163
+#: includes/settings/trait-wpslug-settings-validation.php:81
 msgid "Follow the global setting"
 msgstr ""
 
 #. translators: %s: what would be listed, e.g. post types.
-#: includes/class-wpslug-settings.php:165
+#: includes/settings/trait-wpslug-settings-validation.php:83
 #, php-format
 msgid "No %s to choose from yet."
 msgstr ""
 
 #. translators: 1: hidden tab label, 2: first tab label.
-#: includes/class-wpslug-settings.php:167
+#: includes/settings/trait-wpslug-settings-validation.php:85
 #, php-format
 msgid "The current mode does not use the %1$s settings, so you are back on %2$s."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:168
+#: includes/settings/trait-wpslug-settings-validation.php:86
 msgid "Working"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:169
+#: includes/settings/trait-wpslug-settings-validation.php:87
 msgid "Done."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:170
+#: includes/settings/trait-wpslug-settings-validation.php:88
 msgid "Could not finish the action. Please try again later."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:171
+#: includes/settings/trait-wpslug-settings-validation.php:89
 msgid "Could not save because the page has expired. Please reload it and try again."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:172
+#: includes/settings/trait-wpslug-settings-validation.php:90
 msgid "Could not finish the action. Please reload the page and try again."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:173
-#: templates/admin/page.php:50
-#: templates/admin/page.php:413
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:174
+#: includes/settings/trait-wpslug-settings-validation.php:92
 msgid "Could not save the key. Please enter a single-line value."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:337
-#: includes/class-wpslug-settings.php:547
-#: templates/admin/page.php:287
-#: templates/admin/page.php:333
-msgid "Local pinyin"
+#: includes/settings/trait-wpslug-settings-validation.php:93
+msgid "Show"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:341
-#: includes/class-wpslug-settings.php:554
-#: templates/admin/page.php:339
-msgid "Semantic pinyin (XinSi AI)"
+#: includes/settings/trait-wpslug-settings-validation.php:94
+msgid "Hide"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:346
-msgid "Semantic pinyin (requires WenPai XinSi)"
+#: includes/settings/trait-wpslug-settings-validation.php:95
+msgid "Please tick the confirmation box first."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:352
-#: includes/class-wpslug-settings.php:546
-#: templates/admin/page.php:288
-#: templates/admin/page.php:335
-msgid "Multi-language translation"
+#: includes/settings/trait-wpslug-settings-validation.php:96
+msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:353
-#: templates/admin/page.php:289
-#: templates/admin/page.php:337
-msgid "Foreign Language Transliteration"
+#: includes/settings/trait-wpslug-settings-validation.php:97
+msgid "Please enter an address starting with http:// or https://."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:364
-msgid "Basic Character Mapping"
+#: includes/settings/trait-wpslug-settings-validation.php:98
+msgid "Dismiss"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:368
-msgid "iconv Transliteration"
+#. translators: %s: the recommended product (status dismiss context, else the field label). Screen-reader only.
+#: includes/settings/trait-wpslug-settings-validation.php:100
+#, php-format
+msgid ": recommendation for %s"
 msgstr ""
 
-#: includes/class-wpslug-settings.php:372
-msgid "PHP Intl Extension"
+#: includes/settings/trait-wpslug-settings-validation.php:101
+msgid "Recommendation dismissed."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:381
-msgid "None"
+#: includes/settings/trait-wpslug-settings-validation.php:102
+msgid "Settings imported."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:382
-msgid "Google Translate"
+#. translators: %d: number of fields that were not imported.
+#: includes/settings/trait-wpslug-settings-validation.php:104
+#, php-format
+msgid "Settings imported; %d invalid entries kept their previous values."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:383
-msgid "Baidu Translate"
+#: includes/settings/trait-wpslug-settings-validation.php:105
+msgid "Could not import this file. Please use a file exported by this plugin."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:390
-msgid "XinSi AI (Recommended)"
+#: includes/settings/trait-wpslug-settings-validation.php:106
+msgid "Could not import settings from a newer version. Please upgrade the plugin first."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:398
-msgid "WenPai XinSi (WPMind) (Not Configured)"
+#: includes/settings/trait-wpslug-settings-validation.php:107
+msgid "Could not import this file. Please keep it under 256 KB."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:463
-msgid "Auto Detect"
+#: includes/settings/trait-wpslug-settings-validation.php:108
+msgid "Settings restored to defaults."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:464
-msgid "Chinese (Simplified)"
+#: includes/settings/trait-wpslug-settings-validation.php:109
+msgid "Please tick the confirmation box before resetting."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:465
-msgid "Chinese (Traditional)"
+#: includes/settings/trait-wpslug-settings-validation.php:110
+msgid "Please tick the confirmation box before importing."
 msgstr ""
 
-#: includes/class-wpslug-settings.php:466
-msgid "English"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:467
-msgid "Spanish"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:468
-msgid "French"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:469
-msgid "German"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:470
-msgid "Japanese"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:471
-msgid "Korean"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:472
-msgid "Russian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:473
-msgid "Arabic"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:474
-msgid "Italian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:475
-msgid "Portuguese"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:476
-msgid "Dutch"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:477
-msgid "Polish"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:478
-msgid "Turkish"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:479
-msgid "Swedish"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:480
-msgid "Danish"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:481
-msgid "Norwegian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:482
-msgid "Finnish"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:483
-msgid "Czech"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:484
-msgid "Hungarian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:485
-msgid "Romanian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:486
-msgid "Bulgarian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:487
-msgid "Croatian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:488
-msgid "Slovak"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:489
-msgid "Slovenian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:490
-msgid "Estonian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:491
-msgid "Latvian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:492
-msgid "Lithuanian"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:493
-msgid "Maltese"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:494
-msgid "Greek"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:495
-msgid "Welsh"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:545
-msgid "Use global conversion mode"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:663
-msgid "Invalid import data format."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:688
-msgid "Failed to update options."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:733
-msgid "Not available with first-letter pinyin. Switch to full pinyin to turn it on."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:739
-msgid "SEO optimization is off. Turn it on to use this."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:740
-msgid "Stop word removal is off. Turn it on to use this."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:746
-msgid "Automatic file name conversion is disabled. Turn off the switch above to use this."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:753
-msgid "Test Connection"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:756
-msgid "Testing"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:775
-#: templates/admin/page.php:155
-#: templates/admin/page.php:275
-#: templates/admin/page.php:358
-msgid "Enable Plugin"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:776
-#: templates/admin/page.php:156
-msgid "Enable automatic slug conversion for your content"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:780
-msgid "Conversion Mode"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:781
-msgid "Choose local pinyin, semantic pinyin (XinSi AI), multi-language translation, or transliteration."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:786
-msgid "Auto Convert"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:787
-msgid "Automatically convert slugs when saving posts and terms"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:791
-msgid "Convert on Publish Only"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:792
-msgid "Only convert post slugs when status is publish or future (skips draft autosaves)"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:796
-msgid "Force Lowercase"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:797
-msgid "Convert all slugs to lowercase for consistency"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:800
-msgid "Preserve English letters in mixed content"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:801
-msgid "Preserve numbers in slugs"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:802
-msgid "Pinyin Format"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:802
-msgid "Choose between full pinyin or first letters only. First letter mode creates very concise URLs and automatically disables SEO optimization."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:802
-msgid "Full Pinyin (ni-hao)"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:802
-msgid "First Letter Only (n-h)"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:803
-msgid "Word Separator"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:803
-msgid "Choose the separator between pinyin words."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:803
-msgid "Hyphen (-)"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:803
-msgid "Underscore (_)"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:803
-msgid "No Separator"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:804
-msgid "Transliteration Method"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:804
-msgid "Choose the transliteration method. iconv and Intl provide better accuracy if available."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:805
-msgid "Translation Service"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:805
-msgid "Choose translation service. Useful for non-English content to generate English slugs."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:806
-msgid "Source Language"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:806
-msgid "Source language for translation. Auto-detect is recommended."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:807
-msgid "Target Language"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:807
-msgid "Target language for translation. English is recommended for SEO."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:810
-msgid "API Key"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:811
-msgid "Enter your Google Translate API key."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:816
-msgid "App ID"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:817
-msgid "Enter your Baidu Translate App ID."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:822
-msgid "Secret Key"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:823
-msgid "Enter your Baidu Translate Secret Key."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:829
-msgid "Post Types"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:830
-msgid "Select post types to apply slug conversion. If none are selected, every post type is converted."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:835
-msgid "Default strategy per post type"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:836
-msgid "Optional overrides per post type. Example: posts → multi-language translation; products → semantic pinyin (XinSi AI). Choose “use global” to follow the conversion mode above."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:838
-msgid "Post type"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:839
-msgid "Default feature"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:845
-msgid "Taxonomies"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:846
-msgid "Select taxonomies to apply slug conversion. If none are selected, every taxonomy is converted."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:849
-msgid "Disable automatic file name conversion for uploaded media"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:849
-msgid "When checked, media files will not be converted automatically."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:850
-msgid "Media Conversion Mode"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:850
-msgid "Choose how media file names should be processed. MD5 creates unique hashes for file names."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:851
-msgid "Media File Prefix"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:851
-msgid "Optional prefix to add to all media file names (e.g., \"img-\", \"file-\")."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:852
-msgid "Always preserve the original file extension"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:852
-msgid "Ensures file extensions are kept even when using MD5 conversion."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:853
-msgid "Show slug column in post and page lists for easy reference"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:854
-msgid "Show the slug preview panel in the block editor sidebar"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:854
-msgid "Adds the AI and semantic pinyin preview buttons to the block editor sidebar. When off, the panel and its script are not loaded."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:855
-msgid "Enable SEO-friendly slug optimization"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:855
-msgid "Apply SEO best practices to generated slugs."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:856
-msgid "Intelligently handle punctuation marks"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:856
-msgid "Convert colons, semicolons, and other punctuation to hyphens or remove them."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:857
-msgid "Optimize mixed language and number content"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:857
-msgid "Better handling of content mixing languages with numbers and English text."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:858
-msgid "Remove common stop words from slugs"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:858
-msgid "Remove words like \"the\", \"a\", \"an\", \"and\", etc. to create cleaner slugs."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:859
-msgid "Maximum Words"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:859
-msgid "Maximum number of words to keep in slug for SEO optimization."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:860
-msgid "Stop Words List"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:860
-msgid "Comma-separated list of stop words to remove from slugs."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:902
-msgid "WenPai XinSi"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:951
-msgid "Active"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:953
-msgid "Credits and keys live in XinSi. Falls back to local pinyin if needed."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:954
-
-#: includes/class-wpslug-settings.php:958
-msgid "XinSi settings"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:964
-msgid "Not active"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:966
-msgid "XinSi is not active. Local pinyin still works."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:967
-#: templates/admin/page.php:166
-
-#: includes/class-wpslug-settings.php:971
-msgid "Learn more"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:986
-msgid "插件内置组件转换"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:987
-msgid "不够时用本地拼音"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:988
-msgid "翻译为目标语言"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:989
-msgid "外文转拉丁字母"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:1163
-msgid "Normal Conversion (same as content)"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:1164
-msgid "MD5 Hash (generates unique hash)"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:1165
-msgid "No Conversion (keep original)"
-msgstr ""
-
-#: includes/class-wpslug-settings.php:1287
-#: includes/class-wpslug-validator.php:211
-msgid "Google API key is required for Google Translate service."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:1297
-#: includes/class-wpslug-validator.php:215
-msgid "Baidu App ID and Secret Key are required for Baidu Translate service."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:1306
-#: includes/class-wpslug-validator.php:242
-msgid "PHP 7.4 or higher is required."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:1309
-#: includes/class-wpslug-validator.php:246
-msgid "WordPress 6.0 or higher is required."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:1315
-#: includes/class-wpslug-validator.php:250
-msgid "PHP mbstring extension is required."
-msgstr ""
-
-#: includes/class-wpslug-settings.php:1318
-#: includes/class-wpslug-validator.php:254
-msgid "PHP JSON extension is required."
-msgstr ""
-
-#: includes/class-wpslug-validator.php:221
-msgid "WPMind plugin is not installed."
-msgstr ""
-
-#: includes/class-wpslug-validator.php:223
-msgid "WPMind is not configured. Please configure it in WPMind settings."
-msgstr ""
-
-#: templates/admin/page.php:23
-msgid "重置前请先勾选确认。"
-msgstr ""
-
-#: templates/admin/page.php:39
-#: templates/admin/page.php:67
-#: templates/admin/page.php:310
-msgid "概览"
-msgstr ""
-
-#: templates/admin/page.php:41
-#: templates/admin/page.php:226
-#: templates/admin/page.php:316
-msgid "工具"
-msgstr ""
-
-#: templates/admin/page.php:44
-#: templates/admin/page.php:257
-msgid "帮助"
-msgstr ""
-
-#: templates/admin/page.php:47
-msgid "反馈"
-msgstr ""
-
-#: templates/admin/page.php:68
-msgid "将标题改写成拼音或翻译别名，可按文章类型分别选用。"
-msgstr ""
-
-#: templates/admin/page.php:76
-msgid "转换还没开"
-msgstr ""
-
-#: templates/admin/page.php:77
-msgid "去设置里选拼音、心思或翻译。"
-msgstr ""
-
-#: templates/admin/page.php:80
-#: templates/admin/page.php:279
-msgid "去设置"
-msgstr ""
-
-#: templates/admin/page.php:85
-msgid "运行状态"
-msgstr ""
-
-#: templates/admin/page.php:89
-#: templates/admin/page.php:327
-msgid "转换模式"
-msgstr ""
-
-#: templates/admin/page.php:90
-msgid "未启用。"
-msgstr ""
-
-#: templates/admin/page.php:92
-msgid "已开启"
-msgstr ""
-
-#: templates/admin/page.php:92
-msgid "未开启"
-msgstr ""
-
-#: templates/admin/page.php:97
-msgid "文派心思"
-msgstr ""
-
-#: templates/admin/page.php:98
-msgid "已接通。额度在心思，这里不做充值。"
-msgstr ""
-
-#: templates/admin/page.php:98
-msgid "实现智能语义化拼音和多语言翻译。"
-msgstr ""
-
-#: templates/admin/page.php:100
-msgid "已安装"
-msgstr ""
-
-#: templates/admin/page.php:100
-msgid "未安装"
-msgstr ""
-
-#: templates/admin/page.php:105
-msgid "文章类型范围"
-msgstr ""
-
-#: templates/admin/page.php:117
-msgid "一次只看一组。预览在这页下面。"
-msgstr ""
-
-#: templates/admin/page.php:117
-msgid "选好模式后，在下面直接看别名。"
-msgstr ""
-
-#: templates/admin/page.php:121
-msgid "简单"
-msgstr ""
-
-#: templates/admin/page.php:122
-msgid "Advanced"
-msgstr ""
-
-#: templates/admin/page.php:174
-#: templates/admin/page.php:204
-msgid "Save Settings"
-msgstr ""
-
-#: templates/admin/page.php:227
-msgid "本页可直接预览别名，不写进文章。重置是危险动作，要先勾选确认。"
-msgstr ""
-
-#: templates/admin/page.php:236
-#: templates/admin/page.php:249
-msgid "Reset to Defaults"
-msgstr ""
-
-#: templates/admin/page.php:237
-msgid "把本插件的设置恢复为默认值，不可撤销。"
-msgstr ""
-
-#: templates/admin/page.php:244
+#: includes/settings/trait-wpslug-settings-validation.php:111
+#: templates/admin/page.php:366
 msgid "I confirm I want to restore this plugin's settings to their defaults"
 msgstr ""
 
-#: templates/admin/page.php:245
+#: includes/settings/trait-wpslug-settings-validation.php:112
+#: includes/settings/trait-wpslug-settings-validation.php:114
+msgid "Export settings"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:113
+msgid "Download a settings file (JSON) without secrets."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:115
+#: includes/settings/trait-wpslug-settings-validation.php:117
+msgid "Import settings"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:116
+msgid "Restore settings from a previous export. Secrets stay unchanged."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:118
+msgid "Settings file"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:119
+msgid "I confirm this file should overwrite the current settings"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:120
+msgid "Choose a file first"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:121
+#: includes/settings/trait-wpslug-settings-validation.php:125
+msgid "Reset settings"
+msgstr ""
+
+#. translators: %s: in-page link labelled export a copy.
+#: includes/settings/trait-wpslug-settings-validation.php:123
+#, php-format
+msgid "Restores this plugin's settings to their defaults. This cannot be undone. Please %s first."
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:124
+msgid "export a copy"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:126
+msgid "Also clear saved secrets"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:127
+msgid "Resetting"
+msgstr ""
+
+#. translators: %d: item position.
+#: includes/settings/trait-wpslug-settings-validation.php:129
+#, php-format
+msgid "Item %d"
+msgstr ""
+
+#. translators: %d: item position.
+#: includes/settings/trait-wpslug-settings-validation.php:131
+#, php-format
+msgid "Delete item %d"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:132
+msgid "Add an item"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:133
+msgid "Move up"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:134
+msgid "Move down"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:136
+msgid "Select"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:137
+#: includes/settings/trait-wpslug-settings-validation.php:142
+#: includes/settings/trait-wpslug-settings-validation.php:146
+msgid "Clear"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:138
+msgid "None selected"
+msgstr ""
+
+#. translators: 1: selected count, 2: total count.
+#: includes/settings/trait-wpslug-settings-validation.php:140
+#, php-format
+msgid "Selected %1$d / %2$d"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:141
+msgid "Select all"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:143
+msgid "Filter…"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:144
+msgid "Search…"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:145
+msgid "No matches"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:147
+msgid "Choose file"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:148
+msgid "Drop files here or click to choose"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:149
+msgid "Remove"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:150
+msgid "Uploading…"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:151
+msgid "Upload failed"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:152
+msgid "Type and press Enter to add"
+msgstr ""
+
+#. translators: %s: next scheduled run time.
+#: includes/settings/trait-wpslug-settings-validation.php:154
+#, php-format
+msgid "Next run: %s"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:155
+msgid "Not scheduled"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:156
+msgid "Generate"
+msgstr ""
+
+#. translators: %s: item title (sortable move-up button aria-label).
+#: includes/settings/trait-wpslug-settings-validation.php:158
+#, php-format
+msgid "Move %s up"
+msgstr ""
+
+#. translators: %s: item title (sortable move-down button aria-label).
+#: includes/settings/trait-wpslug-settings-validation.php:160
+#, php-format
+msgid "Move %s down"
+msgstr ""
+
+#. translators: 1: item title, 2: new position, 3: item count.
+#: includes/settings/trait-wpslug-settings-validation.php:162
+#, php-format
+msgid "%1$s moved to position %2$d of %3$d"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:163
+msgid "View data"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:164
+msgid "No data yet"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:165
+msgid "(click to copy)"
+msgstr ""
+
+#: templates/admin/page.php:40
+msgid "重置前请先勾选确认。"
+msgstr ""
+
+#: templates/admin/page.php:60
+#: templates/admin/page.php:91
+msgid "概览"
+msgstr ""
+
+#: templates/admin/page.php:61
+#: templates/admin/page.php:198
+msgid "设置"
+msgstr ""
+
+#: templates/admin/page.php:62
+#: templates/admin/page.php:345
+msgid "工具"
+msgstr ""
+
+#: templates/admin/page.php:65
+#: templates/admin/page.php:381
+msgid "帮助"
+msgstr ""
+
+#: templates/admin/page.php:68
+msgid "反馈"
+msgstr ""
+
+#: templates/admin/page.php:92
+msgid "将标题改写成拼音或翻译别名，可按文章类型分别选用。"
+msgstr ""
+
+#: templates/admin/page.php:100
+msgid "转换还没开"
+msgstr ""
+
+#: templates/admin/page.php:101
+msgid "去设置里选拼音、心思或翻译。"
+msgstr ""
+
+#: templates/admin/page.php:103
+msgid "去设置"
+msgstr ""
+
+#: templates/admin/page.php:112
+msgid "运行状态"
+msgstr ""
+
+#: templates/admin/page.php:119
+#: templates/admin/page.php:395
+msgid "转换模式"
+msgstr ""
+
+#: templates/admin/page.php:120
+msgid "可在设置页切换本地拼音、语义拼音、多语言翻译或外语音译。"
+msgstr ""
+
+#: templates/admin/page.php:121
+msgid "未启用。"
+msgstr ""
+
+#: templates/admin/page.php:131
+msgid "未安装时本地拼音仍可正常使用。"
+msgstr ""
+
+#: templates/admin/page.php:135
+msgid "已联动文派心思。额度与模型配置请到文派心思管理。"
+msgstr ""
+
+#: templates/admin/page.php:166
+msgid "语义拼音与 AI 翻译复用文派心思的模型路由和额度，未安装时自动使用本地拼音。"
+msgstr ""
+
+#: templates/admin/page.php:175
+msgid "全部公开文章类型"
+msgstr ""
+
+#: templates/admin/page.php:179
+msgid "文章类型范围"
+msgstr ""
+
+#: templates/admin/page.php:180
+msgid "未勾选任何文章类型时，默认作用于全部公开文章类型；可在高级设置「内容类型」中调整。"
+msgstr ""
+
+#: templates/admin/page.php:191
+msgid "设置深度"
+msgstr ""
+
+#: templates/admin/page.php:193
+msgid "简单"
+msgstr ""
+
+#: templates/admin/page.php:194
+msgid "高级"
+msgstr ""
+
+#: templates/admin/page.php:200
+msgid "一次只看一组。预览在这页下面。"
+msgstr ""
+
+#: templates/admin/page.php:201
+msgid "选好模式后，在下面直接看别名。"
+msgstr ""
+
+#: templates/admin/page.php:210
+msgid "设置分组"
+msgstr ""
+
+#: templates/admin/page.php:276
+msgid "未安装时本地拼音仍可正常使用。安装文派心思后可使用语义拼音与多语言翻译。"
+msgstr ""
+
+#: templates/admin/page.php:286
+#: templates/admin/page.php:321
+msgid "保存设置"
+msgstr ""
+
+#: templates/admin/page.php:346
+msgid "本页可直接预览别名，不写进文章。重置是危险动作，要先勾选确认。"
+msgstr ""
+
+#: templates/admin/page.php:353
+#: templates/admin/page.php:373
+msgid "Reset to Defaults"
+msgstr ""
+
+#: templates/admin/page.php:354
+msgid "把本插件的设置恢复为默认值，不可撤销。"
+msgstr ""
+
+#: templates/admin/page.php:367
 msgid "这会清掉本插件的设置，不清文章别名。"
 msgstr ""
 
-#: templates/admin/page.php:248
+#: templates/admin/page.php:372
 msgid "未勾选不能点。"
 msgstr ""
 
-#: templates/admin/page.php:258
+#: templates/admin/page.php:382
 msgid "新保存的标题按所选模式写成拉丁字母别名。"
 msgstr ""
 
-#: templates/admin/page.php:265
+#: templates/admin/page.php:387
+msgid "当前版本"
+msgstr ""
+
+#: templates/admin/page.php:391
+msgid "WordPress / PHP"
+msgstr ""
+
+#: templates/admin/page.php:413
+msgid "前往设置"
+msgstr ""
+
+#: templates/admin/page.php:414
+msgid "切换转换模式、调整拼音与翻译配置。"
+msgstr ""
+
+#: templates/admin/page.php:421
+#: templates/admin/page.php:581
+msgid "使用文档"
+msgstr ""
+
+#: templates/admin/page.php:422
+msgid "查看模式说明、WP-CLI 与常见问题。"
+msgstr ""
+
+#: templates/admin/page.php:431
+msgid "问题反馈"
+msgstr ""
+
+#: templates/admin/page.php:432
+msgid "反馈转换兼容问题或功能建议。"
+msgstr ""
+
+#: templates/admin/page.php:445
+msgid "使用指南与常见问题"
+msgstr ""
+
+#: templates/admin/page.php:448
 msgid "快速开始"
 msgstr ""
 
-#: templates/admin/page.php:266
+#: templates/admin/page.php:449
 msgid "首次配置按以下顺序完成。"
 msgstr ""
 
 #. translators: %s: Enable Plugin label
-#: templates/admin/page.php:274
+#: templates/admin/page.php:457
 #, php-format
 msgid "打开「%s」"
 msgstr ""
 
-#: templates/admin/page.php:278
+#: templates/admin/page.php:460
 msgid "关掉后新保存的不再改，已经写进文章的别名不动。"
 msgstr ""
 
-#: templates/admin/page.php:282
+#: templates/admin/page.php:463
 msgid "选一种模式"
 msgstr ""
 
 #. translators: 1: Local pinyin, 2: Multi-language translation, 3: Foreign Language Transliteration
-#: templates/admin/page.php:286
+#: templates/admin/page.php:466
 #, php-format
 msgid "%1$s、%2$s或%3$s。没装心思时没有语义拼音。"
 msgstr ""
 
-#: templates/admin/page.php:294
+#: templates/admin/page.php:473
 msgid "预览别名"
 msgstr ""
 
-#: templates/admin/page.php:295
+#: templates/admin/page.php:474
 msgid "设置页下面输入标题，立刻看到结果，不写进文章。"
 msgstr ""
 
-#: templates/admin/page.php:304
-msgid "后台页面"
+#: templates/admin/page.php:479
+msgid "后台页面与转换模式"
 msgstr ""
 
-#: templates/admin/page.php:305
-msgid "概览、设置、工具各负责什么。"
+#: templates/admin/page.php:480
+msgid "各页面职责与四种模式说明，失败会退回本地拼音。"
 msgstr ""
 
-#: templates/admin/page.php:311
-msgid "转换是否开启、心思是否装了、哪些文章类型会改别名。"
+#: templates/admin/page.php:485
+msgid "概览 / 设置 / 工具 / 文章列表"
 msgstr ""
 
-#: templates/admin/page.php:312
-msgid "设置 · 简单"
+#: templates/admin/page.php:486
+msgid "概览查看开关与范围；设置支持简单与高级分组保存；工具提供独立预览和重置；批量改已有内容在文章列表执行。"
 msgstr ""
 
-#: templates/admin/page.php:313
-msgid "启用、转换模式、自动转换 / 仅发布时 / 强制小写。预览在这张表单下面。"
+#: templates/admin/page.php:490
+msgid "本插件按字转拼音。没装心思时也用这个。"
 msgstr ""
 
-#: templates/admin/page.php:314
-msgid "设置 · 高级"
+#: templates/admin/page.php:494
+msgid "标题先译成目标语言再生成别名。可复用文派心思或自备翻译密钥。"
 msgstr ""
 
-#: templates/admin/page.php:315
-msgid "拼音、转写、翻译、SEO、媒体、内容类型。一次打开一组，没打开的保存时不会被改掉。"
-msgstr ""
-
-#: templates/admin/page.php:317
-msgid "再留一份预览，以及重置。重置要先勾选确认。"
-msgstr ""
-
-#: templates/admin/page.php:318
-msgid "文章列表"
-msgstr ""
-
-#: templates/admin/page.php:319
-msgid "批量改已有内容在文章列表，不在工具页。"
-msgstr ""
-
-#: templates/admin/page.php:328
-msgid "按标题语言选。失败会退回本地拼音，保存不会中断。"
-msgstr ""
-
-#: templates/admin/page.php:334
-msgid "中文标题、不经过心思。没装心思时也用这个。"
-msgstr ""
-
-#: templates/admin/page.php:336
-msgid "标题要先译成另一种语言再写成别名。需要心思或自备翻译服务。"
-msgstr ""
-
-#: templates/admin/page.php:338
+#: templates/admin/page.php:498
 msgid "西里尔、阿拉伯、希腊等字母转成拉丁字母。"
 msgstr ""
 
-#: templates/admin/page.php:340
-msgid "装了心思才会出现这一项。"
+#: templates/admin/page.php:502
+msgid "用文派心思按词语分词生成拼音，安装并启用心思后自动出现。"
 msgstr ""
 
-#: templates/admin/page.php:348
+#: templates/admin/page.php:507
 msgid "常见问题"
 msgstr ""
 
-#: templates/admin/page.php:349
-msgid "关掉启用、预览、重置、批量。"
+#: templates/admin/page.php:508
+msgid "关掉启用、预览、回退、重置与密钥安全。"
 msgstr ""
 
 #. translators: %s: Enable Plugin label
-#: templates/admin/page.php:357
+#: templates/admin/page.php:515
 #, php-format
 msgid "关掉「%s」后，已经写进文章的别名会怎样？"
 msgstr ""
 
-#: templates/admin/page.php:361
+#: templates/admin/page.php:518
 msgid "不动。新保存的不再改。模式和三项开关会立刻藏起来，保存过的值还在。"
 msgstr ""
 
-#: templates/admin/page.php:362
-msgid "预览会写进文章吗？"
-msgstr ""
-
-#: templates/admin/page.php:363
-msgid "不会。设置页下面输入标题，立刻看到结果。启用关掉时，设置页这份跟着藏；工具页那份还在。"
-msgstr ""
-
-#: templates/admin/page.php:364
-msgid "没装心思能用吗？"
-msgstr ""
-
-#: templates/admin/page.php:365
-msgid "能。用本地拼音。"
-msgstr ""
-
-#: templates/admin/page.php:366
+#: templates/admin/page.php:521
 msgid "翻译或转写失败能保存吗？"
 msgstr ""
 
-#: templates/admin/page.php:367
+#: templates/admin/page.php:522
 msgid "能。退回本地拼音，保存不会中断。"
 msgstr ""
 
-#: templates/admin/page.php:368
+#: templates/admin/page.php:525
 msgid "重置会清掉文章别名吗？"
 msgstr ""
 
-#: templates/admin/page.php:369
-msgid "不会。只清本插件选项。要先勾选确认。"
+#: templates/admin/page.php:526
+msgid "不会。只清本插件选项，且重置前要先勾选确认。"
 msgstr ""
 
-#: templates/admin/page.php:370
-msgid "批量改已有内容在哪？"
-msgstr ""
-
-#: templates/admin/page.php:371
-msgid "文章列表。"
-msgstr ""
-
-#: templates/admin/page.php:372
+#: templates/admin/page.php:529
 msgid "翻译密钥空着是什么意思？"
 msgstr ""
 
-#: templates/admin/page.php:373
-msgid "不改已保存的值。页面上不会再显示密钥。"
+#: templates/admin/page.php:530
+msgid "不改已保存的值。页面上不会再回显明文密钥。"
 msgstr ""
 
-#: templates/admin/page.php:381
+#: templates/admin/page.php:535
 msgid "WP-CLI"
 msgstr ""
 
-#: templates/admin/page.php:382
+#: templates/admin/page.php:536
 msgid "在已激活插件的站点上可用。"
 msgstr ""
 
-#: templates/admin/page.php:390
-msgid "完整说明在文档站。不要在命令行里粘贴翻译密钥。"
+#: templates/admin/page.php:541
+msgid "常用命令"
 msgstr ""
 
-#: templates/admin/page.php:397
-msgid "需要更多帮助"
+#: templates/admin/page.php:545
+msgid "不要在命令行里粘贴翻译密钥。"
 msgstr ""
 
-#: templates/admin/page.php:398
-msgid "产品文档与工单支持请访问 wpcy.com。"
+#: templates/admin/page.php:551
+msgid "环境与支持信息"
 msgstr ""
 
-#: templates/admin/page.php:402
-msgid "打开文档"
+#: templates/admin/page.php:552
+msgid "提交支持工单时可复制附带，不含任何密钥。"
 msgstr ""
 
-#: templates/admin/page.php:403
-msgid "提交反馈"
+#: templates/admin/page.php:565
+msgid "共享文派生态中枢、菜单收纳、白标配置与全站诊断汇总。"
 msgstr ""
 
-#: templates/admin/page.php:412
-msgid "文档"
+#: templates/admin/page.php:566
+msgid "为语义拼音与多语言英文别名提供统一 AI 模型路由，免重复填写密钥。"
 msgstr ""
 
-#: templates/admin/page.php:412
-msgid "支持"
+#: wpslug.php:184
+msgid "文章、分类与媒体别名转换已接入文派心思，复用站点路由与预算。"
 msgstr ""
 
-#: wpslug.php:111
+#: wpslug.php:214
 msgid "WPSlug requires PHP 7.4 or higher. Please upgrade your PHP version."
 msgstr ""
 
-#: wpslug.php:120
+#: wpslug.php:223
 msgid "WPSlug requires WordPress 6.0 or higher. Please upgrade your WordPress version."
 msgstr ""
 
-#: wpslug.php:188
+#: wpslug.php:294
 msgid "WP Slug plugin requirements not met. Please check your PHP and WordPress versions."
 msgstr ""
 
-#: wpslug.php:189
-#: wpslug.php:209
+#: wpslug.php:295
+#: wpslug.php:315
 msgid "Plugin Activation Error"
 msgstr ""
 
-#: wpslug.php:208
+#: wpslug.php:314
 msgid "An error occurred during plugin activation. Please check your server logs."
 msgstr ""

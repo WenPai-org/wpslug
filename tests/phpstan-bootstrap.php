@@ -63,3 +63,14 @@ if (!class_exists('WPBEE_Connect_Confirm')) {
         }
     }
 }
+
+if (!class_exists('WP_CLI')) {
+    class WP_CLI {
+        /** @param mixed $callable @param array<string, mixed> $args */
+        public static function add_command(string $name, $callable, array $args = []): bool { return true; }
+        public static function success(string $message): void {}
+        public static function warning(string $message): void {}
+        public static function error(string $message): void {}
+        public static function line(string $message = ''): void {}
+    }
+}

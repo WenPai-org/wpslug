@@ -9,7 +9,10 @@ parameters:
         - includes/class-wpslug-translator.php
         - includes/class-wpslug-admin.php
         - includes/class-wenpai-updater.php
+    scanDirectories:
+        - includes
     scanFiles:
+        - lib/wenpai-admin-ui/php/class-wenpai-admin-menu.php
         - includes/class-wpslug-settings.php
         - includes/class-wpslug-converter.php
         - includes/class-wpslug-optimizer.php
@@ -21,3 +24,18 @@ parameters:
     parallel:
         maximumNumberOfProcesses: 1
     tmpDir: /tmp/wpslug-phpstan
+    ignoreErrors:
+        # Properties written in host class and read inside sibling traits under includes/admin/ and includes/core/.
+        -
+            identifier: property.onlyWritten
+            path: includes/class-wpslug-admin.php
+        -
+            identifier: property.onlyWritten
+            path: includes/class-wpslug-core.php
+        # Defensive runtime guards kept for mixed-version upgrades.
+        -
+            identifier: function.alreadyNarrowedType
+            path: wpslug.php
+        -
+            identifier: arrayValues.list
+            path: wpslug.php

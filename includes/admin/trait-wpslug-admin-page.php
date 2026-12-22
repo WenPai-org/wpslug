@@ -241,26 +241,28 @@ trait WPSlug_Admin_Page_Trait
         ob_start();
         $fw->render_control($id, ["labelledby" => $rid . "-t"]);
         $control = (string) ob_get_clean();
-        echo Wenpai_Admin_UI::row_html([
+        $wpslug_ui_html = Wenpai_Admin_UI::row_html([
             "title" => $f["label"],
             "title_id" => $rid . "-t",
             "tip" => $f["desc"],
             "control_html" => $control,
             "attrs" => $this->dependsAttrList((array) $f["depends_on"]),
         ]);
+        echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
     }
 
     private function renderPreviewCard()
     {
         ?>
         <?php
-        echo Wenpai_Admin_UI::card_open_html([
+        $wpslug_ui_html = Wenpai_Admin_UI::card_open_html([
             "class" => "wpslug-preview",
             "title" => __("Preview", "wpslug"),
             "sub" => __("Test your conversion settings with live preview.", "wpslug"),
             "icon" => "eye",
             "state" => "accent",
         ]);
+        echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
         ?>
           <div class="wpslug-preview-fields">
             <div class="field">
@@ -397,7 +399,7 @@ trait WPSlug_Admin_Page_Trait
             $btn = ["label" => __("了解心思", "wpslug"), "href" => "https://wpcy.com/mind", "target" => "_blank", "variant" => "ghost", "size" => "sm"];
         }
 
-        echo Wenpai_Admin_UI::row_html([
+        $wpslug_ui_html = Wenpai_Admin_UI::row_html([
             "class" => "wpslug-wpmind-s1",
             "icon" => "sparkle",
             "state" => $state,
@@ -406,6 +408,7 @@ trait WPSlug_Admin_Page_Trait
             "pill" => $pill,
             "control_html" => Wenpai_Admin_UI::button_html($btn),
         ]);
+        echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
     }
 
     /**

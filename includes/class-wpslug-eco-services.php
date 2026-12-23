@@ -45,7 +45,7 @@ final class WPSlug_Eco_Services
      */
     public static function declared_service_ids(): array
     {
-        if (class_exists('\\WenPai\\PluginCore\\Registry\\EcosystemCatalog', false)) {
+        if (class_exists( '\\WenPai\\PluginCore\\Registry\\EcosystemCatalog' )) {
             $catalog_ids = \WenPai\PluginCore\Registry\EcosystemCatalog::ids();
             return array_values(array_intersect(self::DECLARED_SERVICES, $catalog_ids));
         }
@@ -61,7 +61,7 @@ final class WPSlug_Eco_Services
      */
     public static function guard(array $options = array())
     {
-        if (!class_exists('\\WenPai\\PluginCore\\Ecosystem\\EcoServiceGuard', false)) {
+        if (!class_exists( '\\WenPai\\PluginCore\\Ecosystem\\EcoServiceGuard' )) {
             return null;
         }
 

@@ -87,11 +87,11 @@ if ( ! class_exists( 'WPSlug_Telemetry', false ) ) {
 			if ( function_exists( 'update_option' ) ) {
 				update_option( self::OPT_IN_OPTION, $enabled ? 1 : 0, false );
 			}
-			if ( class_exists( '\WenPai\PluginCore\Ecosystem\EcoServiceGuard', false ) ) {
+			if ( class_exists( '\WenPai\PluginCore\Ecosystem\EcoServiceGuard' ) ) {
 				$guard = new EcoServiceGuard( 'wpslug', array( 'telemetry_usage' ) );
 				$guard->set_service_enabled( 'telemetry_usage', $enabled );
 			}
-			if ( class_exists( '\WenPai\PluginCore\Ecosystem\SuiteRegistrar', false ) ) {
+			if ( class_exists( '\WenPai\PluginCore\Ecosystem\SuiteRegistrar' ) ) {
 				$beacon = SuiteRegistrar::beacon( 'wpslug' );
 				if ( null !== $beacon ) {
 					$beacon->register_cron();
@@ -123,7 +123,7 @@ if ( ! class_exists( 'WPSlug_Telemetry', false ) ) {
 			if ( class_exists( 'WPSlug_Multisite_Store', false ) ) {
 				WPSlug_Multisite_Store::ensure_core_loaded();
 			}
-			if ( ! class_exists( '\WenPai\PluginCore\Ecosystem\SuiteRegistrar', false ) ) {
+			if ( ! class_exists( '\WenPai\PluginCore\Ecosystem\SuiteRegistrar' ) ) {
 				return false;
 			}
 

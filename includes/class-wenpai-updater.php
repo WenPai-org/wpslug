@@ -168,7 +168,7 @@ class WPSlug_Updater {
     public static function normalize_update_assets( array $icons, string $url = '' ): array {
         $candidate_url = ( '' !== $url && false !== strpos( $url, 'wpcy.com/slug' ) ) ? $url : '';
 
-        if ( class_exists( '\\WenPai\\PluginCore\\Updater\\UpdaterClient', false ) ) {
+        if ( class_exists( '\\WenPai\\PluginCore\\Updater\\UpdaterClient' ) ) {
             return \WenPai\PluginCore\Updater\UpdaterClient::normalize_update_assets(
                 $icons,
                 $candidate_url,
@@ -285,7 +285,7 @@ class WPSlug_Updater {
 
     /** @return \WenPai\PluginCore\Updater\UpdaterClient|null */
     private function create_client() {
-        if ( ! class_exists( '\\WenPai\\PluginCore\\Updater\\UpdaterClient', false ) ) {
+        if ( ! class_exists( '\\WenPai\\PluginCore\\Updater\\UpdaterClient' ) ) {
             return null;
         }
 
@@ -388,7 +388,7 @@ class WPSlug_Updater {
             ? $this->options['brand_callback']
             : ( function_exists( 'wpslug_brand_name' ) ? 'wpslug_brand_name' : null );
 
-        if ( class_exists( '\\WenPai\\PluginCore\\Updater\\UpdaterInfoFormatter', false ) ) {
+        if ( class_exists( '\\WenPai\\PluginCore\\Updater\\UpdaterInfoFormatter' ) ) {
             $actual_basename = basename( dirname( $local_path ) ) . '/' . basename( $local_path );
             $built           = \WenPai\PluginCore\Updater\UpdaterInfoFormatter::build_plugin_info(
                 [],

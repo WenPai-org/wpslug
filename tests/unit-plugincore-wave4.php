@@ -318,7 +318,7 @@ w4_assert(
 do_action('plugins_loaded');
 
 w4_assert(
-    class_exists('\\WenPai\\PluginCore\\Updater\\UpdaterClient', false),
+    class_exists('\\WenPai\\PluginCore\\Updater\\UpdaterClient'),
     'wenpai-plugin-core SemVer arbitration loaded UpdaterClient at priority 0'
 );
 w4_assert(

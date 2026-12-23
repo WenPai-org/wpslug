@@ -266,7 +266,15 @@ Wenpai_Admin_Shell::open([
           <?php $this->renderSwitchRow("auto_convert"); ?>
           <?php $this->renderSwitchRow("convert_on_publish_only"); ?>
           <?php $this->renderSwitchRow("force_lowercase"); ?>
-          <?php if ($wpslug_fw) { $wpslug_fw->render_field("wpcy_suite_sync"); } ?>
+          <?php
+          if ($wpslug_fw) {
+              if (class_exists("Wenpai_Admin_UI", false) && Wenpai_Admin_UI::is_required_plugin_active("wp-china-yes")) {
+                  $this->renderSwitchRow("wpcy_suite_sync");
+              } else {
+                  $wpslug_fw->render_field("wpcy_suite_sync");
+              }
+          }
+          ?>
           </div>
           <div class="card-foot">
             <button type="submit" class="btn btn-primary"><?php esc_html_e("保存设置", "wpslug"); ?></button>

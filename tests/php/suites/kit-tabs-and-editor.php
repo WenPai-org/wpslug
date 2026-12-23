@@ -118,6 +118,10 @@ foreach ($tab_ids as $t) {
     check($outside === [], "editing tab {$t} leaves every other tab's toggles, multiselects, matrix and secrets as saved (" . implode(',', $outside) . ')');
     foreach ($edit as $id => $want) {
         if ($fields[$id]['depends_on'] !== [] && isset($fw->inactive_fields($out)[$id])) { continue; }
+        if (!empty($fields[$id]['requires_plugin']) && class_exists('Wenpai_Admin_UI', false) && !Wenpai_Admin_UI::is_required_plugin_active($fields[$id]['requires_plugin'])) {
+            check($out[$id] === $tab_base[$id], "tab {$t}: S2 locked field {$id} preserves stored value");
+            continue;
+        }
         if ($out[$id] !== $want) { check(false, "tab {$t}: edit of {$id} saved"); }
     }
 }

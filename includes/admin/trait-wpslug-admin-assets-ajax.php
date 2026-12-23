@@ -199,13 +199,24 @@ trait WPSlug_Admin_Assets_Ajax_Trait
             ];
         }
 
+        $css_deps = [];
+        if (!$block) {
+            if (function_exists("wenpai_admin_ui_boot")) {
+                wenpai_admin_ui_boot();
+            }
+            if (class_exists("Wenpai_Admin_Loader", false)) {
+                Wenpai_Admin_Loader::enqueue(["full" => false]);
+                $css_deps[] = Wenpai_Admin_Loader::EMBED_HANDLE;
+            }
+        }
+
         // filemtime so sidebar CSS/JS updates land without a plugin version bump.
         $editor_css = WPSLUG_PLUGIN_DIR . "assets/editor.css";
         $editor_js = WPSLUG_PLUGIN_DIR . "assets/editor.js";
         wp_enqueue_style(
             "wpslug-editor",
             WPSLUG_PLUGIN_URL . "assets/editor.css",
-            [],
+            $css_deps,
             is_readable($editor_css) ? (string) filemtime($editor_css) : WPSLUG_VERSION
         );
         wp_enqueue_script(

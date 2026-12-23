@@ -140,49 +140,15 @@ Wenpai_Admin_Shell::open([
       ]);
       echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
 
-      $wpslug_mind_ctl = "";
-      $wpslug_mind_state = "";
-      $wpslug_mind_desc = __("未安装时本地拼音仍可正常使用。", "wpslug");
-      $wpslug_mind_pill = ["text" => __("未安装", "wpslug"), "state" => "mute"];
-      if ($wpslug_mind) {
-          $wpslug_mind_state = "ok";
-          $wpslug_mind_desc = __("已联动文派心思。额度与模型配置请到文派心思管理。", "wpslug");
-          $wpslug_mind_pill = ["text" => __("已联动", "wpslug"), "state" => "ok"];
-          $wpslug_mind_ctl = Wenpai_Admin_UI::button_html([
-              "label" => __("打开心思", "wpslug"),
-              "href" => $wpslug_wpmind_url,
-              "variant" => "ghost",
-              "size" => "sm",
-          ]);
-      } elseif ($wpslug_mind_installed) {
-          $wpslug_mind_state = "warn";
-          $wpslug_mind_desc = __("已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。", "wpslug");
-          $wpslug_mind_pill = ["text" => __("待配置", "wpslug"), "state" => "warn"];
-          $wpslug_mind_ctl = Wenpai_Admin_UI::button_html([
-              "label" => __("配置心思", "wpslug"),
-              "href" => $wpslug_wpmind_url,
-              "variant" => "ghost",
-              "size" => "sm",
-          ]);
-      } elseif (!$wpslug_wl) {
-          $wpslug_mind_ctl = Wenpai_Admin_UI::button_html([
-              "label" => __("了解心思", "wpslug"),
-              "href" => "https://wpcy.com/mind",
-              "target" => "_blank",
-              "variant" => "ghost",
-              "size" => "sm",
-          ]);
-      }
-      $wpslug_ui_html = Wenpai_Admin_UI::row_html([
-          "icon" => "sparkle",
-          "state" => $wpslug_mind_state,
-          "title" => __("文派心思", "wpslug"),
-          "tip" => __("语义拼音与 AI 翻译复用文派心思的模型路由和额度，未安装时自动使用本地拼音。", "wpslug"),
-          "desc" => $wpslug_mind_desc,
-          "pill" => $wpslug_mind_pill,
-          "control_html" => $wpslug_mind_ctl,
+      Wenpai_Admin_UI::unlock_gate([
+          "requires_plugin" => "wpmind",
+          "feature_title" => __("文派心思 AI 语义别名", "wpslug"),
+          "feature_desc" => __("语义拼音与 AI 翻译复用文派心思的模型路由和额度，未安装时本地拼音仍可免费使用。", "wpslug"),
+          "active_status_label" => $wpslug_mind ? __("已联动", "wpslug") : __("已启用 · 待配置", "wpslug"),
+          "manage_url" => $wpslug_wpmind_url,
+          "manage_label" => $wpslug_mind ? __("打开心思", "wpslug") : __("配置心思", "wpslug"),
+          "whitelabel" => $wpslug_wl,
       ]);
-      echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
 
       $wpslug_scope_text = !empty($wpslug_types)
           ? implode(" / ", $wpslug_types)
@@ -300,6 +266,7 @@ Wenpai_Admin_Shell::open([
           <?php $this->renderSwitchRow("auto_convert"); ?>
           <?php $this->renderSwitchRow("convert_on_publish_only"); ?>
           <?php $this->renderSwitchRow("force_lowercase"); ?>
+          <?php if ($wpslug_fw) { $wpslug_fw->render_field("wpcy_suite_sync"); } ?>
           </div>
           <div class="card-foot">
             <button type="submit" class="btn btn-primary"><?php esc_html_e("保存设置", "wpslug"); ?></button>

@@ -74,7 +74,15 @@ function wpmind_pinyin($text, $options = []) {
     return 'wenpai-suge';
 }
 function current_user_can($capability, ...$args) { return $GLOBALS['wpslug_can'] ?? true; }
-function add_query_arg($key, $value, $url) { return $url . (strpos($url, '?') === false ? '?' : '&') . rawurlencode($key) . '=' . rawurlencode((string) $value); }
+function add_query_arg($key, $value = '', $url = null) {
+    if (is_array($key)) {
+        $base = (string) $value;
+        $qs = http_build_query($key);
+        return $qs === '' ? $base : $base . (strpos($base, '?') === false ? '?' : '&') . $qs;
+    }
+    $base = (string) ($url ?? '');
+    return $base . (strpos($base, '?') === false ? '?' : '&') . rawurlencode((string) $key) . '=' . rawurlencode((string) $value);
+}
 function wp_update_post($data) { $GLOBALS['wpslug_post_updates'][] = $data; if (isset($GLOBALS['wpslug_posts'][$data['ID']])) { $GLOBALS['wpslug_posts'][$data['ID']]->post_name = $data['post_name']; } return $data['ID']; }
 function absint($value) { return abs((int) $value); }
 function wp_unslash($value) { return $value; }

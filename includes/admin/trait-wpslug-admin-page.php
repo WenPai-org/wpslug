@@ -374,10 +374,10 @@ trait WPSlug_Admin_Page_Trait
             : (function_exists("wpmind_is_available") && wpmind_is_available());
         $wpmind_installed = class_exists("WPSlug_Suite_Integration", false)
             ? WPSlug_Suite_Integration::is_wpmind_installed_active()
-            : ($wpmind_ready || defined("WPMIND_VERSION") || class_exists("\\WPMind\\Plugin", false) || class_exists("\\WPMind\\WPMind", false));
+            : ($wpmind_ready || defined("WPMIND_VERSION") || class_exists("\WPMind\Plugin", false) || class_exists("\WPMind\WPMind", false));
         $display = class_exists("WPSlug_Suite_Integration", false)
             ? WPSlug_Suite_Integration::display()
-            : ["homepage_url" => "https://wpcy.com/slug", "docs_url" => "https://wpcy.com/slug", "whitelabel" => false];
+            : ["whitelabel" => false];
         if (!$wpmind_ready && !$wpmind_installed && !empty($display["whitelabel"])) {
             return;
         }
@@ -385,33 +385,18 @@ trait WPSlug_Admin_Page_Trait
             ? WPSlug_Suite_Integration::wpmind_settings_url()
             : admin_url("options-general.php?page=wpmind");
 
-        if ($wpmind_ready) {
-            $state = "ok";
-            $desc = __("英文翻译模式已可直接复用文派心思模型路由，无需重复填写第三方翻译密钥。", "wpslug");
-            $pill = ["text" => __("已联动文派心思", "wpslug"), "state" => "ok"];
-            $btn = ["label" => __("打开心思", "wpslug"), "href" => $wpmind_url, "variant" => "secondary", "size" => "sm"];
-        } elseif ($wpmind_installed) {
-            $state = "warn";
-            $desc = __("已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。", "wpslug");
-            $pill = ["text" => __("待配置", "wpslug"), "state" => "warn"];
-            $btn = ["label" => __("配置心思", "wpslug"), "href" => $wpmind_url, "variant" => "secondary", "size" => "sm"];
-        } else {
-            $state = "";
-            $desc = __("未安装时本地拼音仍可正常使用。安装文派心思后可复用统一 AI 模型路由，免重复填写翻译密钥。", "wpslug");
-            $pill = ["text" => __("未安装", "wpslug"), "state" => "mute"];
-            $btn = ["label" => __("了解心思", "wpslug"), "href" => "https://wpcy.com/mind", "target" => "_blank", "variant" => "ghost", "size" => "sm"];
-        }
-
-        $wpslug_ui_html = Wenpai_Admin_UI::row_html([
+        Wenpai_Admin_UI::unlock_gate([
+            "requires_plugin" => "wpmind",
+            "active" => $wpmind_ready || $wpmind_installed,
+            "feature_title" => __("文派心思模型路由", "wpslug"),
+            "feature_desc" => __("启用文派心思后可复用全站统一 AI 模型路由，免重复填写翻译密钥；本地拼音与自备密钥保持免费。", "wpslug"),
+            "active_status_label" => $wpmind_ready ? __("已联动文派心思", "wpslug") : __("已启用 · 待配置", "wpslug"),
+            "cta_label" => __("了解心思", "wpslug"),
+            "manage_url" => $wpmind_url,
+            "manage_label" => $wpmind_ready ? __("打开心思", "wpslug") : __("配置心思", "wpslug"),
+            "whitelabel" => !empty($display["whitelabel"]),
             "class" => "wpslug-wpmind-s1",
-            "icon" => "sparkle",
-            "state" => $state,
-            "title" => __("文派心思模型路由", "wpslug"),
-            "desc" => $desc,
-            "pill" => $pill,
-            "control_html" => Wenpai_Admin_UI::button_html($btn),
         ]);
-        echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
     }
 
     /**
@@ -422,6 +407,7 @@ trait WPSlug_Admin_Page_Trait
     private function renderTranslationSettings($options)
     {
         $this->renderWpmindTranslationSlot();
+        $this->field("wpmind_semantic_route");
         $this->field("translation_service");
         $this->field("translation_source_lang");
         $this->field("translation_target_lang");

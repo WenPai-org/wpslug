@@ -58,6 +58,8 @@ class WPSlug_Settings
             // default for new and existing installs: when off, its script and
             // style are not enqueued at all (WPSlug_Admin::enqueueBlockEditorAssets).
             "show_editor_panel" => false,
+            "wpcy_suite_sync" => false,
+            "wpmind_semantic_route" => false,
             "enable_seo_optimization" => true,
             "remove_stop_words" => true,
             "smart_punctuation" => true,

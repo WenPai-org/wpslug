@@ -40,6 +40,7 @@ run_test() {
   php tests/unit-uninstall.php
   php tests/unit-plugincore-wave4.php
   php tests/unit-golden-template-v0162.php
+  php tests/unit-wave7-s2-unlock-gates.php
   echo "TEST PASS (wpslug)"
 }
 

@@ -138,6 +138,26 @@ trait WPSlug_Settings_Schema_Trait
                 "depends_on" => ["field" => "translation_service", "value" => "baidu"],
                 "actions" => [$test_action("baidu", ["baidu_app_id", "baidu_secret_key"], __("Enter the App ID and Secret Key first.", "wpslug"))],
             ],
+            "wpcy_suite_sync" => [
+                "label" => __("套件白标与站点诊断联动", "wpslug"),
+                "desc" => __("启用文派叶子后自动继承全套白标展示并接入统一文派菜单与站点诊断；本地拼音与外语音译始终免费可用。", "wpslug"),
+                "requires_plugin" => "wp-china-yes",
+                "requires_plugin_args" => [
+                    "feature_desc" => __("启用文派叶子后解锁全套白标与统一站点诊断协同；本地拼音与音译核心功能保持免费。", "wpslug"),
+                    "cta_label" => __("了解文派叶子", "wpslug"),
+                    "manage_label" => __("前往管理", "wpslug"),
+                ],
+            ],
+            "wpmind_semantic_route" => [
+                "label" => __("AI 语义拼音与多语言智能路由", "wpslug"),
+                "desc" => __("启用文派心思后可直接复用全站多模型路由执行语义拼音与多语言翻译，无需重复填写第三方翻译密钥。", "wpslug"),
+                "requires_plugin" => "wpmind",
+                "requires_plugin_args" => [
+                    "feature_desc" => __("启用文派心思（WPMind）后解锁 AI 语义拼音与多语言智能别名路由；本地拼音与自备翻译密钥保持免费。", "wpslug"),
+                    "cta_label" => __("了解文派心思（WPMind）", "wpslug"),
+                    "manage_label" => __("前往管理", "wpslug"),
+                ],
+            ],
             "enabled_post_types" => [
                 "type" => "multiselect",
                 "label" => __("Post Types", "wpslug"),
@@ -205,7 +225,7 @@ trait WPSlug_Settings_Schema_Trait
                 // WPSlug validators keep the stored shapes of 1.3.x (see tests).
                 "sanitize" => function ($v) use ($fn, $default) { return $fn(null === $v ? $default : $v); },
             ];
-            foreach (["rows", "row_label", "col_label", "unset_value", "actions"] as $extra) {
+            foreach (["rows", "row_label", "col_label", "unset_value", "actions", "requires_plugin", "requires_plugin_args"] as $extra) {
                 if (array_key_exists($extra, $m)) {
                     $field[$extra] = $m[$extra];
                 }
@@ -304,10 +324,10 @@ trait WPSlug_Settings_Schema_Trait
     public static function fieldTabs()
     {
         $map = [
-            "simple" => ["enable_conversion", "conversion_mode", "auto_convert", "convert_on_publish_only", "force_lowercase"],
+            "simple" => ["enable_conversion", "conversion_mode", "auto_convert", "convert_on_publish_only", "force_lowercase", "wpcy_suite_sync"],
             "pinyin" => ["pinyin_format", "pinyin_separator", "preserve_english", "preserve_numbers"],
             "translit" => ["transliteration_method"],
-            "translate" => ["translation_service", "translation_source_lang", "translation_target_lang", "google_api_key", "baidu_app_id", "baidu_secret_key"],
+            "translate" => ["wpmind_semantic_route", "translation_service", "translation_source_lang", "translation_target_lang", "google_api_key", "baidu_app_id", "baidu_secret_key"],
             "seo" => ["enable_seo_optimization", "smart_punctuation", "mixed_content_optimization", "remove_stop_words", "seo_max_words", "stop_words_list"],
             "media" => ["disable_file_convert", "media_conversion_mode", "media_file_prefix", "preserve_media_extension"],
             "types" => ["enabled_post_types", "post_type_modes", "enabled_taxonomies", "show_slug_column", "show_editor_panel"],

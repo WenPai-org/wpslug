@@ -200,6 +200,8 @@ trait WPSlug_Settings_Validation_Trait
                 case "preserve_media_extension":
                 case "show_slug_column":
                 case "show_editor_panel":
+                case "wpcy_suite_sync":
+                case "wpmind_semantic_route":
                 case "enable_seo_optimization":
                 case "remove_stop_words":
                 case "smart_punctuation":

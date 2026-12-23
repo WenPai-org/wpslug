@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "wpslug",
-  "name_zh": "文派别名",
+  "name_zh": "文派素格",
   "name_en": "WPSlug",
   "tagline_zh": "自动将文章、页面、分类与媒体的中文标题转为拼音或英文固定链接别名，支持与文派心思联动翻译。",
   "tier": "A",

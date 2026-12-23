@@ -63,7 +63,7 @@ trait WPSlug_Abilities_Executors_Trait
         $updater_via_plugincore = false;
         if (class_exists('WPSlug_Updater', false) && WPSlug_Updater::get_instance() !== null) {
             $updater_via_plugincore = WPSlug_Updater::get_instance()->is_using_plugin_core();
-        } elseif (class_exists('\\WenPai\\PluginCore\\Updater\\UpdaterClient', false)) {
+        } elseif (class_exists( '\\WenPai\\PluginCore\\Updater\\UpdaterClient' )) {
             $updater_via_plugincore = true;
         }
 

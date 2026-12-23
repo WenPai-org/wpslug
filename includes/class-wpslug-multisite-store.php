@@ -64,14 +64,14 @@ if ( ! class_exists( 'WPSlug_Multisite_Store', false ) ) {
 		 * @return void
 		 */
 		public static function ensure_core_loaded(): void {
-			if ( class_exists( '\WenPai\PluginCore\Storage\MultisiteOptionStore', false ) ) {
+			if ( class_exists( '\WenPai\PluginCore\Storage\MultisiteOptionStore' ) ) {
 				return;
 			}
 			$core_loader = dirname( __DIR__ ) . '/lib/wenpai-admin-ui/core/load.php';
 			if ( is_readable( $core_loader ) ) {
 				require_once $core_loader;
 			}
-			if ( ! class_exists( '\WenPai\PluginCore\Storage\MultisiteOptionStore', false ) && function_exists( 'wenpai_plugin_core_boot' ) ) {
+			if ( ! class_exists( '\WenPai\PluginCore\Storage\MultisiteOptionStore' ) && function_exists( 'wenpai_plugin_core_boot' ) ) {
 				wenpai_plugin_core_boot();
 			}
 		}
@@ -141,7 +141,7 @@ if ( ! class_exists( 'WPSlug_Multisite_Store', false ) ) {
 		 */
 		public static function store( bool $fresh = false ): ?MultisiteOptionStore {
 			self::ensure_core_loaded();
-			if ( ! class_exists( '\WenPai\PluginCore\Storage\MultisiteOptionStore', false ) ) {
+			if ( ! class_exists( '\WenPai\PluginCore\Storage\MultisiteOptionStore' ) ) {
 				return null;
 			}
 			if ( $fresh || null === self::$store ) {

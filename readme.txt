@@ -25,12 +25,12 @@ Media conversion applies only to newly uploaded filenames. Bulk conversion is an
 == Changelog ==
 
 = 1.3.3 =
-* Changed: bundled wenpai-admin-ui 0.2.5 → 0.3.1; settings fields use the kit's two-column row (280px label column, top-aligned, WPSlug 1.3.1 layout) and stack at ≤960px with controls filling the row.
-* Changed: settings save per tab on the simple page and every advanced section (kit 0.3.0 field actions, disable-mode depends_on and status field).
-* Added: show_editor_panel setting for the block editor panel (default off).
-* Fixed: block editor sidebar preview buttons use core Button + Flex with equal height.
-* Fixed: 「获取 API 密钥」 links open with noopener noreferrer and a new-tab note.
-* Changed: plain Chinese copy for WPMind status and mode cards.
+* Changed: bundled `wenpai-admin-ui` v0.18.4 and `wenpai-plugin-core` v0.4.2 dual-kernel framework with unified `UpdaterClient`, `EcoServiceGuard`, native WPCY unlock gates, classic editor style isolation, two-column settings rows, and per-tab saving.
+* Changed: restored the official Chinese brand name 文派素格 (keeping 别名 for functional menu mode) and aligned WPMind status and mode card copy.
+* Added: WordPress 6.9+ bidirectional `wpslug/*` Abilities, WPBee tool slots, Multisite M1 option support, `SuiteRegistrar` telemetry hooks, demo fixtures, and root `uninstall.php` cleanup.
+* Added: `show_editor_panel` setting for the block editor panel (default off).
+* Fixed: block editor sidebar preview buttons use core Button + Flex with equal height, and API key links include `noopener noreferrer`.
+* Fixed: completed missing `wpslug` text domain calls and refreshed `languages/wpslug.pot`.
 
 = 1.3.2 =
 * Changed: bundled wenpai-admin-ui 0.2.3.3 → 0.2.5; admin menu and page chrome come from the kit (Wenpai_Admin_Menu / Wenpai_Admin_Shell) instead of hand-written markup.

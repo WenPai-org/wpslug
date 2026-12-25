@@ -26,7 +26,7 @@ $wpslug_switch_html = class_exists("Wenpai_Admin_Settings", false)
         "on" => __("已开启", "wpslug"),
         "off" => __("未开启", "wpslug"),
     ])
-    : "<input type="checkbox" id="wpslug_options-wpmind_semantic_route" name="wpslug_options[wpmind_semantic_route]" value="1" disabled="disabled">";
+    : '<input type="checkbox" id="wpslug_options-wpmind_semantic_route" name="wpslug_options[wpmind_semantic_route]" value="1" disabled="disabled">';
 ?>
 <div class="wenpai-field wenpai-field--toggle field wenpai-field--row is-disabled" data-wenpai-field="wpmind_semantic_route" data-wenpai-wpmind-unconfigured="1">
     <div class="field-label"><label class="wenpai-field__label" for="wpslug_options-wpmind_semantic_route"><?php echo esc_html((string) $wpslug_field_meta["label"]); ?></label></div>

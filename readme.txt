@@ -25,7 +25,7 @@ Media conversion applies only to newly uploaded filenames. Bulk conversion is an
 == Changelog ==
 
 = 1.3.3 =
-* Changed: bundled `wenpai-admin-ui` v0.18.4 and `wenpai-plugin-core` v0.4.2 dual-kernel framework with unified `UpdaterClient`, `EcoServiceGuard`, native WPCY unlock gates, classic editor style isolation, two-column settings rows, and per-tab saving.
+* Changed: bundled `wenpai-admin-ui` v0.18.5 and `wenpai-plugin-core` v0.4.3 dual-kernel framework with unified `UpdaterClient`, `EcoServiceGuard`, native WPCY unlock gates, classic editor style isolation, two-column settings rows, and per-tab saving.
 * Changed: restored the official Chinese brand name 文派素格 (keeping 别名 for functional menu mode) and aligned WPMind status and mode card copy.
 * Added: WordPress 6.9+ bidirectional `wpslug/*` Abilities, WPBee tool slots, Multisite M1 option support, `SuiteRegistrar` telemetry hooks, demo fixtures, and root `uninstall.php` cleanup.
 * Added: `show_editor_panel` setting for the block editor panel (default off).

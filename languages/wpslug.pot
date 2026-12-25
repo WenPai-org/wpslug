@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T20:23:38+08:00\n"
+"POT-Creation-Date: 2026-12-25T21:41:06+08:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpslug\n"
@@ -413,38 +413,13 @@ msgstr ""
 msgid "配置心思"
 msgstr ""
 
-#: includes/admin/trait-wpslug-admin-page.php:465
-#: includes/settings/trait-wpslug-settings-schema.php:152
-msgid "AI 语义拼音与多语言智能路由"
-msgstr ""
-
-#: includes/admin/trait-wpslug-admin-page.php:475
-#: includes/settings/trait-wpslug-settings-validation.php:68
-#: templates/admin/page.php:155
-msgid "已开启"
-msgstr ""
-
-#: includes/admin/trait-wpslug-admin-page.php:476
-#: includes/settings/trait-wpslug-settings-validation.php:69
-#: templates/admin/page.php:155
-msgid "未开启"
-msgstr ""
-
-#: includes/admin/trait-wpslug-admin-page.php:485
-msgid "已启用文派心思，但尚未配置可用的 AI 模型通道。请先完成模型配置后再开启此开关。"
-msgstr ""
-
-#: includes/admin/trait-wpslug-admin-page.php:486
-msgid "前往配置文派心思"
-msgstr ""
-
-#: includes/admin/trait-wpslug-admin-page.php:503
-#: includes/admin/trait-wpslug-admin-page.php:508
+#: includes/admin/trait-wpslug-admin-page.php:456
+#: includes/admin/trait-wpslug-admin-page.php:461
 msgid "Get API Key"
 msgstr ""
 
-#: includes/admin/trait-wpslug-admin-page.php:503
-#: includes/admin/trait-wpslug-admin-page.php:508
+#: includes/admin/trait-wpslug-admin-page.php:456
+#: includes/admin/trait-wpslug-admin-page.php:461
 #: includes/settings/trait-wpslug-settings-validation.php:91
 #: templates/admin/help.php:74
 #: templates/admin/network.php:101
@@ -1280,6 +1255,11 @@ msgstr ""
 msgid "前往管理"
 msgstr ""
 
+#: includes/settings/trait-wpslug-settings-schema.php:152
+#: templates/admin/wpmind-semantic-route-disabled.php:16
+msgid "AI 语义拼音与多语言智能路由"
+msgstr ""
+
 #: includes/settings/trait-wpslug-settings-schema.php:153
 msgid "启用文派心思后可直接复用全站多模型路由执行语义拼音与多语言翻译，无需重复填写第三方翻译密钥。"
 msgstr ""
@@ -1511,6 +1491,18 @@ msgstr ""
 
 #: includes/settings/trait-wpslug-settings-schema.php:425
 msgid "外文字母改成拉丁字母。"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:68
+#: templates/admin/page.php:155
+#: templates/admin/wpmind-semantic-route-disabled.php:26
+msgid "已开启"
+msgstr ""
+
+#: includes/settings/trait-wpslug-settings-validation.php:69
+#: templates/admin/page.php:155
+#: templates/admin/wpmind-semantic-route-disabled.php:27
+msgid "未开启"
 msgstr ""
 
 #: includes/settings/trait-wpslug-settings-validation.php:70
@@ -2250,6 +2242,14 @@ msgstr ""
 
 #: templates/admin/page.php:395
 msgid "未勾选不能点。"
+msgstr ""
+
+#: templates/admin/wpmind-semantic-route-disabled.php:36
+msgid "已启用文派心思，但尚未配置可用的 AI 模型通道。请先完成模型配置后再开启此开关。"
+msgstr ""
+
+#: templates/admin/wpmind-semantic-route-disabled.php:37
+msgid "前往配置文派心思"
 msgstr ""
 
 #: wpslug.php:196

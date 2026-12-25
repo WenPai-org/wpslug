@@ -439,61 +439,14 @@ trait WPSlug_Admin_Page_Trait
      * Test Connection is a kit field action on google_api_key and
      * baidu_secret_key; WPMind is the kit read-only status field plus S1 slot.
      */
-    /**
-     * Render wpmind_semantic_route toggle; disable natively when WPMind is active but has 0 configured AI providers.
-     *
-     * @return void
-     */
-    private function renderWpmindSemanticRouteField()
-    {
-        $wpmind_installed = class_exists("WPSlug_Suite_Integration", false)
-            ? WPSlug_Suite_Integration::is_wpmind_installed_active()
-            : (defined("WPMIND_VERSION") || class_exists("\\WPMind\\Plugin", false) || class_exists("\\WPMind\\WPMind", false));
-        $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
-            ? WPSlug_Suite_Integration::is_wpmind_available()
-            : (function_exists("wpmind_is_available") && (bool) wpmind_is_available());
-
-        if (!$wpmind_installed || $wpmind_ready) {
-            $this->field("wpmind_semantic_route");
-            return;
-        }
-
-        $fw = $this->fw();
-        $fields = $fw ? $fw->fields() : [];
-        $field_meta = isset($fields["wpmind_semantic_route"]) && is_array($fields["wpmind_semantic_route"])
-            ? $fields["wpmind_semantic_route"]
-            : ["label" => __("AI 语义拼音与多语言智能路由", "wpslug")];
-        $wpmind_url = class_exists("WPSlug_Suite_Integration", false)
-            ? WPSlug_Suite_Integration::wpmind_settings_url()
-            : admin_url("options-general.php?page=wpmind");
-        $switch_html = class_exists("Wenpai_Admin_Settings", false)
-            ? Wenpai_Admin_Settings::switch_html([
-                "id" => "wpslug_options-wpmind_semantic_route",
-                "name" => "wpslug_options[wpmind_semantic_route]",
-                "checked" => false,
-                "disabled" => true,
-                "on" => __("已开启", "wpslug"),
-                "off" => __("未开启", "wpslug"),
-            ])
-            : "<input type=\"checkbox\" id=\"wpslug_options-wpmind_semantic_route\" name=\"wpslug_options[wpmind_semantic_route]\" value=\"1\" disabled=\"disabled\">";
-        ?>
-        <div class="wenpai-field wenpai-field--toggle field wenpai-field--row is-disabled" data-wenpai-field="wpmind_semantic_route" data-wenpai-wpmind-unconfigured="1">
-            <div class="field-label"><label class="wenpai-field__label" for="wpslug_options-wpmind_semantic_route"><?php echo esc_html((string) $field_meta["label"]); ?></label></div>
-            <div class="field-ctl">
-                <?php echo $switch_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kit-escaped. ?>
-                <p class="wenpai-field__desc">
-                    <?php esc_html_e("已启用文派心思，但尚未配置可用的 AI 模型通道。请先完成模型配置后再开启此开关。", "wpslug"); ?>
-                    <a href="<?php echo esc_url($wpmind_url); ?>"><?php esc_html_e("前往配置文派心思", "wpslug"); ?></a>
-                </p>
-            </div>
-        </div>
-        <?php
-    }
-
     private function renderTranslationSettings($options)
     {
         $this->renderWpmindTranslationSlot();
-        $this->renderWpmindSemanticRouteField();
+        if (class_exists("WPSlug_Suite_Integration", false) && WPSlug_Suite_Integration::is_wpmind_installed_active() && !WPSlug_Suite_Integration::is_wpmind_available()) {
+            include WPSLUG_PLUGIN_DIR . "templates/admin/wpmind-semantic-route-disabled.php";
+        } else {
+            $this->field("wpmind_semantic_route");
+        }
         $this->field("translation_service");
         $this->field("translation_source_lang");
         $this->field("translation_target_lang");

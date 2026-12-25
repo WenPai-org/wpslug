@@ -102,8 +102,7 @@ class WPSlug
         register_activation_hook(__FILE__, [$this, "activate"]);
         register_deactivation_hook(__FILE__, [$this, "deactivate"]);
         
-        add_action('init', [$this, 'initLanguages']);
-        add_action('wp_loaded', [$this, 'initLanguages'], 999);
+        add_action('init', [$this, 'initLanguages'], 1);
     }
 
     public function loadPlugin()
@@ -113,7 +112,6 @@ class WPSlug
         }
 
         $this->loadDependencies();
-        $this->loadTextdomain();
         WPSlug_Multisite_Store::register_cleanup_hook();
         WPSlug_Suite_Integration::init();
         WPSlug_Abilities::init();
@@ -277,13 +275,7 @@ class WPSlug
 
     public function initLanguages()
     {
-        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter.
-        $locale = apply_filters('plugin_locale', get_locale(), 'wpslug');
-        $mo_file = WPSLUG_PLUGIN_DIR . "languages/wpslug-{$locale}.mo";
-        
-        if (file_exists($mo_file)) {
-            load_textdomain('wpslug', $mo_file);
-        }
+        $this->loadTextdomain();
     }
 
     public function loadTextdomain()

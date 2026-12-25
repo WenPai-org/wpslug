@@ -442,7 +442,11 @@ trait WPSlug_Admin_Page_Trait
     private function renderTranslationSettings($options)
     {
         $this->renderWpmindTranslationSlot();
-        $this->field("wpmind_semantic_route");
+        if (class_exists("WPSlug_Suite_Integration", false) && WPSlug_Suite_Integration::is_wpmind_installed_active() && !WPSlug_Suite_Integration::is_wpmind_available()) {
+            include WPSLUG_PLUGIN_DIR . "templates/admin/wpmind-semantic-route-disabled.php";
+        } else {
+            $this->field("wpmind_semantic_route");
+        }
         $this->field("translation_service");
         $this->field("translation_source_lang");
         $this->field("translation_target_lang");

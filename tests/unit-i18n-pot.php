@@ -209,7 +209,7 @@ $wpslug_i18n_assert(
 );
 $wpslug_i18n_assert(
     false !== strpos($wpslug_pot_src, '"X-Domain: wpslug\n"')
-        && false !== strpos($wpslug_pot_src, '"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpslug\n"'),
+        && false !== strpos($wpslug_pot_src, '"Report-Msgid-Bugs-To: https://meta.cyberforums.com/c/wenpai/2\n"'),
     'languages/wpslug.pot declares X-Domain wpslug and canonical wpslug bug-report URL'
 );
 $wpslug_i18n_assert(

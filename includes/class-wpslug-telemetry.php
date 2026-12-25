@@ -127,8 +127,10 @@ if ( ! class_exists( 'WPSlug_Telemetry', false ) ) {
 				return false;
 			}
 
-			$brand       = function_exists( 'wpslug_brand_name' ) ? wpslug_brand_name() : '文派素格';
-			$plugin_name = function_exists( 'wpslug_plugin_name' ) ? wpslug_plugin_name() : 'WPSlug';
+			// Use static canonical defaults during plugins_loaded so SuiteRegistrar registration
+			// never triggers wpslug_brand_name filters (which may load textdomains before init).
+			$brand       = '文派素格';
+			$plugin_name = 'WPSlug';
 			$version     = defined( 'WPSLUG_VERSION' ) ? (string) WPSLUG_VERSION : '';
 			$store       = class_exists( 'WPSlug_Multisite_Store', false ) ? WPSlug_Multisite_Store::store() : null;
 

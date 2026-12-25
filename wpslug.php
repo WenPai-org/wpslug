@@ -36,14 +36,24 @@ if (is_readable(WPSLUG_PLUGIN_DIR . "lib/wenpai-admin-ui/core/load.php")) {
     require_once WPSLUG_PLUGIN_DIR . "lib/wenpai-admin-ui/core/load.php";
 }
 
+function wpslug_can_filter_brand() {
+    if (!function_exists("apply_filters")) {
+        return false;
+    }
+    if (defined("WPINC") && function_exists("did_action") && !did_action("init") && (!function_exists("doing_action") || !doing_action("init"))) {
+        return false;
+    }
+    return true;
+}
+
 function wpslug_brand_name() {
-    $name = apply_filters("wpslug_brand_name", "文派素格");
+    $name = wpslug_can_filter_brand() ? apply_filters("wpslug_brand_name", "文派素格") : "文派素格";
     $name = is_string($name) ? trim($name) : "";
     return $name !== "" ? $name : "文派素格";
 }
 
 function wpslug_plugin_name() {
-    $name = apply_filters("wpslug_plugin_name", "WPSlug");
+    $name = wpslug_can_filter_brand() ? apply_filters("wpslug_plugin_name", "WPSlug") : "WPSlug";
     $name = is_string($name) ? trim($name) : "";
     return $name !== "" ? $name : "WPSlug";
 }

@@ -337,4 +337,72 @@ $assert(
     'page.php and network.php switch footer version to brand under white-label'
 );
 
+// 9. WP 6.7+ early-translation guard: never invoke wpslug_brand_name / wpslug_plugin_name filters before init.
+$probe_script = <<<'PHP'
+<?php
+define('ABSPATH', __DIR__ . '/');
+define('WPINC', 'wp-includes');
+$GLOBALS['_did'] = array();
+$GLOBALS['_doing'] = '';
+$GLOBALS['_calls'] = array('wpslug_brand_name' => 0, 'wpslug_plugin_name' => 0);
+function plugin_dir_path($f) { return dirname($f) . '/'; }
+function plugin_dir_url($f) { return 'https://example.test/wp-content/plugins/wpslug/'; }
+function plugin_basename($f) { return 'wpslug/wpslug.php'; }
+function add_action($h, $cb, $p = 10, $a = 1) { return true; }
+function add_filter($h, $cb, $p = 10, $a = 1) { return true; }
+function register_activation_hook($f, $cb) {}
+function register_deactivation_hook($f, $cb) {}
+function is_admin() { return false; }
+function did_action($h) { return (int) ($GLOBALS['_did'][$h] ?? 0); }
+function doing_action($h = null) { return $h === null ? ($GLOBALS['_doing'] !== '') : ($GLOBALS['_doing'] === $h); }
+function apply_filters($h, $v) {
+    if (isset($GLOBALS['_calls'][$h])) {
+        $GLOBALS['_calls'][$h]++;
+        return $h === 'wpslug_brand_name' ? '星海别名' : 'StarSlug';
+    }
+    return $v;
+}
+require_once $argv[1];
+$before_brand = wpslug_brand_name();
+$before_plugin = wpslug_plugin_name();
+$before_calls = $GLOBALS['_calls'];
+$GLOBALS['_doing'] = 'init';
+$during_brand = wpslug_brand_name();
+$GLOBALS['_doing'] = '';
+$GLOBALS['_did']['init'] = 1;
+$after_brand = wpslug_brand_name();
+$after_plugin = wpslug_plugin_name();
+echo json_encode(array(
+    'before_brand' => $before_brand,
+    'before_plugin' => $before_plugin,
+    'before_calls' => $before_calls,
+    'during_brand' => $during_brand,
+    'after_brand' => $after_brand,
+    'after_plugin' => $after_plugin,
+), JSON_UNESCAPED_UNICODE);
+PHP;
+$probe_file = sys_get_temp_dir() . '/wpslug-early-brand-probe-' . getmypid() . '.php';
+file_put_contents($probe_file, $probe_script);
+$probe_out = shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($probe_file) . ' ' . escapeshellarg(WPSLUG_PLUGIN_DIR . 'wpslug.php'));
+@unlink($probe_file);
+$probe = is_string($probe_out) ? json_decode(trim($probe_out), true) : null;
+$assert(
+    is_array($probe)
+    && '文派素格' === ($probe['before_brand'] ?? null)
+    && 'WPSlug' === ($probe['before_plugin'] ?? null)
+    && 0 === ($probe['before_calls']['wpslug_brand_name'] ?? -1)
+    && 0 === ($probe['before_calls']['wpslug_plugin_name'] ?? -1)
+    && '星海别名' === ($probe['during_brand'] ?? null)
+    && '星海别名' === ($probe['after_brand'] ?? null)
+    && 'StarSlug' === ($probe['after_plugin'] ?? null),
+    'wpslug_brand_name/wpslug_plugin_name defer apply_filters until init on WP runtime (no WP 6.7+ JIT textdomain notice)'
+);
+
+$telemetry_src = (string) file_get_contents(WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-telemetry.php');
+$assert(
+    strpos($telemetry_src, 'wpslug_brand_name(') === false
+    && strpos($telemetry_src, 'wpslug_plugin_name(') === false,
+    'WPSlug_Telemetry::register_suite() uses static canonical defaults instead of invoking brand filters during plugins_loaded'
+);
+
 echo "PASS: {$assertions} suite integration assertions\n";

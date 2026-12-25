@@ -17,9 +17,14 @@ $wpslug_net_display = class_exists( 'WPSlug_Suite_Integration', false )
 	: array(
 		'brand'        => function_exists( 'wpslug_brand_name' ) ? wpslug_brand_name() : '文派素格',
 		'plugin_name'  => function_exists( 'wpslug_plugin_name' ) ? wpslug_plugin_name() : 'WPSlug',
+		'menu_label'   => '',
 		'homepage_url' => 'https://wpcy.com/slug',
+		'help_url'     => '',
 		'docs_url'     => 'https://wpcy.com/slug',
 		'feedback_url' => 'https://wpcy.com/support',
+		'icon_style'   => 'brand',
+		'logo_url'     => '',
+		'hide_logo'    => false,
 		'whitelabel'   => false,
 		'hide_links'   => false,
 	);
@@ -63,11 +68,21 @@ $wpslug_net_media_modes = array(
 	'none'   => __( '不转换（保留原名）', 'wpslug' ),
 );
 
+if ( $wpslug_net_wl && ! empty( $wpslug_net_display['hide_logo'] ) ) {
+	$wpslug_net_mark = '';
+} elseif ( $wpslug_net_wl && '' !== (string) ( $wpslug_net_display['logo_url'] ?? '' ) ) {
+	$wpslug_net_mark = '<img src="' . esc_url( (string) $wpslug_net_display['logo_url'] ) . '" alt="' . esc_attr( $wpslug_net_display['brand'] ) . '" width="22" height="22">';
+} elseif ( 'font' === (string) ( $wpslug_net_display['icon_style'] ?? 'brand' ) ) {
+	$wpslug_net_mark = $wpslug_net_icon( 'globe' );
+} else {
+	$wpslug_net_mark = $wpslug_net_icon( 'feather' );
+}
+
 Wenpai_Admin_Shell::open(
 	array(
 		'slug'               => 'wpslug',
 		'name'               => $wpslug_net_display['brand'],
-		'mark_html'          => $wpslug_net_icon( 'feather' ),
+		'mark_html'          => $wpslug_net_mark,
 		'home_url'           => $wpslug_net_url,
 		'current'            => 'network',
 		'row_icon_style'     => 'bare',
@@ -198,7 +213,7 @@ Wenpai_Admin_Shell::page_head(
 <?php
 Wenpai_Admin_Shell::close(
 	array(
-		'version'       => $wpslug_net_display['plugin_name'] . ' ' . WPSLUG_VERSION,
+		'version'       => ( $wpslug_net_wl ? $wpslug_net_display['brand'] : $wpslug_net_display['plugin_name'] ) . ' ' . WPSLUG_VERSION,
 		'doc_url'       => $wpslug_net_display['docs_url'],
 		'doc_label'     => __( '使用文档', 'wpslug' ),
 		'whitelabel'    => $wpslug_net_wl,

@@ -70,26 +70,37 @@ class WPSlug_Suite_Integration
      * @return array{
      *     brand: string,
      *     plugin_name: string,
+     *     menu_label: string,
      *     homepage_url: string,
+     *     help_url: string,
      *     docs_url: string,
      *     feedback_url: string,
+     *     icon_style: string,
+     *     logo_url: string,
+     *     hide_logo: bool,
      *     whitelabel: bool,
      *     hide_links: bool
      * }
      */
     public static function display()
     {
-        $brand_default = function_exists('wpslug_brand_name') ? wpslug_brand_name() : '文派素格';
-        $plugin_default = function_exists('wpslug_plugin_name') ? wpslug_plugin_name() : 'WPSlug';
+        $canonical_brands = ['文派素格', '文派别名'];
+        $legacy_brand = function_exists('wpslug_brand_name') ? wpslug_brand_name() : '文派素格';
+        $legacy_plugin = function_exists('wpslug_plugin_name') ? wpslug_plugin_name() : 'WPSlug';
 
         $defaults = [
-            'brand' => $brand_default,
-            'plugin_name' => $plugin_default,
+            'brand' => $legacy_brand,
+            'plugin_name' => $legacy_plugin,
+            'menu_label' => '',
             'homepage_url' => 'https://wpcy.com/slug',
+            'help_url' => '',
             'docs_url' => 'https://wpcy.com/slug',
             'feedback_url' => 'https://wpcy.com/support',
+            'icon_style' => 'brand',
+            'logo_url' => '',
+            'hide_logo' => false,
             'whitelabel' => false,
-            'hide_links' => false,
+            'hide_links' => null,
         ];
 
         $filtered = function_exists('apply_filters')
@@ -100,11 +111,6 @@ class WPSlug_Suite_Integration
             $filtered = $defaults;
         }
 
-        $hide_links = !empty($filtered['hide_links'])
-            || !empty($filtered['whitelabel'])
-            || (defined('WPCY_WHITELABEL') && (bool) constant('WPCY_WHITELABEL'))
-            || (defined('WPCY_WHITELABEL_HIDE_LINKS') && (bool) constant('WPCY_WHITELABEL_HIDE_LINKS'));
-
         $brand = isset($filtered['brand']) && is_string($filtered['brand']) && '' !== trim($filtered['brand'])
             ? trim($filtered['brand'])
             : $defaults['brand'];
@@ -113,9 +119,32 @@ class WPSlug_Suite_Integration
             ? trim($filtered['plugin_name'])
             : $defaults['plugin_name'];
 
+        $menu_label = isset($filtered['menu_label']) && is_string($filtered['menu_label'])
+            ? trim($filtered['menu_label'])
+            : '';
+
+        $constant_wl = defined('WPCY_WHITELABEL') && (bool) constant('WPCY_WHITELABEL');
+        $constant_hide_links = defined('WPCY_WHITELABEL_HIDE_LINKS') && (bool) constant('WPCY_WHITELABEL_HIDE_LINKS');
+        $brand_overridden = !in_array($brand, $canonical_brands, true);
+
+        $whitelabel = !empty($filtered['whitelabel'])
+            || !empty($filtered['hide_links'])
+            || $brand_overridden
+            || $constant_wl
+            || $constant_hide_links;
+
+        if (array_key_exists('hide_links', $filtered) && null !== $filtered['hide_links']) {
+            $hide_links = (bool) $filtered['hide_links'] || $constant_hide_links;
+        } else {
+            $hide_links = $whitelabel || $constant_hide_links;
+        }
+
         $homepage_url = isset($filtered['homepage_url']) && is_string($filtered['homepage_url'])
             ? trim($filtered['homepage_url'])
             : $defaults['homepage_url'];
+        $help_url = isset($filtered['help_url']) && is_string($filtered['help_url'])
+            ? trim($filtered['help_url'])
+            : '';
         $docs_url = isset($filtered['docs_url']) && is_string($filtered['docs_url'])
             ? trim($filtered['docs_url'])
             : $defaults['docs_url'];
@@ -123,7 +152,17 @@ class WPSlug_Suite_Integration
             ? trim($filtered['feedback_url'])
             : $defaults['feedback_url'];
 
-        if ($hide_links) {
+        $raw_icon_style = isset($filtered['icon_style']) && is_string($filtered['icon_style'])
+            ? strtolower(trim($filtered['icon_style']))
+            : 'brand';
+        $icon_style = 'font' === $raw_icon_style ? 'font' : 'brand';
+        $logo_url = isset($filtered['logo_url']) && is_string($filtered['logo_url'])
+            ? trim($filtered['logo_url'])
+            : '';
+        $hide_logo = !empty($filtered['hide_logo'])
+            || (defined('WPCY_WHITELABEL_HIDE_LOGO') && (bool) constant('WPCY_WHITELABEL_HIDE_LOGO'));
+
+        if ($whitelabel && $hide_links) {
             if ($homepage_url === $defaults['homepage_url']) {
                 $homepage_url = '';
             }
@@ -138,10 +177,15 @@ class WPSlug_Suite_Integration
         return [
             'brand' => $brand,
             'plugin_name' => $plugin_name,
+            'menu_label' => $menu_label,
             'homepage_url' => $homepage_url,
+            'help_url' => $help_url,
             'docs_url' => $docs_url,
             'feedback_url' => $feedback_url,
-            'whitelabel' => $hide_links,
+            'icon_style' => $icon_style,
+            'logo_url' => $logo_url,
+            'hide_logo' => $hide_logo,
+            'whitelabel' => $whitelabel,
             'hide_links' => $hide_links,
         ];
     }
@@ -384,7 +428,7 @@ class WPSlug_Suite_Integration
         $entries['wpslug'] = [
             'slug' => 'wpslug',
             'label' => $display['brand'],
-            'plugin_name' => $display['plugin_name'],
+            'plugin_name' => !empty($display['whitelabel']) ? $display['brand'] : $display['plugin_name'],
             'version' => $snapshot['version'],
             'summary' => $snapshot['summary'],
         ];

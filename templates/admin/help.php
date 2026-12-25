@@ -31,7 +31,7 @@ $wpslug_diag_items = array(
 		'value' => $wpslug_enabled ? ( $wpslug_modes[ $wpslug_conv ] ?? $wpslug_conv ) : __( '未启用', 'wpslug' ),
 	),
 	array(
-		'label' => __( '文派心思', 'wpslug' ),
+		'label' => $wpslug_wl ? __( 'AI 模型路由', 'wpslug' ) : __( '文派心思', 'wpslug' ),
 		'value' => $wpslug_mind
 			? __( '已联动', 'wpslug' )
 			: ( $wpslug_mind_installed ? __( '待配置', 'wpslug' ) : __( '未安装', 'wpslug' ) ),
@@ -57,7 +57,7 @@ if ( '' !== $wpslug_display['docs_url'] ) {
 		'desc'     => __( '查看模式说明、WP-CLI 与常见问题。', 'wpslug' ),
 		'href'     => $wpslug_display['docs_url'],
 		'target'   => '_blank',
-		'official' => true,
+		'official' => ! $wpslug_wl,
 	);
 }
 if ( '' !== $wpslug_display['feedback_url'] ) {
@@ -67,7 +67,7 @@ if ( '' !== $wpslug_display['feedback_url'] ) {
 		'desc'     => __( '反馈转换兼容问题或功能建议。', 'wpslug' ),
 		'href'     => $wpslug_display['feedback_url'],
 		'target'   => '_blank',
-		'official' => true,
+		'official' => ! $wpslug_wl,
 	);
 }
 

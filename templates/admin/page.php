@@ -20,9 +20,14 @@ $wpslug_display = class_exists("WPSlug_Suite_Integration", false)
     : [
         "brand" => wpslug_brand_name(),
         "plugin_name" => wpslug_plugin_name(),
+        "menu_label" => "",
         "homepage_url" => "https://wpcy.com/slug",
+        "help_url" => "",
         "docs_url" => "https://wpcy.com/slug",
         "feedback_url" => "https://wpcy.com/support",
+        "icon_style" => "brand",
+        "logo_url" => "",
+        "hide_logo" => false,
         "whitelabel" => false,
         "hide_links" => false,
     ];
@@ -48,10 +53,23 @@ $wpslug_wpmind_url = class_exists("WPSlug_Suite_Integration", false)
     ? WPSlug_Suite_Integration::wpmind_settings_url()
     : admin_url("options-general.php?page=wpmind");
 
+if ($wpslug_wl && !empty($wpslug_display["hide_logo"])) {
+    $wpslug_mark_html = "";
+} elseif ($wpslug_wl && "" !== (string) ($wpslug_display["logo_url"] ?? "")) {
+    $wpslug_mark_html = '<img src="' . esc_url((string) $wpslug_display["logo_url"]) . '" alt="' . esc_attr($wpslug_display["brand"]) . '" width="22" height="22">';
+} elseif ("font" === (string) ($wpslug_display["icon_style"] ?? "brand")) {
+    $wpslug_mark_html = $wpslug_icon("globe");
+} else {
+    $wpslug_mark_html = $wpslug_icon("feather");
+}
+$wpslug_help_url = "" !== (string) ($wpslug_display["help_url"] ?? "")
+    ? (string) $wpslug_display["help_url"]
+    : $url("help");
+
 Wenpai_Admin_Shell::open([
     "slug" => "wpslug",
     "name" => $wpslug_display["brand"],
-    "mark_html" => $wpslug_icon("feather"),
+    "mark_html" => $wpslug_mark_html,
     "home_url" => $url("overview"),
     "current" => $tab,
     "row_icon_style" => "bare",
@@ -61,7 +79,7 @@ Wenpai_Admin_Shell::open([
         ["id" => "settings", "label" => __("设置", "wpslug"), "url" => $url("settings"), "icon_html" => $wpslug_icon("equalizer")],
         ["id" => "tools", "label" => __("工具", "wpslug"), "url" => $url("tools"), "icon_html" => $wpslug_icon("server")],
     ],
-    "help_url" => $url("help"),
+    "help_url" => $wpslug_help_url,
     "help_label" => __("帮助", "wpslug"),
     "help_icon_html" => $wpslug_icon("help"),
     "feedback_url" => $wpslug_display["feedback_url"],
@@ -112,7 +130,7 @@ Wenpai_Admin_Shell::open([
       Wenpai_Admin_UI::next([
           "icon" => "flash",
           "title" => __("转换还没开", "wpslug"),
-          "desc" => __("去设置里选拼音、心思或翻译。", "wpslug"),
+          "desc" => $wpslug_wl ? __("去设置里选拼音或翻译。", "wpslug") : __("去设置里选拼音、心思或翻译。", "wpslug"),
           "actions" => [[
               "label" => __("去设置", "wpslug"),
               "variant" => "primary",
@@ -140,15 +158,21 @@ Wenpai_Admin_Shell::open([
       ]);
       echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
 
-      Wenpai_Admin_UI::unlock_gate([
-          "requires_plugin" => "wpmind",
-          "feature_title" => __("文派心思 AI 语义别名", "wpslug"),
-          "feature_desc" => __("语义拼音与 AI 翻译复用文派心思的模型路由和额度，未安装时本地拼音仍可免费使用。", "wpslug"),
-          "active_status_label" => $wpslug_mind ? __("已联动", "wpslug") : __("已启用 · 待配置", "wpslug"),
-          "manage_url" => $wpslug_wpmind_url,
-          "manage_label" => $wpslug_mind ? __("打开心思", "wpslug") : __("配置心思", "wpslug"),
-          "whitelabel" => $wpslug_wl,
-      ]);
+      if ($wpslug_mind || $wpslug_mind_installed || !($wpslug_wl && !empty($wpslug_display["hide_links"]))) {
+          Wenpai_Admin_UI::unlock_gate([
+              "requires_plugin" => "wpmind",
+              "feature_title" => $wpslug_wl ? __("AI 语义别名", "wpslug") : __("文派心思 AI 语义别名", "wpslug"),
+              "feature_desc" => $wpslug_wl
+                  ? __("语义拼音与 AI 翻译复用全站统一模型路由和额度，未安装时本地拼音仍可免费使用。", "wpslug")
+                  : __("语义拼音与 AI 翻译复用文派心思的模型路由和额度，未安装时本地拼音仍可免费使用。", "wpslug"),
+              "active_status_label" => $wpslug_mind ? __("已联动", "wpslug") : __("已启用 · 待配置", "wpslug"),
+              "manage_url" => $wpslug_wpmind_url,
+              "manage_label" => $wpslug_mind
+                  ? ($wpslug_wl ? __("打开 AI 服务", "wpslug") : __("打开心思", "wpslug"))
+                  : ($wpslug_wl ? __("配置 AI 服务", "wpslug") : __("配置心思", "wpslug")),
+              "whitelabel" => $wpslug_wl,
+          ]);
+      }
 
       $wpslug_scope_text = !empty($wpslug_types)
           ? implode(" / ", $wpslug_types)
@@ -380,7 +404,7 @@ Wenpai_Admin_Shell::open([
 
 <?php
 Wenpai_Admin_Shell::close([
-    "version" => $wpslug_display["plugin_name"] . " " . WPSLUG_VERSION,
+    "version" => ($wpslug_wl ? $wpslug_display["brand"] : $wpslug_display["plugin_name"]) . " " . WPSLUG_VERSION,
     "doc_url" => $wpslug_display["docs_url"],
     "doc_label" => __("使用文档", "wpslug"),
     "whitelabel" => $wpslug_wl,

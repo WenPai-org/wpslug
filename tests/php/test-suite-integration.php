@@ -104,7 +104,7 @@ function wp_create_nonce($action = '') { return 'nonce-' . $action; }
 function wp_kses($html, $allowed = []) { return (string) $html; }
 function wp_kses_allowed_html($context = 'post') { return []; }
 function is_wp_error($thing) { return $thing instanceof WP_Error; }
-function wpslug_brand_name() { return '文派素格'; }
+function wpslug_brand_name() { return (string) apply_filters('wpslug_brand_name', '文派素格'); }
 function wpslug_plugin_name() { return 'WPSlug'; }
 
 class WP_Error {
@@ -287,5 +287,54 @@ $assert(strpos($tpl, 'Wenpai_Admin_UI::help_page(') !== false, 'Help tab uses D-
 $assert(strpos($tpl, 'Wenpai_Admin_UI::affiliated_plugins(') !== false && strpos($tpl, '["wp-china-yes", "wpmind"]') !== false, 'Help tab uses affiliated_plugins allowlist [wp-china-yes, wpmind]');
 $assert(strpos($tpl, '"show_all_drawer" => false') !== false && strpos($tpl, '"show_partners" => false') !== false, 'affiliated_plugins disables drawer and partners');
 $assert(strpos($tpl, '"doc_label" => __("使用文档", "wpslug")') !== false && strpos($tpl, '"feedback" => [') === false, 'D-53 minimal footer uses version left and 使用文档 right only');
+
+remove_all_filters('wenpai_plugin_display');
+
+// 8. Track 1 White-Label alignment: brand override, DB WL flags, custom help/logo/icon_style, footer version.
+add_filter('wpslug_brand_name', static function () {
+    return '文派别名';
+});
+$display_functional = WPSlug_Suite_Integration::display();
+$assert(false === $display_functional['whitelabel'] && '文派别名' === $display_functional['brand'], 'functional naming 文派别名 does not falsely trigger white-label');
+remove_all_filters('wpslug_brand_name');
+
+add_filter('wpslug_brand_name', static function () {
+    return '星海别名';
+});
+$display_legacy_wl = WPSlug_Suite_Integration::display();
+$assert(true === $display_legacy_wl['whitelabel'] && true === $display_legacy_wl['hide_links'] && '' === $display_legacy_wl['docs_url'], 'custom wpslug_brand_name override activates white-label and clears default wpcy.com links');
+remove_all_filters('wpslug_brand_name');
+
+add_filter('wenpai_plugin_display', static function ($defaults, $slug) {
+    if ('wpslug' === $slug) {
+        $defaults['whitelabel'] = true;
+        $defaults['hide_links'] = false;
+        $defaults['menu_label'] = '站点别名';
+        $defaults['help_url'] = 'https://agency.example.com/help';
+        $defaults['icon_style'] = 'font';
+        $defaults['logo_url'] = 'https://agency.example.com/logo.svg';
+        $defaults['hide_logo'] = true;
+    }
+    return $defaults;
+}, 10, 2);
+$display_db_wl = WPSlug_Suite_Integration::display();
+$assert(
+    true === $display_db_wl['whitelabel']
+    && false === $display_db_wl['hide_links']
+    && '站点别名' === $display_db_wl['menu_label']
+    && 'https://agency.example.com/help' === $display_db_wl['help_url']
+    && 'font' === $display_db_wl['icon_style']
+    && 'https://agency.example.com/logo.svg' === $display_db_wl['logo_url']
+    && true === $display_db_wl['hide_logo'],
+    'wenpai_plugin_display propagates whitelabel, hide_links=false, menu_label, help_url, icon_style, logo_url, hide_logo'
+);
+remove_all_filters('wenpai_plugin_display');
+
+$net_tpl = (string) file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/network.php');
+$assert(
+    strpos($tpl, '$wpslug_wl ? $wpslug_display["brand"] : $wpslug_display["plugin_name"]') !== false
+    && strpos($net_tpl, '$wpslug_net_wl ? $wpslug_net_display[\'brand\'] : $wpslug_net_display[\'plugin_name\']') !== false,
+    'page.php and network.php switch footer version to brand under white-label'
+);
 
 echo "PASS: {$assertions} suite integration assertions\n";

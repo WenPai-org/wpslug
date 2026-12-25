@@ -40,13 +40,29 @@ trait WPSlug_Admin_Page_Trait
         if (!defined("WPSLUG_PLUGIN_FILE") || !class_exists("Wenpai_Admin_Shell", false)) {
             return;
         }
+        $display = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::display()
+            : [
+                "homepage_url" => "https://wpcy.com/slug",
+                "docs_url" => "https://wpcy.com/document",
+                "feedback_url" => "https://wpcy.com/support",
+                "whitelabel" => false,
+                "hide_links" => false,
+            ];
+        $hide_links = !empty($display["whitelabel"]) && !empty($display["hide_links"]);
+        $homepage_url = $hide_links ? "" : $display["homepage_url"];
+        $docs_url = $hide_links
+            ? ("https://wpcy.com/slug" === $display["docs_url"] || "https://wpcy.com/document" === $display["docs_url"] ? "" : $display["docs_url"])
+            : ("https://wpcy.com/slug" === $display["docs_url"] ? "https://wpcy.com/document" : $display["docs_url"]);
+
         Wenpai_Admin_Shell::register_plugin_links(
             WPSLUG_PLUGIN_FILE,
             [
                 "slug" => "wpslug",
                 "menu_slug" => "wpslug",
-                "homepage_url" => "https://wpcy.com/slug",
-                "docs_url" => "https://wpcy.com/document",
+                "homepage_url" => $homepage_url,
+                "docs_url" => $docs_url,
+                "support_url" => $display["feedback_url"],
             ]
         );
     }
@@ -82,11 +98,22 @@ trait WPSlug_Admin_Page_Trait
         if (class_exists("WPSlug_Multisite_Store", false) && WPSlug_Multisite_Store::should_hide_subsite_menu()) {
             return;
         }
+        $display = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::display()
+            : ["brand" => "", "menu_label" => "", "whitelabel" => false];
+        $wl = !empty($display["whitelabel"]);
+        $menu_label = "" !== (string) ($display["menu_label"] ?? "")
+            ? (string) $display["menu_label"]
+            : ($wl ? __("别名", "wpslug") : __("Slug", "wpslug"));
+        $page_title = $wl && "" !== (string) ($display["brand"] ?? "")
+            ? (string) $display["brand"]
+            : __("WPSlug Settings", "wpslug");
+
         if (class_exists("Wenpai_Admin_Menu", false)) {
             $hook = Wenpai_Admin_Menu::register([
                 "slug" => "wpslug",
-                "label" => __("Slug", "wpslug"),
-                "title" => __("WPSlug Settings", "wpslug"),
+                "label" => $menu_label,
+                "title" => $page_title,
                 "render" => [$this, "displayAdminPage"],
             ]);
             if (is_string($hook)) {
@@ -95,8 +122,8 @@ trait WPSlug_Admin_Page_Trait
             return;
         }
         $hook = add_options_page(
-            __("WPSlug Settings", "wpslug"),
-            __("Slug", "wpslug"),
+            $page_title,
+            $menu_label,
             "manage_options",
             "wpslug",
             [$this, "displayAdminPage"]
@@ -377,8 +404,10 @@ trait WPSlug_Admin_Page_Trait
             : ($wpmind_ready || defined("WPMIND_VERSION") || class_exists("\WPMind\Plugin", false) || class_exists("\WPMind\WPMind", false));
         $display = class_exists("WPSlug_Suite_Integration", false)
             ? WPSlug_Suite_Integration::display()
-            : ["whitelabel" => false];
-        if (!$wpmind_ready && !$wpmind_installed && !empty($display["whitelabel"])) {
+            : ["whitelabel" => false, "hide_links" => false];
+        $wl = !empty($display["whitelabel"]);
+        $hide_links = $wl && !empty($display["hide_links"]);
+        if (!$wpmind_ready && !$wpmind_installed && $hide_links) {
             return;
         }
         $wpmind_url = class_exists("WPSlug_Suite_Integration", false)
@@ -388,13 +417,19 @@ trait WPSlug_Admin_Page_Trait
         Wenpai_Admin_UI::unlock_gate([
             "requires_plugin" => "wpmind",
             "active" => $wpmind_ready || $wpmind_installed,
-            "feature_title" => __("文派心思模型路由", "wpslug"),
-            "feature_desc" => __("启用文派心思后可复用全站统一 AI 模型路由，免重复填写翻译密钥；本地拼音与自备密钥保持免费。", "wpslug"),
-            "active_status_label" => $wpmind_ready ? __("已联动文派心思", "wpslug") : __("已启用 · 待配置", "wpslug"),
+            "feature_title" => $wl ? __("AI 模型路由", "wpslug") : __("文派心思模型路由", "wpslug"),
+            "feature_desc" => $wl
+                ? __("启用 AI 模型路由后可复用全站统一翻译接口，免重复填写密钥；本地拼音与自备密钥保持免费。", "wpslug")
+                : __("启用文派心思后可复用全站统一 AI 模型路由，免重复填写翻译密钥；本地拼音与自备密钥保持免费。", "wpslug"),
+            "active_status_label" => $wpmind_ready
+                ? ($wl ? __("已联动 AI 服务", "wpslug") : __("已联动文派心思", "wpslug"))
+                : __("已启用 · 待配置", "wpslug"),
             "cta_label" => __("了解心思", "wpslug"),
             "manage_url" => $wpmind_url,
-            "manage_label" => $wpmind_ready ? __("打开心思", "wpslug") : __("配置心思", "wpslug"),
-            "whitelabel" => !empty($display["whitelabel"]),
+            "manage_label" => $wpmind_ready
+                ? ($wl ? __("打开 AI 服务", "wpslug") : __("打开心思", "wpslug"))
+                : ($wl ? __("配置 AI 服务", "wpslug") : __("配置心思", "wpslug")),
+            "whitelabel" => $wl,
             "class" => "wpslug-wpmind-s1",
         ]);
     }

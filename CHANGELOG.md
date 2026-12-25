@@ -3,7 +3,7 @@
 ## [1.3.3] - 2026-12-25
 
 - 品牌与文案：恢复正式中文品牌名「文派素格」（功能菜单保留「别名」），统一文派心思联动状态卡片与转换模式说明文案。
-- 双核与后台界面：升级内置 `wenpai-admin-ui` v0.18.5 与 `wenpai-plugin-core` v0.4.3 双核框架，接入统一更新器 `UpdaterClient` 与 `EcoServiceGuard`，补齐 WPCY 原生解锁门控与经典编辑器样式隔离，统一双栏设置行排版、分栏独立保存与窄屏自适应堆叠布局。
+- 双核与后台界面：升级内置 `wenpai-admin-ui` v0.18.6 与 `wenpai-plugin-core` v0.4.4 双核框架，接入统一更新器 `UpdaterClient` 与 `EcoServiceGuard`，补齐 WPCY 原生解锁门控与经典编辑器样式隔离，统一双栏设置行排版、分栏独立保存与窄屏自适应堆叠布局。
 - 生态与多站点：接入 WordPress 6.9+ 双向 `wpslug/*` Abilities 与 WPBee 工具槽位，支持文派多站点 M1、`SuiteRegistrar` 生态注册与演示数据命令，完善根目录 `uninstall.php` 卸载清理。
 - 编辑器与国际化：新增区块编辑器侧栏面板显隐配置项（默认关闭），统一预览按钮高度与外链安全属性；补齐源码缺失的 `wpslug` 文本域参数，刷新完整 `languages/wpslug.pot` 翻译目录并补充 AST 翻译覆盖单测。
 

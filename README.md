@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".wordpress-org/og-1200x630-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".wordpress-org/og-1200x630.png">
+    <img alt="文派素格（WPSlug）" src=".wordpress-org/og-1200x630.png" width="100%">
+  </picture>
+</p>
+
 # WPSlug
 
 为 WordPress 文章、页面、分类法和上传文件生成可读 slug，支持中文拼音、跨语言转写、Google/Baidu 翻译和可选 WPMind 集成。

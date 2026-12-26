@@ -16,7 +16,7 @@ $wpslug_field_meta = isset($wpslug_fields["wpmind_semantic_route"]) && is_array(
     : ["label" => __("AI 语义拼音与多语言智能路由", "wpslug")];
 $wpslug_wpmind_url = class_exists("WPSlug_Suite_Integration", false)
     ? WPSlug_Suite_Integration::wpmind_settings_url()
-    : admin_url("options-general.php?page=wpmind");
+    : admin_url("admin.php?page=wpmind");
 $wpslug_switch_html = class_exists("Wenpai_Admin_Settings", false)
     ? Wenpai_Admin_Settings::switch_html([
         "id" => "wpslug_options-wpmind_semantic_route",

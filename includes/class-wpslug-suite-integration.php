@@ -283,7 +283,7 @@ class WPSlug_Suite_Integration
             }
         }
 
-        $fallback = 'options-general.php?page=wpmind';
+        $fallback = 'admin.php?page=wpmind';
         return function_exists('admin_url') ? (string) admin_url($fallback) : $fallback;
     }
 

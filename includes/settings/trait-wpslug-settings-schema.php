@@ -359,7 +359,7 @@ trait WPSlug_Settings_Schema_Trait
             : (defined("WPMIND_VERSION") || class_exists("\\WPMind\\WPMind", false) || class_exists("\\WPMind\\Plugin", false));
         $wpmind_url = class_exists("WPSlug_Suite_Integration", false)
             ? WPSlug_Suite_Integration::wpmind_settings_url()
-            : (function_exists("admin_url") ? admin_url("options-general.php?page=wpmind") : "options-general.php?page=wpmind");
+            : (function_exists("admin_url") ? admin_url("admin.php?page=wpmind") : "admin.php?page=wpmind");
 
         if ($wpmind_ready) {
             return [

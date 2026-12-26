@@ -293,7 +293,31 @@ $feature_options = (new WPSlug_Settings())->applyFeatureToOptions(
 );
 check(
     $feature_options['conversion_mode'] === 'translation' && $feature_options['translation_service'] === 'wpmind',
-    'maps seo_slug feature to WPMind translation options'
+    'maps seo_slug feature to WPMind translation options when service is none'
+);
+$feature_empty_svc = (new WPSlug_Settings())->applyFeatureToOptions(
+    ['conversion_mode' => 'pinyin', 'translation_service' => ''],
+    'seo_slug'
+);
+check(
+    $feature_empty_svc['conversion_mode'] === 'translation' && $feature_empty_svc['translation_service'] === 'wpmind',
+    'maps seo_slug feature to WPMind translation options when service is empty'
+);
+$feature_google = (new WPSlug_Settings())->applyFeatureToOptions(
+    ['conversion_mode' => 'pinyin', 'translation_service' => 'google', 'google_api_key' => 'g-key'],
+    'seo_slug'
+);
+check(
+    $feature_google['conversion_mode'] === 'translation' && $feature_google['translation_service'] === 'google',
+    'preserves user-configured Google translation service on seo_slug feature override'
+);
+$feature_baidu = (new WPSlug_Settings())->applyFeatureToOptions(
+    ['conversion_mode' => 'pinyin', 'translation_service' => 'baidu', 'baidu_app_id' => 'app', 'baidu_secret_key' => 'sec'],
+    'seo_slug'
+);
+check(
+    $feature_baidu['conversion_mode'] === 'translation' && $feature_baidu['translation_service'] === 'baidu',
+    'preserves user-configured Baidu translation service on seo_slug feature override'
 );
 $GLOBALS['wpslug_options'] = array_merge((new WPSlug_Settings())->getDefaults(), [
     'enable_conversion' => true,

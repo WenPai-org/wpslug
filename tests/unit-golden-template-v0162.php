@@ -322,7 +322,6 @@ $banned = [
     "\u{62CD}\u{677F}",
     "\u{843D}\u{76D8}",
     "\u{2014}\u{2014}",
-    'docs.cocobook.com',
 ];
 $scan_files = array_merge(array_keys($budgets), ['.tushuo/wpslug.json']);
 $found_banned = [];

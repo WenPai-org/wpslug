@@ -147,7 +147,7 @@ WPSlug_Suite_Integration::init();
 // 1. L0: wenpai_plugin_display default and white-label masking.
 $display_default = WPSlug_Suite_Integration::display();
 $assert('文派素格' === $display_default['brand'] && 'WPSlug' === $display_default['plugin_name'], 'default display brand and plugin_name');
-$assert('https://wpcy.com/document' === $display_default['docs_url'] && false === $display_default['whitelabel'], 'default display exposes wpcy.com/document docs_url');
+$assert('https://docs.cocobook.com/books/wpslug' === $display_default['docs_url'] && false === $display_default['whitelabel'], 'default display exposes docs.cocobook.com/books/wpslug docs_url');
 
 add_filter('wenpai_plugin_display', static function ($defaults, $slug) {
     if ('wpslug' === $slug) {
@@ -235,6 +235,7 @@ $wpslug_rows = array_values(array_filter($integrations, static function ($row) {
     return is_array($row) && ($row['slug'] ?? '') === 'wpslug';
 }));
 $assert(count($wpslug_rows) === 1, 'wpmind_ecosystem_integrations updates existing wpslug entry without duplication');
+$assert('文派素格' === $wpslug_rows[0]['name'], 'wpmind_ecosystem_integrations uses clean Chinese brand name without English parens');
 $assert('ok' === $wpslug_rows[0]['status_tone'] && 12 === $wpslug_rows[0]['requests'] && true === $wpslug_rows[0]['active'], 'wpmind_ecosystem_integrations reports linked ok state and caller stats');
 
 // 6. S1 dual-state contextual row in Translation settings (active, inactive, white-label hidden).
@@ -284,7 +285,7 @@ $tpl = (string) file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/page.php'
     . (string) file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/help.php');
 $assert(strpos($tpl, '"row_icon_style" => "bare"') !== false, 'Shell::open sets row_icon_style => bare');
 $assert(strpos($tpl, 'Wenpai_Admin_UI::help_page(') !== false, 'Help tab uses D-54 Wenpai_Admin_UI::help_page()');
-$assert(strpos($tpl, 'Wenpai_Admin_UI::affiliated_plugins(') !== false && strpos($tpl, "array( 'wp-china-yes', 'wpmind', 'wpbridge' )") !== false, 'Help tab uses affiliated_plugins allowlist [wp-china-yes, wpmind, wpbridge]');
+$assert(strpos($tpl, 'Wenpai_Admin_UI::affiliated_plugins(') !== false && strpos($tpl, "array( 'wp-china-yes', 'wpmind', 'bisheng' )") !== false && strpos($tpl, "'show_learn_more' => true") !== false, 'Help tab uses affiliated_plugins allowlist [wp-china-yes, wpmind, bisheng] with show_learn_more => true');
 $assert(strpos($tpl, "'show_all_drawer' => false") !== false && strpos($tpl, "'show_partners'   => false") !== false, 'affiliated_plugins disables drawer and partners');
 $assert(strpos($tpl, '"doc_label" => __("使用文档", "wpslug")') !== false && strpos($tpl, '"feedback" => [') === false, 'D-53 minimal footer uses version left and 使用文档 right only');
 
@@ -292,10 +293,17 @@ remove_all_filters('wenpai_plugin_display');
 
 // 8. Track 1 White-Label alignment: brand override, DB WL flags, custom help/logo/icon_style, footer version.
 add_filter('wpslug_brand_name', static function () {
+    return '文派素格';
+});
+$display_canonical = WPSlug_Suite_Integration::display();
+$assert(false === $display_canonical['whitelabel'] && '文派素格' === $display_canonical['brand'], 'canonical brand 文派素格 does not trigger white-label');
+remove_all_filters('wpslug_brand_name');
+
+add_filter('wpslug_brand_name', static function () {
     return '文派别名';
 });
-$display_functional = WPSlug_Suite_Integration::display();
-$assert(false === $display_functional['whitelabel'] && '文派别名' === $display_functional['brand'], 'functional naming 文派别名 does not falsely trigger white-label');
+$display_stale = WPSlug_Suite_Integration::display();
+$assert(true === $display_stale['whitelabel'], 'stale alias 文派别名 is no longer treated as canonical brand');
 remove_all_filters('wpslug_brand_name');
 
 add_filter('wpslug_brand_name', static function () {

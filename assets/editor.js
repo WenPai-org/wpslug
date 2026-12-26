@@ -140,6 +140,7 @@
 
     var seoBtn = root.querySelector(".wpslug-editor-seo");
     var pinyinBtn = root.querySelector(".wpslug-editor-pinyin");
+    var localPinyinBtn = root.querySelector(".wpslug-editor-local-pinyin");
     var applyBtn = root.querySelector(".wpslug-editor-apply");
     var previewWrap = root.querySelector(".wpslug-editor-preview");
     var previewValue = root.querySelector(".wpslug-editor-preview-value");
@@ -185,6 +186,11 @@
         run("semantic_pinyin", pinyinBtn);
       });
     }
+    if (localPinyinBtn) {
+      localPinyinBtn.addEventListener("click", function () {
+        run("pinyin", localPinyinBtn);
+      });
+    }
     if (applyBtn) {
       applyBtn.addEventListener("click", function () {
         if (!candidate) {
@@ -197,14 +203,16 @@
   }
 
   function bindBlock() {
-    if (!cfg.isBlock || !window.wp || !wp.plugins || !wp.editPost || !wp.element) {
+    var PluginDocumentSettingPanel =
+      (window.wp && wp.editor && wp.editor.PluginDocumentSettingPanel) ||
+      (window.wp && wp.editPost && wp.editPost.PluginDocumentSettingPanel);
+    if (!cfg.isBlock || !window.wp || !wp.plugins || !PluginDocumentSettingPanel || !wp.element) {
       return;
     }
 
     var el = wp.element.createElement;
     var useState = wp.element.useState;
     var registerPlugin = wp.plugins.registerPlugin;
-    var PluginDocumentSettingPanel = wp.editPost.PluginDocumentSettingPanel;
     var Button = wp.components.Button;
     // Core Flex (WP 5.4+) does the layout: gap 2 is the 8px core step.
     var Flex = wp.components.Flex;
@@ -262,7 +270,7 @@
         PluginDocumentSettingPanel,
         {
           name: "wpslug-slug-preview",
-          title: strings.panelTitle || "WPSlug",
+          title: strings.panelTitle || "别名",
           className: "wpslug-block-panel",
         },
         el(
@@ -278,7 +286,7 @@
             { className: "description" },
             strings.hint || ""
           ),
-          !cfg.wpmindReady
+          !cfg.canTranslate
             ? el("p", { className: "description" }, strings.wpmindMissing || "")
             : null,
           el(
@@ -298,12 +306,14 @@
                 isBusy: busy,
                 disabled: busy,
                 onClick: function () {
-                  generate("seo_slug");
+                  generate(cfg.canTranslate ? "seo_slug" : "pinyin");
                 },
               },
-              strings.seoButton || "SEO"
+              cfg.canTranslate
+                ? strings.seoButton || "SEO"
+                : strings.localPinyinButton || "预览本地拼音"
             ),
-            el(
+            Boolean(cfg.wpmindReady || cfg.hasTranslator) && el(
               Button,
               {
                 variant: "secondary",
@@ -311,10 +321,12 @@
                 isBusy: busy,
                 disabled: busy,
                 onClick: function () {
-                  generate("semantic_pinyin");
+                  generate(cfg.wpmindReady ? "semantic_pinyin" : "pinyin");
                 },
               },
-              strings.pinyinButton || "Pinyin"
+              cfg.wpmindReady
+                ? strings.pinyinButton || "Pinyin"
+                : strings.localPinyinButton || "预览本地拼音"
             )
           ),
           slug

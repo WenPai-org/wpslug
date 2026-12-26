@@ -142,7 +142,7 @@ if ( ! class_exists( 'WPSlug_Telemetry', false ) ) {
 					'plugin_name'       => $plugin_name,
 					'version'           => $version,
 					'homepage_url'      => 'https://wpcy.com/slug',
-					'docs_url'          => 'https://wpcy.com/document',
+					'docs_url'          => 'https://docs.cocobook.com/books/wpslug',
 					'support_url'       => 'https://meta.cyberforums.com/new-topic?category_id=2&tags=wpslug',
 					'multisite_profile' => 'M1',
 					'store'             => $store,

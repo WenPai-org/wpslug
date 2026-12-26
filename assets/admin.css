@@ -50,6 +50,14 @@ body.wenpai-ui-page .wenpai-app .wpslug-mode-field > .notice {
     margin-top: var(--wenpai-space-4);
 }
 
+body.wenpai-ui-page .wenpai-app .wpslug-mode-field > .wenpai-unlock-gate--inline {
+    margin-top: var(--wenpai-space-3);
+    padding: var(--wenpai-space-2) var(--wenpai-space-3);
+    border-radius: var(--wenpai-radius-sm);
+    background: var(--wenpai-surface-soft);
+    justify-content: space-between;
+}
+
 body.wenpai-ui-page .wenpai-app .wpslug-mode-field + .simple-row {
     border-top: 1px solid var(--wenpai-line-soft);
 }

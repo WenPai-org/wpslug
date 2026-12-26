@@ -190,10 +190,10 @@ class WPSlug
 
         $entry = [
             'slug'         => 'wpslug',
-            'name'         => sprintf('%s（%s）', wpslug_brand_name(), wpslug_plugin_name()),
+            'name'         => wpslug_brand_name(),
             'desc'         => function_exists('__') ? __('文章、分类与媒体别名转换已接入文派心思，复用站点路由与预算。', 'wpslug') : '文章、分类与媒体别名转换已接入文派心思，复用站点路由与预算。',
             'feature'      => !empty($features) ? implode(' / ', $features) : (function_exists('__') ? __('AI 别名转换', 'wpslug') : 'AI 别名转换'),
-            'icon'         => 'globe',
+            'icon'         => 'link',
             'version'      => defined('WPSLUG_VERSION') ? (string) WPSLUG_VERSION : '',
             'settings_url' => $settings_url,
             'requests'     => $requests,

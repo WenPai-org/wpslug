@@ -36,6 +36,10 @@ trait WPSlug_Admin_Editor_Bulk_Trait
         $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
             ? WPSlug_Suite_Integration::is_wpmind_available()
             : (function_exists("wpmind_is_available") && wpmind_is_available());
+        $service = isset($options["translation_service"]) ? (string) $options["translation_service"] : "none";
+        $has_translator = ("google" === $service && !empty($options["google_api_key"]))
+            || ("baidu" === $service && !empty($options["baidu_app_id"]) && !empty($options["baidu_secret_key"]));
+        $can_translate = $wpmind_ready || $has_translator;
         ?>
         <div id="wpslug-editor-tools" class="misc-pub-section wpslug-editor-tools" data-post-id="<?php echo esc_attr(
             (string) $post->ID
@@ -46,7 +50,7 @@ trait WPSlug_Admin_Editor_Bulk_Trait
                     "先预览，确认后再写入。不会在自动保存时静默覆盖。",
                     "wpslug"
                 ); ?>
-                <?php if (!$wpmind_ready): ?>
+                <?php if (!$can_translate): ?>
                     <?php echo esc_html(
                         $wl
                             ? __("未启用 AI 服务时将回退本地拼音。", "wpslug")
@@ -55,12 +59,12 @@ trait WPSlug_Admin_Editor_Bulk_Trait
                 <?php endif; ?>
             </p>
             <p class="wpslug-editor-actions">
-                <button type="button" class="button button-secondary wpslug-editor-seo">
-                    <?php esc_html_e("用 AI 生成", "wpslug"); ?>
-                </button>
-                <button type="button" class="button button-secondary wpslug-editor-pinyin">
-                    <?php esc_html_e("用语义拼音", "wpslug"); ?>
-                </button>
+                <?php if ($can_translate): ?>
+                <button type="button" class="button button-secondary wpslug-editor-seo"><?php echo esc_html($wpmind_ready ? __("用 AI 生成", "wpslug") : __("翻译生成别名", "wpslug")); ?></button>
+                <button type="button" class="button button-secondary <?php echo $wpmind_ready ? "wpslug-editor-pinyin" : "wpslug-editor-local-pinyin"; ?>"><?php echo esc_html($wpmind_ready ? __("用语义拼音", "wpslug") : __("预览本地拼音", "wpslug")); ?></button>
+                <?php else: ?>
+                <button type="button" class="button button-secondary wpslug-editor-local-pinyin"><?php esc_html_e("预览本地拼音", "wpslug"); ?></button>
+                <?php endif; ?>
             </p>
             <p class="wpslug-editor-preview" hidden>
                 <span class="wpslug-editor-preview-label"><?php esc_html_e(

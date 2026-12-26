@@ -169,7 +169,7 @@ trait WPSlug_Core_Term_Media_Columns_Trait {
         try {
             $post = get_post($post_id);
             if (!$post || $post->post_status === 'trash') {
-                echo '<span class="wpslug-na">' . esc_html__('N/A', 'wpslug') . '</span>';
+                echo '<span class="wenpai-embed wpslug-na">' . esc_html__('N/A', 'wpslug') . '</span>';
                 return;
             }
 
@@ -182,9 +182,9 @@ trait WPSlug_Core_Term_Media_Columns_Trait {
                 $slug = '/' . $post->post_name;
             }
 
-            echo '<code class="wpslug-slug">' . esc_html($slug) . '</code>';
+            echo '<code class="wenpai-embed wpslug-slug" title="' . esc_attr($slug) . '">' . esc_html($slug) . '</code>';
         } catch (Exception $e) {
-            echo '<span class="wpslug-error">' . esc_html__('Error', 'wpslug') . '</span>';
+            echo '<span class="wenpai-embed wpslug-error">' . esc_html__('Error', 'wpslug') . '</span>';
         }
     }
 

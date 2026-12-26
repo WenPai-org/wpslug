@@ -84,7 +84,7 @@ class WPSlug_Suite_Integration
      */
     public static function display()
     {
-        $canonical_brands = ['文派素格', '文派别名'];
+        $canonical_brands = ['文派素格'];
         $legacy_brand = function_exists('wpslug_brand_name') ? wpslug_brand_name() : '文派素格';
         $legacy_plugin = function_exists('wpslug_plugin_name') ? wpslug_plugin_name() : 'WPSlug';
 
@@ -94,7 +94,7 @@ class WPSlug_Suite_Integration
             'menu_label' => '',
             'homepage_url' => 'https://wpcy.com/slug',
             'help_url' => '',
-            'docs_url' => 'https://wpcy.com/document',
+            'docs_url' => 'https://docs.cocobook.com/books/wpslug',
             'feedback_url' => 'https://meta.cyberforums.com/new-topic?category_id=2&tags=wpslug',
             'icon_style' => 'brand',
             'logo_url' => '',
@@ -487,9 +487,7 @@ class WPSlug_Suite_Integration
         $tokens = (int) ($stats['tokens'] ?? 0);
         $linked = $snapshot['ai_linked'] || $requests > 0;
 
-        $entry_name = false !== stripos($display['brand'], $display['plugin_name'])
-            ? $display['brand']
-            : sprintf('%s（%s）', $display['brand'], $display['plugin_name']);
+        $entry_name = $display['brand'];
 
         $entry = [
             'slug' => 'wpslug',
@@ -500,7 +498,7 @@ class WPSlug_Suite_Integration
             'feature' => !empty($snapshot['ai_features'])
                 ? implode(' / ', $snapshot['ai_features'])
                 : __('AI 别名转换', 'wpslug'),
-            'icon' => 'globe',
+            'icon' => 'link',
             'version' => $snapshot['version'],
             'settings_url' => self::settings_url(['tab' => 'settings']),
             'requests' => $requests,

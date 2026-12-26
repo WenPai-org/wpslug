@@ -13,41 +13,12 @@ trait WPSlug_Admin_Assets_Ajax_Trait
 {
     public function addPermalinkNotice()
     {
-        add_action("admin_notices", [$this, "displayPermalinkNotice"]);
+        // Deprecated: avoid injecting unsolicited banners on WP core options-permalink.php (HOST-SURFACES-STD-2026-24).
     }
 
     public function displayPermalinkNotice()
     {
-        $screen = get_current_screen();
-        if ($screen->id !== "options-permalink") {
-            return;
-        }
-
-        $options = $this->settings->getOptions();
-        if (!$options["enable_conversion"]) {
-            return;
-        }
-        $display = class_exists("WPSlug_Suite_Integration", false)
-            ? WPSlug_Suite_Integration::display()
-            : ["brand" => "文派素格", "whitelabel" => false];
-        $brand = "" !== (string) ($display["brand"] ?? "") ? (string) $display["brand"] : __("文派素格", "wpslug");
-        $settings_url = class_exists("WPSlug_Suite_Integration", false)
-            ? WPSlug_Suite_Integration::settings_url(["tab" => "settings"])
-            : admin_url("options-general.php?page=wpslug&tab=settings");
-        ?>
-        <div class="notice notice-info">
-            <p>
-                <strong><?php echo esc_html($brand); ?></strong>：
-                <?php esc_html_e(
-                    "文章、分类与媒体别名将按当前设置自动转换。",
-                    "wpslug"
-                ); ?>
-                <a href="<?php echo esc_url($settings_url); ?>" class="button button-small">
-                    <?php esc_html_e("打开设置", "wpslug"); ?>
-                </a>
-            </p>
-        </div>
-        <?php
+        // No-op kept for backward compatibility (M-112 method contract).
     }
 
     /**
@@ -93,6 +64,19 @@ trait WPSlug_Admin_Assets_Ajax_Trait
 
         if ($is_wpslug_page) {
             $this->enqueueSettingsAssets();
+            return;
+        }
+
+        if ("edit.php" === $hook) {
+            if ($this->settings->getOption("show_slug_column")) {
+                if (function_exists("wenpai_admin_ui_boot")) { wenpai_admin_ui_boot(); }
+                if (class_exists("Wenpai_Admin_Loader", false)) {
+                    Wenpai_Admin_Loader::enqueue(["full" => false]);
+                    if (function_exists("wp_add_inline_style")) {
+                        wp_add_inline_style(Wenpai_Admin_Loader::EMBED_HANDLE, '.wp-list-table .wpslug-slug{display:inline-block;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;padding:2px 6px;border-radius:var(--we-r);font-size:12px;background:var(--we-bg);color:var(--we-i);}.wp-list-table .wpslug-na{color:var(--we-m);font-style:italic;font-size:12px;}.wp-list-table .wpslug-error{color:var(--we-b);font-size:12px;}');
+                    }
+                }
+            }
             return;
         }
 
@@ -193,6 +177,7 @@ trait WPSlug_Admin_Assets_Ajax_Trait
         if ($block) {
             $deps = [
                 "wp-plugins",
+                "wp-editor",
                 "wp-edit-post",
                 "wp-element",
                 "wp-components",
@@ -237,17 +222,24 @@ trait WPSlug_Admin_Assets_Ajax_Trait
         $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
             ? WPSlug_Suite_Integration::is_wpmind_available()
             : (function_exists("wpmind_is_available") && wpmind_is_available());
+        $service = isset($options["translation_service"]) ? (string) $options["translation_service"] : "none";
+        $has_translator = ("google" === $service && !empty($options["google_api_key"]))
+            || ("baidu" === $service && !empty($options["baidu_app_id"]) && !empty($options["baidu_secret_key"]));
+        $can_translate = $wpmind_ready || $has_translator;
 
         wp_localize_script("wpslug-editor", "wpslugEditor", [
             "ajaxUrl" => admin_url("admin-ajax.php"),
             "nonce" => wp_create_nonce("wpslug_editor_nonce"),
             "postType" => $post_type,
             "wpmindReady" => $wpmind_ready,
+            "hasTranslator" => $has_translator,
+            "canTranslate" => $can_translate,
             "isBlock" => (bool) $block,
             "strings" => [
-                "panelTitle" => $brand,
-                "seoButton" => __("用 AI 生成", "wpslug"),
+                "panelTitle" => __("别名", "wpslug"),
+                "seoButton" => $wpmind_ready ? __("用 AI 生成", "wpslug") : __("翻译生成别名", "wpslug"),
                 "pinyinButton" => __("用语义拼音", "wpslug"),
+                "localPinyinButton" => __("预览本地拼音", "wpslug"),
                 "applyButton" => __("应用到固定链接", "wpslug"),
                 "generating" => __("生成中…", "wpslug"),
                 "emptyTitle" => __("请先填写标题。", "wpslug"),

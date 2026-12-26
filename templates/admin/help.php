@@ -101,13 +101,7 @@ Wenpai_Admin_UI::help_page(
 					),
 					array(
 						'title' => __( '选一种模式', 'wpslug' ),
-						'body'  => sprintf(
-							/* translators: 1: Local pinyin, 2: Multi-language translation, 3: Foreign Language Transliteration */
-							__( '%1$s、%2$s或%3$s。未安装文派心思时不显示语义拼音。', 'wpslug' ),
-							__( 'Local pinyin', 'wpslug' ),
-							__( 'Multi-language translation', 'wpslug' ),
-							__( 'Foreign Language Transliteration', 'wpslug' )
-						),
+						'body'  => __( '可在本地拼音、多语言翻译或外语音译之间选择。未安装文派心思时不显示语义拼音。', 'wpslug' ),
 					),
 					array(
 						'title' => __( '预览别名', 'wpslug' ),
@@ -158,7 +152,7 @@ Wenpai_Admin_UI::help_page(
 						'body'  => __( '不动。新保存的不再改。模式和三项开关会立刻藏起来，保存过的值还在。', 'wpslug' ),
 					),
 					array(
-						'title' => __( '翻译或转写失败能保存吗？', 'wpslug' ),
+						'title' => __( '翻译或外语音译失败能保存吗？', 'wpslug' ),
 						'body'  => __( '能。退回本地拼音，保存不会中断。', 'wpslug' ),
 					),
 					array(
@@ -182,9 +176,7 @@ Wenpai_Admin_UI::help_page(
 						'body_html' => '<pre class="wenpai-code"><code>wp slug status' . "\n"
 							. 'wp slug preview "你好，世界"' . "\n"
 							. 'wp slug convert 123 --dry-run' . "\n"
-							. 'wp slug doctor' . "\n"
-							. 'wp wpslug demo seed --state=demo' . "\n"
-							. 'wp wpslug demo reset</code></pre><p>' . esc_html__( '不要在命令行里粘贴翻译密钥。', 'wpslug' ) . '</p>',
+							. 'wp slug doctor</code></pre><p>' . esc_html__( '不要在命令行里粘贴翻译密钥。', 'wpslug' ) . '</p>',
 					),
 				),
 			),
@@ -204,12 +196,13 @@ if ( method_exists( 'Wenpai_Admin_UI', 'affiliated_plugins' ) ) {
 	Wenpai_Admin_UI::affiliated_plugins(
 		array(
 			'current_slug'    => 'wpslug',
-			'only'            => array( 'wp-china-yes', 'wpmind', 'wpbridge' ),
+			'only'            => array( 'wp-china-yes', 'wpmind', 'bisheng' ),
 			'synergies'       => array(
 				'wp-china-yes' => __( '共享文派生态中枢、菜单收纳、白标配置与全站诊断汇总。', 'wpslug' ),
 				'wpmind'       => __( '为语义拼音与多语言英文别名提供统一 AI 模型路由，免重复填写密钥。', 'wpslug' ),
-				'wpbridge'     => __( '提供稳定的文派生态插件更新分发与版本校验通道。', 'wpslug' ),
+				'bisheng'      => __( '用可视化模板快速搭建语义清晰的企业页面，与规范固定链接配套提升收录与转化。', 'wpslug' ),
 			),
+			'show_learn_more' => true,
 			'show_all_drawer' => false,
 			'show_partners'   => false,
 			'whitelabel'      => $wpslug_wl,

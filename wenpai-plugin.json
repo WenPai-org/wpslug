@@ -15,13 +15,13 @@
   "requires_php": "7.4",
   "urls": {
     "home": "https://wpcy.com/slug",
-    "docs": "https://wpcy.com/document",
+    "docs": "https://docs.cocobook.com/books/wpslug",
     "support": "https://meta.cyberforums.com/new-topic?category_id=2&tags=wpslug"
   },
   "affiliated_plugins": [
     "wp-china-yes",
     "wpmind",
-    "wpbridge"
+    "bisheng"
   ],
   "include_paths": [
     "wpslug.php",

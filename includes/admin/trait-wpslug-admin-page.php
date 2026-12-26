@@ -44,7 +44,7 @@ trait WPSlug_Admin_Page_Trait
             ? WPSlug_Suite_Integration::display()
             : [
                 "homepage_url" => "https://wpcy.com/slug",
-                "docs_url" => "https://wpcy.com/document",
+                "docs_url" => "https://docs.cocobook.com/books/wpslug",
                 "feedback_url" => "https://wpcy.com/support",
                 "whitelabel" => false,
                 "hide_links" => false,
@@ -52,8 +52,8 @@ trait WPSlug_Admin_Page_Trait
         $hide_links = !empty($display["whitelabel"]) && !empty($display["hide_links"]);
         $homepage_url = $hide_links ? "" : $display["homepage_url"];
         $docs_url = $hide_links
-            ? ("https://wpcy.com/slug" === $display["docs_url"] || "https://wpcy.com/document" === $display["docs_url"] ? "" : $display["docs_url"])
-            : ("https://wpcy.com/slug" === $display["docs_url"] ? "https://wpcy.com/document" : $display["docs_url"]);
+            ? ("https://wpcy.com/slug" === $display["docs_url"] || "https://wpcy.com/document" === $display["docs_url"] || "https://docs.cocobook.com/books/wpslug" === $display["docs_url"] ? "" : $display["docs_url"])
+            : ("https://wpcy.com/slug" === $display["docs_url"] ? "https://docs.cocobook.com/books/wpslug" : $display["docs_url"]);
 
         Wenpai_Admin_Shell::register_plugin_links(
             WPSLUG_PLUGIN_FILE,
@@ -180,7 +180,7 @@ trait WPSlug_Admin_Page_Trait
             }
         }
         // phpcs:enable WordPress.Security.NonceVerification.Recommended
-        if (is_array($this->settings->pullWpmindQuotaNotice())) {
+        if (current_user_can("manage_options") && is_array($this->settings->pullWpmindQuotaNotice())) {
             $display = class_exists("WPSlug_Suite_Integration", false) ? WPSlug_Suite_Integration::display() : ["brand" => "文派素格", "whitelabel" => false];
             $brand = "" !== (string) ($display["brand"] ?? "") ? (string) $display["brand"] : __("文派素格", "wpslug");
             $wpmind_url = class_exists("WPSlug_Suite_Integration", false) ? WPSlug_Suite_Integration::wpmind_settings_url() : admin_url("admin.php?page=wpmind"); // wenpai-lint-disable-line plugin-rules -- WPMind top-level hub fallback when suite/menu helper is absent.

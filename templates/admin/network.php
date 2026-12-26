@@ -20,7 +20,7 @@ $wpslug_net_display = class_exists( 'WPSlug_Suite_Integration', false )
 		'menu_label'   => '',
 		'homepage_url' => 'https://wpcy.com/slug',
 		'help_url'     => '',
-		'docs_url'     => 'https://wpcy.com/document',
+		'docs_url'     => 'https://docs.cocobook.com/books/wpslug',
 		'feedback_url' => 'https://meta.cyberforums.com/new-topic?category_id=2&tags=wpslug',
 		'icon_style'   => 'brand',
 		'logo_url'     => '',
@@ -73,7 +73,7 @@ if ( $wpslug_net_wl && ! empty( $wpslug_net_display['hide_logo'] ) ) {
 } elseif ( $wpslug_net_wl && '' !== (string) ( $wpslug_net_display['logo_url'] ?? '' ) ) {
 	$wpslug_net_mark = '<img src="' . esc_url( (string) $wpslug_net_display['logo_url'] ) . '" alt="' . esc_attr( $wpslug_net_display['brand'] ) . '" width="22" height="22">';
 } elseif ( 'font' === (string) ( $wpslug_net_display['icon_style'] ?? 'brand' ) ) {
-	$wpslug_net_mark = $wpslug_net_icon( 'globe' );
+	$wpslug_net_mark = $wpslug_net_icon( 'link' );
 } else {
 	$wpslug_net_mark = $wpslug_net_icon( 'feather' );
 }
@@ -92,7 +92,7 @@ Wenpai_Admin_Shell::open(
 				'id'        => 'network',
 				'label'     => __( '文派多站点', 'wpslug' ),
 				'url'       => $wpslug_net_url,
-				'icon_html' => $wpslug_net_icon( 'globe' ),
+				'icon_html' => $wpslug_net_icon( 'server' ),
 			),
 		),
 		'feedback_url'       => $wpslug_net_display['feedback_url'],
@@ -132,7 +132,7 @@ Wenpai_Admin_Shell::page_head(
 			array(
 				'title' => __( '全网默认转换策略与字段锁', 'wpslug' ),
 				'tip'   => __( '未锁定字段允许子站独立覆盖；勾选「锁定全网」后子站保存将被服务端拦截。', 'wpslug' ),
-				'icon'  => 'globe',
+				'icon'  => 'server',
 			)
 		);
 		echo $wpslug_net_card_open; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.

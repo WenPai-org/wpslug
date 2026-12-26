@@ -277,7 +277,12 @@ trait WPSlug_Settings_Catalog_Trait
         switch ($feature) {
             case "seo_slug":
                 $options["conversion_mode"] = "translation";
-                $options["translation_service"] = "wpmind";
+                $current_service = isset($options["translation_service"])
+                    ? sanitize_key((string) $options["translation_service"])
+                    : "";
+                if (!in_array($current_service, ["google", "baidu"], true)) {
+                    $options["translation_service"] = "wpmind";
+                }
                 break;
             case "semantic_pinyin":
                 $options["conversion_mode"] = "semantic_pinyin";

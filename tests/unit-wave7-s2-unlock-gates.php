@@ -14,8 +14,12 @@ define('WPSLUG_PLUGIN_URL', 'https://example.test/wp-content/plugins/wpslug/');
 
 $GLOBALS['wpslug_w7_options'] = [];
 $GLOBALS['wpslug_w7_filters'] = [];
-$GLOBALS['wpslug_w7_styles']  = [];
-$GLOBALS['wpslug_w7_scripts'] = [];
+$GLOBALS['wpslug_w7_styles']        = [];
+$GLOBALS['wpslug_w7_inline_styles'] = [];
+$GLOBALS['wpslug_w7_scripts']       = [];
+$GLOBALS['wpslug_w7_localized']     = [];
+$GLOBALS['wpslug_w7_transients']    = [];
+$GLOBALS['wpslug_w7_can_manage']    = true;
 
 if (!function_exists('__')) {
     function __($text, $domain = 'default') {
@@ -185,8 +189,33 @@ if (!function_exists('wp_enqueue_script')) {
         $GLOBALS['wpslug_w7_scripts'][$handle] = ['src' => $src, 'deps' => $deps, 'ver' => $ver];
     }
 }
+if (!function_exists('wp_add_inline_style')) {
+    function wp_add_inline_style($handle, $data) {
+        $GLOBALS['wpslug_w7_inline_styles'][$handle][] = (string) $data;
+        return true;
+    }
+}
 if (!function_exists('wp_localize_script')) {
-    function wp_localize_script() {}
+    function wp_localize_script($handle, $object_name, $l10n) {
+        $GLOBALS['wpslug_w7_localized'][$handle] = ['name' => $object_name, 'data' => $l10n];
+        return true;
+    }
+}
+if (!function_exists('current_user_can')) {
+    function current_user_can($cap) {
+        return 'manage_options' === $cap ? !empty($GLOBALS['wpslug_w7_can_manage']) : true;
+    }
+}
+if (!function_exists('get_transient')) {
+    function get_transient($key) {
+        return array_key_exists($key, $GLOBALS['wpslug_w7_transients']) ? $GLOBALS['wpslug_w7_transients'][$key] : false;
+    }
+}
+if (!function_exists('delete_transient')) {
+    function delete_transient($key) {
+        unset($GLOBALS['wpslug_w7_transients'][$key]);
+        return true;
+    }
 }
 if (!function_exists('wp_create_nonce')) {
     function wp_create_nonce($action = -1) {
@@ -289,6 +318,65 @@ $assert(false !== $close_pos && false !== $gate_pos && $gate_pos > $close_pos, "
 $assert(false === strpos($page_src, '"state" => "accent"'), "templates/admin/page.php has zero accent-tinted card/row icons");
 $assert(false === strpos($trait_src, '"state" => "accent"') && false !== strpos($trait_src, "card_close_html()"), "renderPreviewCard uses calm muted icon, standard tip, and card_close_html()");
 $assert(false !== strpos($page_src, 'wenpai-tool-card--reset'), "Tools reset card uses kit wenpai-tool-card--reset class");
+
+// 7. R1 Audit fixes: BYOK preservation, edit.php minimal CSS, quota notice cap guard, block panel short title & honest button.
+$byok_g = $settings->applyFeatureToOptions(['conversion_mode' => 'pinyin', 'translation_service' => 'google', 'google_api_key' => 'k'], 'seo_slug');
+$byok_b = $settings->applyFeatureToOptions(['conversion_mode' => 'pinyin', 'translation_service' => 'baidu', 'baidu_app_id' => 'a', 'baidu_secret_key' => 's'], 'seo_slug');
+$byok_n = $settings->applyFeatureToOptions(['conversion_mode' => 'pinyin', 'translation_service' => 'none'], 'seo_slug');
+$assert($byok_g['translation_service'] === 'google' && $byok_b['translation_service'] === 'baidu' && $byok_n['translation_service'] === 'wpmind', 'applyFeatureToOptions(seo_slug) preserves google/baidu BYOK and defaults none to wpmind');
+
+// edit.php loads only embed + inline truncation CSS when show_slug_column is enabled.
+$GLOBALS['wpslug_w7_styles'] = [];
+$GLOBALS['wpslug_w7_inline_styles'] = [];
+$GLOBALS['wpslug_w7_options']['wpslug_options']['show_slug_column'] = false;
+$admin->enqueueScripts('edit.php');
+$assert($GLOBALS['wpslug_w7_styles'] === [], 'edit.php enqueues nothing when show_slug_column is disabled');
+$GLOBALS['wpslug_w7_options']['wpslug_options']['show_slug_column'] = true;
+$admin->enqueueScripts('edit.php');
+$assert(
+    isset($GLOBALS['wpslug_w7_styles'][Wenpai_Admin_Loader::EMBED_HANDLE])
+    && !isset($GLOBALS['wpslug_w7_styles'][Wenpai_Admin_Loader::STYLE_HANDLE])
+    && !isset($GLOBALS['wpslug_w7_styles']['wpslug-admin'])
+    && !empty($GLOBALS['wpslug_w7_inline_styles'][Wenpai_Admin_Loader::EMBED_HANDLE]),
+    'edit.php enqueues embed handle + inline truncation CSS without full admin.css when show_slug_column is enabled'
+);
+
+// Block editor uses wp-editor dep, short panel title '别名', and honest local pinyin button label.
+$GLOBALS['wpslug_w7_scripts'] = [];
+$GLOBALS['wpslug_w7_localized'] = [];
+$GLOBALS['wpslug_w7_options']['wpslug_options']['enable_conversion'] = true;
+$GLOBALS['wpslug_w7_options']['wpslug_options']['show_editor_panel'] = true;
+$GLOBALS['wpslug_w7_options']['wpslug_options']['translation_service'] = 'none';
+$admin->enqueueBlockEditorAssets();
+$loc = $GLOBALS['wpslug_w7_localized']['wpslug-editor']['data'] ?? [];
+$assert(in_array('wp-editor', $GLOBALS['wpslug_w7_scripts']['wpslug-editor']['deps'] ?? [], true), 'block editor script declares wp-editor dependency');
+$assert(($loc['strings']['panelTitle'] ?? '') === '别名', 'block editor panelTitle uses 2-char short title 别名');
+$assert(($loc['strings']['localPinyinButton'] ?? '') === '预览本地拼音' && ($loc['canTranslate'] ?? true) === false, 'editor localizes honest 预览本地拼音 fallback when no translator is ready');
+
+// Quota notice guard: non-admin users must NOT consume wpslug_wpmind_quota_notice.
+$GLOBALS['wpslug_w7_transients']['wpslug_wpmind_quota_notice'] = ['code' => 'wpmind_api_quota', 'message' => 'quota', 'time' => time()];
+$GLOBALS['wpslug_w7_can_manage'] = false;
+ob_start();
+$admin->showAdminNotices();
+$non_admin_notice = (string) ob_get_clean();
+$assert('' === $non_admin_notice && isset($GLOBALS['wpslug_w7_transients']['wpslug_wpmind_quota_notice']), 'showAdminNotices preserves wpslug_wpmind_quota_notice for non-admin users');
+$GLOBALS['wpslug_w7_can_manage'] = true;
+ob_start();
+$admin->showAdminNotices();
+$admin_notice = (string) ob_get_clean();
+$assert(false !== strpos($admin_notice, 'notice-warning') && !isset($GLOBALS['wpslug_w7_transients']['wpslug_wpmind_quota_notice']), 'showAdminNotices renders and clears wpslug_wpmind_quota_notice for manage_options users');
+
+// Redundant options-permalink.php notice removed cleanly while keeping method contract.
+ob_start();
+$admin->displayPermalinkNotice();
+$perm_notice = (string) ob_get_clean();
+$assert('' === $perm_notice, 'displayPermalinkNotice emits no unsolicited notice on options-permalink.php');
+
+// Overview visual polish + Simple settings S1 inline unlock_gate + Help S3 funnel.
+$help_src = (string) file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/help.php');
+$assert(false !== strpos($ov_src, '"tile" => false') && false !== strpos($ov_src, '"feature_title" => __("文派叶子", "wpslug")'), 'Overview removes duplicate lightning card icon and unifies 文派叶子 row title');
+$assert(false !== strpos($page_src, '"inline" => true') && false !== strpos($page_src, '"cta_variant" => "ghost"'), 'Simple settings page renders inline wpmind unlock_gate');
+$assert(false !== strpos($help_src, "'show_learn_more' => true") && false !== strpos($help_src, "'bisheng'") && false === strpos($help_src, 'wp wpslug demo'), 'Help page enables show_learn_more with bisheng and removes internal demo CLI commands');
 
 echo "PASS wpslug wave7-s2-unlock-gates: {$passed} passed, {$failed} failed\n";
 exit($failed > 0 ? 1 : 0);

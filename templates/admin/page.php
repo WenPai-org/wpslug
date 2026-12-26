@@ -23,7 +23,7 @@ $wpslug_display = class_exists("WPSlug_Suite_Integration", false)
         "menu_label" => "",
         "homepage_url" => "https://wpcy.com/slug",
         "help_url" => "",
-        "docs_url" => "https://wpcy.com/document",
+        "docs_url" => "https://docs.cocobook.com/books/wpslug",
         "feedback_url" => "https://meta.cyberforums.com/new-topic?category_id=2&tags=wpslug",
         "icon_style" => "brand",
         "logo_url" => "",
@@ -58,7 +58,7 @@ if ($wpslug_wl && !empty($wpslug_display["hide_logo"])) {
 } elseif ($wpslug_wl && "" !== (string) ($wpslug_display["logo_url"] ?? "")) {
     $wpslug_mark_html = '<img src="' . esc_url((string) $wpslug_display["logo_url"]) . '" alt="' . esc_attr($wpslug_display["brand"]) . '" width="22" height="22">';
 } elseif ("font" === (string) ($wpslug_display["icon_style"] ?? "brand")) {
-    $wpslug_mark_html = $wpslug_icon("globe");
+    $wpslug_mark_html = $wpslug_icon("link");
 } else {
     $wpslug_mark_html = $wpslug_icon("feather");
 }
@@ -142,7 +142,7 @@ Wenpai_Admin_Shell::open([
       <?php
       $wpslug_ui_html = Wenpai_Admin_UI::card_open_html([
           "title" => __("运行状态", "wpslug"),
-          "icon" => "flash",
+          "tile" => false,
       ]);
       echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
       $wpslug_ui_html = Wenpai_Admin_UI::row_html([
@@ -157,9 +157,12 @@ Wenpai_Admin_Shell::open([
       ]);
       echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
 
-      $wpslug_scope_text = !empty($wpslug_types)
-          ? implode(" / ", $wpslug_types)
-          : __("全部公开文章类型", "wpslug");
+      $wpslug_pt_map = ["post" => __("文章", "wpslug"), "page" => __("页面", "wpslug")];
+      $wpslug_type_labels = array_map(static function ($pt) use ($wpslug_pt_map) {
+          $obj = function_exists("get_post_type_object") ? get_post_type_object($pt) : null;
+          return ($obj && !empty($obj->labels->singular_name)) ? (string) $obj->labels->singular_name : (($obj && !empty($obj->label)) ? (string) $obj->label : ($wpslug_pt_map[$pt] ?? (string) $pt));
+      }, $wpslug_types);
+      $wpslug_scope_text = !empty($wpslug_type_labels) ? implode(" / ", $wpslug_type_labels) : __("全部公开文章类型", "wpslug");
       $wpslug_ui_html = Wenpai_Admin_UI::row_html([
           "icon" => "info",
           "title" => __("文章类型范围", "wpslug"),
@@ -174,9 +177,10 @@ Wenpai_Admin_Shell::open([
               [
                   [
                       "requires_plugin" => "wp-china-yes",
-                      "feature_title" => __("文派叶子生态中枢", "wpslug"),
-                      "feature_desc" => __("统一管理套件白标、菜单收纳与全站诊断汇总。", "wpslug"),
-                      "active_desc" => __("已联动文派叶子，白标与诊断汇总已就绪。", "wpslug"),
+                      "feature_title" => __("文派叶子", "wpslug"),
+                      "feature_desc" => __("启用文派叶子，自动收纳菜单与汇总诊断。", "wpslug"),
+                      "active_desc" => __("已自动接管菜单收纳、白标与状态诊断。", "wpslug"),
+                      "active_status_label" => __("已联动", "wpslug"),
                       "cta_label" => __("了解文派叶子", "wpslug"),
                       "manage_label" => __("打开设置", "wpslug"),
                   ],
@@ -296,10 +300,15 @@ Wenpai_Admin_Shell::open([
             ?>
             <?php elseif (!$wpslug_mind && !$wpslug_wl) : ?>
             <?php
-            Wenpai_Admin_UI::notice([
-                "level" => "info",
-                "wrap" => false,
-                "text" => __("未安装时本地拼音仍可正常使用。安装文派心思后可使用语义拼音与多语言翻译。", "wpslug"),
+            Wenpai_Admin_UI::unlock_gate([
+                "requires_plugin" => "wpmind",
+                "active" => false,
+                "inline" => true,
+                "caller_slug" => "wpslug",
+                "cta_variant" => "ghost",
+                "feature_desc" => __("免填翻译密钥，复用文派心思自动生成语义拼音与英文别名。", "wpslug"),
+                "cta_label" => __("了解文派心思", "wpslug"),
+                "whitelabel" => $wpslug_wl,
             ]);
             ?>
             <?php endif; ?>

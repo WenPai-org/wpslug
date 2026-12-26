@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 文派素格 1.3.3\n"
 "Report-Msgid-Bugs-To: https://meta.cyberforums.com/c/wenpai/2\n"
-"POT-Creation-Date: 2026-10-20T03:12:38+00:00\n"
-"PO-Revision-Date: 2026-10-19 18:50+0800\n"
+"POT-Creation-Date: 2026-12-25T21:41:06+08:00\n"
+"PO-Revision-Date: 2026-12-26 13:30+0800\n"
 "Last-Translator: WenPai Translation Team\n"
 "Language-Team: Chinese (Simplified)\n"
 "Language: zh_CN\n"
@@ -14,270 +14,421 @@ msgstr ""
 "X-Generator: Poedit 3.6\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-WPHeader: wpslug.php\n"
 
 #. Plugin Name of the plugin
-#: wpslug.php includes/class-wpslug-admin.php:662
-msgid "WPSlug"
+#: wpslug.php includes/class-wpslug-abilities.php:87
+msgid "文派素格"
 msgstr "文派素格"
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: wpslug.php
 msgid "https://wpcy.com/slug"
 msgstr "https://wpcy.com/slug"
 
 #. Description of the plugin
 #: wpslug.php
-msgid ""
-"Advanced slug management plugin with Chinese Pinyin support and SEO "
-"optimization."
-msgstr "具有中文拼音支持和 SEO 优化的高级别名管理插件。"
+msgid "文派素格（WPSlug）：自动将文章、页面、分类与媒体的中文标题转为拼音或英文固定链接别名，支持与文派心思联动翻译。"
+msgstr "文派素格（WPSlug）：自动将文章、页面、分类与媒体的中文标题转为拼音或英文固定链接别名，支持与文派心思联动翻译。"
 
 #. Author of the plugin
 #: wpslug.php
-msgid "WPCY.COM"
-msgstr "WPCY.COM"
+msgid "文派开源"
+msgstr "文派开源"
 
-#: includes/class-wpslug-admin.php:56 includes/class-wpslug-admin.php:294
-msgid "You do not have sufficient permissions to access this page."
-msgstr "您没有足够的权限访问此页面。"
+#. Author URI of the plugin
+#: wpslug.php
+msgid "https://wpcy.com"
+msgstr "https://wpcy.com"
 
-#: includes/class-wpslug-admin.php:84 templates/admin/page.php:40
-#: templates/admin/page.php:116
-msgid "设置"
-msgstr "设置"
+#: includes/abilities/trait-wpslug-abilities-batch-scanner.php:72
+msgid "target 必须是 all、posts 或 terms。"
+msgstr "target 必须是 all、posts 或 terms。"
 
-#: includes/class-wpslug-admin.php:120 includes/class-wpslug-admin.php:128
-#: includes/class-wpslug-admin.php:281 includes/class-wpslug-core.php:427
-msgid "Slug"
-msgstr "别名"
+#: includes/abilities/trait-wpslug-abilities-definitions.php:42
+#: includes/abilities/trait-wpslug-abilities-definitions.php:43
+msgid "读取别名转换状态"
+msgstr "读取别名转换状态"
 
-#: includes/class-wpslug-admin.php:121 includes/class-wpslug-admin.php:127
-msgid "WPSlug Settings"
-msgstr "文派素格设置"
+#: includes/abilities/trait-wpslug-abilities-definitions.php:44
+msgid "只读返回当前转换模式（拼音、多语言翻译、WPMind 语义拼音或外文转写）、词库与分隔符配置、启用范围（文章、页面、分类法与媒体）以及 WPMind 接入状态，不含任何敏感凭据。"
+msgstr "只读返回当前转换模式（拼音、多语言翻译、WPMind 语义拼音或外文转写）、词库与分隔符配置、启用范围（文章、页面、分类法与媒体）以及 WPMind 接入状态，不含任何敏感凭据。"
 
-#: includes/class-wpslug-admin.php:182
-msgid ""
-"WPMind quota or budget was exceeded while generating a slug. WPSlug fell "
-"back to local pinyin so the save was not blocked."
-msgstr "生成别名时文派心思额度或预算不足。文派素格已回退本地拼音，保存未中断。"
+#: includes/abilities/trait-wpslug-abilities-definitions.php:60
+#: includes/abilities/trait-wpslug-abilities-definitions.php:61
+msgid "纯内存预演别名转换"
+msgstr "纯内存预演别名转换"
 
-#. translators: %s: WPMind settings URL.
-#: includes/class-wpslug-admin.php:189
+#: includes/abilities/trait-wpslug-abilities-definitions.php:62
+msgid "输入最多 50 条标题或文本数组及可选转换模式，在纯内存中计算并返回建议别名列表，零数据库写入。"
+msgstr "输入最多 50 条标题或文本数组及可选转换模式，在纯内存中计算并返回建议别名列表，零数据库写入。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:73
+msgid "待预演转换的标题或文本数组（单次最多 50 条）。"
+msgstr "待预演转换的标题或文本数组（单次最多 50 条）。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:80
+msgid "texts 的兼容字段：待预演转换的标题数组（单次最多 50 条）。"
+msgstr "texts 的兼容字段：待预演转换的标题数组（单次最多 50 条）。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:85
+msgid "可选转换模式，未传时默认使用当前站点配置模式。"
+msgstr "可选转换模式，未传时默认使用当前站点配置模式。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:98
+#: includes/abilities/trait-wpslug-abilities-definitions.php:99
+msgid "批量扫描并修复中文或乱码别名"
+msgstr "批量扫描并修复中文或乱码别名"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:100
+msgid "按条件扫描含中文、百分号编码或乱码别名的文章与分类项。默认 dry_run 为 true，仅返回最多 100 条精确修改前后对照列表；仅在显式传 dry_run 为 false（若存在 WPBEE_Connect_Confirm 确认门则联动校验 confirm_token）时执行批量更新并返回每条旧新别名便于回滚。"
+msgstr "按条件扫描含中文、百分号编码或乱码别名的文章与分类项。默认 dry_run 为 true，仅返回最多 100 条精确修改前后对照列表；仅在显式传 dry_run 为 false（若存在 WPBEE_Connect_Confirm 确认门则联动校验 confirm_token）时执行批量更新并返回每条旧新别名便于回滚。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:110
+msgid "扫描范围：posts（文章与页面）、terms（分类项）或 all（两者）。"
+msgstr "扫描范围：posts（文章与页面）、terms（分类项）或 all（两者）。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:114
+msgid "可选：限定单个文章类型（如 post、page）。"
+msgstr "可选：限定单个文章类型（如 post、page）。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:119
+msgid "可选：限定多个文章类型列表。"
+msgstr "可选：限定多个文章类型列表。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:123
+msgid "可选：限定文章状态（如 publish、draft、any）。"
+msgstr "可选：限定文章状态（如 publish、draft、any）。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:127
+msgid "可选：限定单个分类法（如 category、post_tag）。"
+msgstr "可选：限定单个分类法（如 category、post_tag）。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:132
+msgid "可选：限定多个分类法列表。"
+msgstr "可选：限定多个分类法列表。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:140
+msgid "可选：仅扫描指定的文章 ID 或分类项 ID 列表。"
+msgstr "可选：仅扫描指定的文章 ID 或分类项 ID 列表。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:145
+msgid "可选：指定本次修复使用的转换模式，默认沿用站点配置。"
+msgstr "可选：指定本次修复使用的转换模式，默认沿用站点配置。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:152
+msgid "单次返回与更新的条数上限（1 至 100，超出自动截断为 100）。"
+msgstr "单次返回与更新的条数上限（1 至 100，超出自动截断为 100）。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:157
+msgid "默认 true 仅预演前后对照列表；显式传 false 才执行写入。"
+msgstr "默认 true 仅预演前后对照列表；显式传 false 才执行写入。"
+
+#: includes/abilities/trait-wpslug-abilities-definitions.php:161
+msgid "可选：当 WPBEE_Connect_Confirm 确认门启用时，提交第二阶段写入所需的确认令牌。"
+msgstr "可选：当 WPBEE_Connect_Confirm 确认门启用时，提交第二阶段写入所需的确认令牌。"
+
+#: includes/abilities/trait-wpslug-abilities-executors.php:25
+msgid "权限不足，读取别名转换状态需要 manage_options 权限。"
+msgstr "权限不足，读取别名转换状态需要 manage_options 权限。"
+
+#: includes/abilities/trait-wpslug-abilities-executors.php:135
+msgid "权限不足，预演别名转换需要 edit_posts 权限。"
+msgstr "权限不足，预演别名转换需要 edit_posts 权限。"
+
+#: includes/abilities/trait-wpslug-abilities-executors.php:151
+msgid "请传入非空的 texts 标题或文本数组。"
+msgstr "请传入非空的 texts 标题或文本数组。"
+
+#. translators: %d: maximum number of preview items allowed per call.
+#: includes/abilities/trait-wpslug-abilities-executors.php:161
 #, php-format
-msgid "Top up credits or switch to your own API key in %s."
-msgstr "请在 %s 充值积分，或改填自己的 API 密钥。"
+msgid "单次预演最多支持 %d 条文本。"
+msgstr "单次预演最多支持 %d 条文本。"
 
-#: includes/class-wpslug-admin.php:194
-msgid "WPMind settings"
-msgstr "WPMind 设置"
+#: includes/abilities/trait-wpslug-abilities-executors.php:178
+#: includes/abilities/trait-wpslug-abilities-executors.php:253
+msgid "不支持的别名转换模式。"
+msgstr "不支持的别名转换模式。"
 
-#: includes/class-wpslug-admin.php:271 includes/class-wpslug-admin.php:597
-msgid "Preview"
-msgstr "预览"
+#: includes/abilities/trait-wpslug-abilities-executors.php:192
+msgid "texts 数组中的每一项都必须是字符串。"
+msgstr "texts 数组中的每一项都必须是字符串。"
 
-#: includes/class-wpslug-admin.php:272
-msgid "Test your conversion settings with live preview."
-msgstr "通过实时预览测试您的转换设置。"
+#: includes/abilities/trait-wpslug-abilities-executors.php:226
+msgid "权限不足，批量修复别名需要 manage_options 权限。"
+msgstr "权限不足，批量修复别名需要 manage_options 权限。"
 
-#: includes/class-wpslug-admin.php:277
-msgid "原文"
-msgstr "原文"
+#: includes/abilities/trait-wpslug-abilities-executors.php:239
+msgid "limit 必须是不小于 1 的整数。"
+msgstr "limit 必须是不小于 1 的整数。"
 
-#: includes/class-wpslug-admin.php:278
-msgid "Enter text to preview conversion..."
-msgstr "输入文本以预览转换..."
-
-#: includes/class-wpslug-admin.php:285
-msgid "不写进文章。输入后直接显示。"
-msgstr "不写进文章。输入后直接显示。"
-
-#: includes/class-wpslug-admin.php:316
-msgid "Pinyin"
-msgstr "拼音"
-
-#: includes/class-wpslug-admin.php:318
-msgid "Configure Chinese characters to Pinyin romanization."
-msgstr "配置中文字符转换到拼音。"
-
-#: includes/class-wpslug-admin.php:321
-msgid "Transliteration"
-msgstr "转写"
-
-#: includes/class-wpslug-admin.php:323
-msgid "Convert foreign scripts (Cyrillic, Arabic, Greek) to Latin alphabet."
-msgstr "将外文字符（西里尔、阿拉伯、希腊）转换为拉丁字母。"
-
-#: includes/class-wpslug-admin.php:326
-msgid "Translation"
-msgstr "翻译"
-
-#: includes/class-wpslug-admin.php:328
-msgid "Use online translation services to convert text to English slugs."
-msgstr "使用在线翻译服务将文本转换为英文别名。"
-
-#: includes/class-wpslug-admin.php:331
-msgid "SEO Optimization"
-msgstr "SEO 优化"
-
-#: includes/class-wpslug-admin.php:333
-msgid ""
-"Optimize slugs for better search engine performance and user experience."
-msgstr "优化别名以获得更好的搜索引擎性能和用户体验。"
-
-#: includes/class-wpslug-admin.php:336
-msgid "Media Files"
-msgstr "媒体文件"
-
-#: includes/class-wpslug-admin.php:338
-msgid "Configure how media file names are handled during upload."
-msgstr "配置上传期间如何处理媒体文件名。"
-
-#: includes/class-wpslug-admin.php:341
-msgid "Content Types"
-msgstr "内容类型"
-
-#: includes/class-wpslug-admin.php:343
-msgid "哪些文章类型和分类法参与转换。"
-msgstr "哪些文章类型和分类法参与转换。"
-
-#: includes/class-wpslug-admin.php:415 includes/class-wpslug-admin.php:420
-msgid "Get API Key"
-msgstr "获取 API 密钥"
-
-#: includes/class-wpslug-admin.php:480
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:36
 msgid "WP Slug Plugin Active"
 msgstr "文派素格插件已激活"
 
-#: includes/class-wpslug-admin.php:484
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:40
 msgid "Your slugs are automatically converted based on your WP Slug settings."
 msgstr "您的别名根据您的文派素格设置自动转换。"
 
-#: includes/class-wpslug-admin.php:491
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:45
 msgid "Configure WP Slug"
 msgstr "配置文派素格"
 
-#: includes/class-wpslug-admin.php:598
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:161
+#: includes/admin/trait-wpslug-admin-page.php:290
+msgid "Preview"
+msgstr "预览"
+
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:162
 msgid "Converting..."
 msgstr "转换中..."
 
-#: includes/class-wpslug-admin.php:599 includes/class-wpslug-admin.php:707
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:163
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:286
 msgid "Please enter some text to preview."
 msgstr "请输入一些文本以预览。"
 
-#: includes/class-wpslug-admin.php:600 includes/class-wpslug-admin.php:725
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:164
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:304
 msgid "Conversion failed. Please check your settings."
 msgstr "转换失败。请检查您的设置。"
 
-#: includes/class-wpslug-admin.php:663 includes/class-wpslug-admin.php:833
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:241
+msgid "WPSlug"
+msgstr "文派素格"
+
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:242
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:53
 msgid "用 AI 生成"
 msgstr "用 AI 生成"
 
-#: includes/class-wpslug-admin.php:664 includes/class-wpslug-admin.php:836
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:243
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:56
 msgid "用语义拼音"
 msgstr "用语义拼音"
 
-#: includes/class-wpslug-admin.php:665 includes/class-wpslug-admin.php:846
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:244
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:66
 msgid "应用到固定链接"
 msgstr "应用到固定链接"
 
-#: includes/class-wpslug-admin.php:666
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:245
 msgid "生成中…"
 msgstr "生成中…"
 
-#: includes/class-wpslug-admin.php:667 includes/class-wpslug-admin.php:899
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:246
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:119
 msgid "请先填写标题。"
 msgstr "请先填写标题。"
 
-#: includes/class-wpslug-admin.php:668 includes/class-wpslug-admin.php:840
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:247
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:60
 msgid "预览"
 msgstr "预览"
 
-#: includes/class-wpslug-admin.php:669
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:248
 msgid "已写入固定链接，保存后生效。"
 msgstr "已写入固定链接，保存后生效。"
 
-#: includes/class-wpslug-admin.php:670 includes/class-wpslug-admin.php:915
-#: includes/class-wpslug-admin.php:931
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:249
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:135
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:151
 msgid "生成失败，已可改用本地拼音或稍后重试。"
 msgstr "生成失败，已可改用本地拼音或稍后重试。"
 
-#: includes/class-wpslug-admin.php:671 includes/class-wpslug-admin.php:825
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:250
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:45
 msgid "未启用 WPMind 时将回退本地拼音。"
 msgstr "未启用 WPMind 时将回退本地拼音。"
 
-#: includes/class-wpslug-admin.php:675 includes/class-wpslug-admin.php:820
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:254
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:40
 msgid "先预览，确认后再写入。不会在自动保存时静默覆盖。"
 msgstr "先预览，确认后再写入。不会在自动保存时静默覆盖。"
 
-#: includes/class-wpslug-admin.php:688
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:267
 msgid "You are not allowed to manage WPSlug settings."
 msgstr "你没有权限管理文派素格设置。"
 
-#: includes/class-wpslug-admin.php:760
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:339
 msgid "Could not connect to Google Translate. Please check the key."
 msgstr "暂时无法连接 Google 翻译，请检查密钥。"
 
-#: includes/class-wpslug-admin.php:762 includes/class-wpslug-settings.php:813
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:341
+#: includes/settings/trait-wpslug-settings-schema.php:127
 msgid "Enter the API key first."
 msgstr "先填写 API 密钥。"
 
-#: includes/class-wpslug-admin.php:765
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:344
 msgid "Could not connect to Baidu Translate. Please check the key."
 msgstr "暂时无法连接百度翻译，请检查密钥。"
 
-#: includes/class-wpslug-admin.php:767 includes/class-wpslug-settings.php:825
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:346
+#: includes/settings/trait-wpslug-settings-schema.php:139
 msgid "Enter the App ID and Secret Key first."
 msgstr "先填写 App ID 和密钥。"
 
-#: includes/class-wpslug-admin.php:770
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:349
 msgid "Could not run the test. Please choose a translation service first."
 msgstr "暂时无法测试，请先选择翻译服务。"
 
-#: includes/class-wpslug-admin.php:790
+#: includes/admin/trait-wpslug-admin-assets-ajax.php:369
 msgid "Connected."
 msgstr "连接正常。"
 
-#: includes/class-wpslug-admin.php:818
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:38
 msgid "WPSlug 预览"
 msgstr "文派素格预览"
 
-#: includes/class-wpslug-admin.php:852
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:72
 msgid "Disable automatic slug conversion for this post"
 msgstr "禁用此文章的自动别名转换"
 
-#: includes/class-wpslug-admin.php:882
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:102
 msgid "无权编辑此文章。"
 msgstr "无权编辑此文章。"
 
-#: includes/class-wpslug-admin.php:892
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:112
 msgid "无权生成 slug 预览。"
 msgstr "无权生成别名预览。"
 
 #. translators: %s: active conversion mode label.
-#: includes/class-wpslug-admin.php:949
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:169
 #, php-format
 msgid "Convert Slugs (%s)"
 msgstr "转换别名（%s）"
 
 #. translators: %d: number of converted slugs.
-#: includes/class-wpslug-admin.php:1015
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:235
 #, php-format
 msgid "Successfully converted %d slug(s)."
 msgstr "成功转换了 %d 个别名。"
 
-#: includes/class-wpslug-admin.php:1018
-msgid ""
-"Bulk Convert is an explicit migration: it rewrites selected posts now and "
-"may consume WPMind quota when AI modes are active."
-msgstr ""
-"批量转换是显式迁移：会立即改写所选文章；启用 AI 模式时可能消耗 WPMind 额度。"
+#: includes/admin/trait-wpslug-admin-editor-bulk.php:238
+msgid "Bulk Convert is an explicit migration: it rewrites selected posts now and may consume WPMind quota when AI modes are active."
+msgstr "批量转换是显式迁移：会立即改写所选文章；启用 AI 模式时可能消耗 WPMind 额度。"
+
+#: includes/admin/trait-wpslug-admin-page.php:17
+#: includes/admin/trait-wpslug-admin-page.php:316
+msgid "You do not have sufficient permissions to access this page."
+msgstr "您没有足够的权限访问此页面。"
+
+#: includes/admin/trait-wpslug-admin-page.php:107
+msgid "别名"
+msgstr "别名"
+
+#: includes/admin/trait-wpslug-admin-page.php:107
+#: includes/admin/trait-wpslug-admin-page.php:303
+#: includes/core/trait-wpslug-core-term-media-columns.php:155
+msgid "Slug"
+msgstr "别名"
+
+#: includes/admin/trait-wpslug-admin-page.php:110
+msgid "WPSlug Settings"
+msgstr "文派素格设置"
+
+#: includes/admin/trait-wpslug-admin-page.php:185
+msgid "WPMind quota or budget was exceeded while generating a slug. WPSlug fell back to local pinyin so the save was not blocked."
+msgstr "生成别名时文派心思额度或预算不足。文派素格已回退本地拼音，保存未中断。"
+
+#. translators: %s: WPMind settings URL.
+#: includes/admin/trait-wpslug-admin-page.php:192
+#, php-format
+msgid "Top up credits or switch to your own API key in %s."
+msgstr "请在 %s 充值积分，或改填自己的 API 密钥。"
+
+#: includes/admin/trait-wpslug-admin-page.php:197
+msgid "WPMind settings"
+msgstr "WPMind 设置"
+
+#: includes/admin/trait-wpslug-admin-page.php:291
+msgid "Test your conversion settings with live preview."
+msgstr "通过实时预览测试您的转换设置。"
+
+#: includes/admin/trait-wpslug-admin-page.php:299
+msgid "原文"
+msgstr "原文"
+
+#: includes/admin/trait-wpslug-admin-page.php:300
+msgid "Enter text to preview conversion..."
+msgstr "输入文本以预览转换..."
+
+#: includes/admin/trait-wpslug-admin-page.php:307
+msgid "不写进文章。输入后直接显示。"
+msgstr "不写进文章。输入后直接显示。"
+
+#: includes/admin/trait-wpslug-admin-page.php:420 templates/admin/help.php:34
+msgid "AI 模型路由"
+msgstr "AI 模型路由"
+
+#: includes/admin/trait-wpslug-admin-page.php:420
+msgid "文派心思模型路由"
+msgstr "文派心思模型路由"
+
+#: includes/admin/trait-wpslug-admin-page.php:422
+msgid "启用 AI 模型路由后可复用全站统一翻译接口，免重复填写密钥；本地拼音与自备密钥保持免费。"
+msgstr "启用 AI 模型路由后可复用全站统一翻译接口，免重复填写密钥；本地拼音与自备密钥保持免费。"
+
+#: includes/admin/trait-wpslug-admin-page.php:423
+msgid "启用文派心思后可复用全站统一 AI 模型路由，免重复填写翻译密钥；本地拼音与自备密钥保持免费。"
+msgstr "启用文派心思后可复用全站统一 AI 模型路由，免重复填写翻译密钥；本地拼音与自备密钥保持免费。"
+
+#: includes/admin/trait-wpslug-admin-page.php:425
+msgid "已联动 AI 服务"
+msgstr "已联动 AI 服务"
+
+#: includes/admin/trait-wpslug-admin-page.php:425
+msgid "已联动文派心思"
+msgstr "已联动文派心思"
+
+#: includes/admin/trait-wpslug-admin-page.php:426 templates/admin/page.php:168
+msgid "已启用 · 待配置"
+msgstr "已启用 · 待配置"
+
+#: includes/admin/trait-wpslug-admin-page.php:427
+msgid "了解心思"
+msgstr "了解心思"
+
+#: includes/admin/trait-wpslug-admin-page.php:430 templates/admin/page.php:171
+msgid "打开 AI 服务"
+msgstr "打开 AI 服务"
+
+#: includes/admin/trait-wpslug-admin-page.php:430 templates/admin/page.php:171
+msgid "打开心思"
+msgstr "打开心思"
+
+#: includes/admin/trait-wpslug-admin-page.php:431 templates/admin/page.php:172
+msgid "配置 AI 服务"
+msgstr "配置 AI 服务"
+
+#: includes/admin/trait-wpslug-admin-page.php:431
+#: includes/settings/trait-wpslug-settings-schema.php:388
+#: templates/admin/page.php:172 templates/admin/page.php:273
+msgid "配置心思"
+msgstr "配置心思"
+
+#: includes/admin/trait-wpslug-admin-page.php:456
+#: includes/admin/trait-wpslug-admin-page.php:461
+msgid "Get API Key"
+msgstr "获取 API 密钥"
+
+#: includes/admin/trait-wpslug-admin-page.php:456
+#: includes/admin/trait-wpslug-admin-page.php:461
+#: includes/settings/trait-wpslug-settings-validation.php:91
+#: templates/admin/help.php:74 templates/admin/network.php:101
+#: templates/admin/network.php:220 templates/admin/page.php:88
+#: templates/admin/page.php:411
+msgid "(opens in a new tab)"
+msgstr "（在新标签页打开）"
+
+#: includes/class-wpslug-abilities.php:93
+msgid "文派素格（WPSlug）别名转换状态读取、纯内存别名预演与中文乱码别名批量修复工具。"
+msgstr "文派素格（WPSlug）别名转换状态读取、纯内存别名预演与中文乱码别名批量修复工具。"
 
 #: includes/class-wpslug-cli.php:43
 msgid "Conversion is on."
@@ -329,1091 +480,1775 @@ msgstr "未发现转换问题。"
 msgid "%d conversion problem(s)."
 msgstr "发现 %d 个转换问题。"
 
-#: includes/class-wpslug-core.php:444
+#: includes/class-wpslug-multisite-store.php:402
+msgid "需要多站点网络超级管理员权限才可修改全网配置。"
+msgstr "需要多站点网络超级管理员权限才可修改全网配置。"
+
+#: includes/class-wpslug-multisite-store.php:411
+msgid "多站点存储引擎未就绪，请检查文派核心库是否完整。"
+msgstr "多站点存储引擎未就绪，请检查文派核心库是否完整。"
+
+#. translators: %s: Plugin brand name.
+#: includes/class-wpslug-multisite-ui.php:73
+#, php-format
+msgid "%s · 文派多站点网络设置"
+msgstr "%s · 文派多站点网络设置"
+
+#: includes/class-wpslug-multisite-ui.php:74
+msgid "别名（多站点）"
+msgstr "别名（多站点）"
+
+#: includes/class-wpslug-multisite-ui.php:103
+msgid "启用自动别名转换"
+msgstr "启用自动别名转换"
+
+#: includes/class-wpslug-multisite-ui.php:104
+msgid "控制子站新建或发布内容时是否自动生成拉丁别名。"
+msgstr "控制子站新建或发布内容时是否自动生成拉丁别名。"
+
+#: includes/class-wpslug-multisite-ui.php:107
+msgid "默认转换模式"
+msgstr "默认转换模式"
+
+#: includes/class-wpslug-multisite-ui.php:108
+msgid "全网默认使用的转换引擎（本地拼音、语义拼音、翻译或音译）。"
+msgstr "全网默认使用的转换引擎（本地拼音、语义拼音、翻译或音译）。"
+
+#: includes/class-wpslug-multisite-ui.php:111
+msgid "拼音格式"
+msgstr "拼音格式"
+
+#: includes/class-wpslug-multisite-ui.php:112
+msgid "选择全拼或首字母缩写格式。"
+msgstr "选择全拼或首字母缩写格式。"
+
+#: includes/class-wpslug-multisite-ui.php:115
+msgid "拼音分隔符"
+msgstr "拼音分隔符"
+
+#: includes/class-wpslug-multisite-ui.php:116
+msgid "拼音词段之间使用的连接符（连字符、下划线或无分隔）。"
+msgstr "拼音词段之间使用的连接符（连字符、下划线或无分隔）。"
+
+#: includes/class-wpslug-multisite-ui.php:119
+msgid "别名最大长度"
+msgstr "别名最大长度"
+
+#: includes/class-wpslug-multisite-ui.php:120
+msgid "生成别名的字符长度上限（0 表示不限制）。"
+msgstr "生成别名的字符长度上限（0 表示不限制）。"
+
+#: includes/class-wpslug-multisite-ui.php:123
+msgid "强制小写"
+msgstr "强制小写"
+
+#: includes/class-wpslug-multisite-ui.php:124
+msgid "将所有生成的别名统一转为小写字母。"
+msgstr "将所有生成的别名统一转为小写字母。"
+
+#: includes/class-wpslug-multisite-ui.php:127
+msgid "自动转换开关"
+msgstr "自动转换开关"
+
+#: includes/class-wpslug-multisite-ui.php:128
+msgid "保存文章或分类时自动触发别名转换。"
+msgstr "保存文章或分类时自动触发别名转换。"
+
+#: includes/class-wpslug-multisite-ui.php:131
+msgid "仅发布时转换"
+msgstr "仅发布时转换"
+
+#: includes/class-wpslug-multisite-ui.php:132
+msgid "草稿与自动保存不触发转换，减少外部翻译消耗。"
+msgstr "草稿与自动保存不触发转换，减少外部翻译消耗。"
+
+#: includes/class-wpslug-multisite-ui.php:135
+msgid "默认翻译服务"
+msgstr "默认翻译服务"
+
+#: includes/class-wpslug-multisite-ui.php:136
+msgid "多语言翻译模式默认选用的翻译提供方。"
+msgstr "多语言翻译模式默认选用的翻译提供方。"
+
+#: includes/class-wpslug-multisite-ui.php:139
+msgid "启用 SEO 优化"
+msgstr "启用 SEO 优化"
+
+#: includes/class-wpslug-multisite-ui.php:140
+msgid "自动清理停用词与标点，保持 URL 简洁。"
+msgstr "自动清理停用词与标点，保持 URL 简洁。"
+
+#: includes/class-wpslug-multisite-ui.php:143
+msgid "禁用媒体文件名转换"
+msgstr "禁用媒体文件名转换"
+
+#: includes/class-wpslug-multisite-ui.php:144
+msgid "开启后上传媒体保留原始文件名，不进行别名改写。"
+msgstr "开启后上传媒体保留原始文件名，不进行别名改写。"
+
+#: includes/class-wpslug-multisite-ui.php:147
+msgid "媒体文件名转换模式"
+msgstr "媒体文件名转换模式"
+
+#: includes/class-wpslug-multisite-ui.php:148
+msgid "按内容规则转换、MD5 哈希或保持原名。"
+msgstr "按内容规则转换、MD5 哈希或保持原名。"
+
+#: includes/class-wpslug-multisite-ui.php:229 templates/admin/network.php:119
+msgid "文派多站点 · 全网默认策略"
+msgstr "文派多站点 · 全网默认策略"
+
+#: includes/class-wpslug-multisite-ui.php:230
+msgid "此处保存为全网默认配置；勾选「锁定全网」的字段将禁止子站修改。"
+msgstr "此处保存为全网默认配置；勾选「锁定全网」的字段将禁止子站修改。"
+
+#: includes/class-wpslug-multisite-ui.php:240
+msgid "文派多站点 · 当前子站配置"
+msgstr "文派多站点 · 当前子站配置"
+
+#: includes/class-wpslug-multisite-ui.php:267
+msgid "由 wp-config.php 锁定"
+msgstr "由 wp-config.php 锁定"
+
+#: includes/class-wpslug-multisite-ui.php:268
+msgid "全网锁定"
+msgstr "全网锁定"
+
+#: includes/class-wpslug-multisite-ui.php:269
+msgid "继承全网"
+msgstr "继承全网"
+
+#: includes/class-wpslug-multisite-ui.php:270
+msgid "子站自定义"
+msgstr "子站自定义"
+
+#: includes/class-wpslug-multisite-ui.php:315
+msgid "对子站管理员隐藏文派素格菜单"
+msgstr "对子站管理员隐藏文派素格菜单"
+
+#: includes/class-wpslug-multisite-ui.php:316
+msgid "开启后子站管理员将看不到子站菜单，网络超级管理员仍保持可见。"
+msgstr "开启后子站管理员将看不到子站菜单，网络超级管理员仍保持可见。"
+
+#: includes/class-wpslug-multisite-ui.php:348
+msgid "文派多站点字段来源"
+msgstr "文派多站点字段来源"
+
+#: includes/class-wpslug-multisite-ui.php:349
+msgid "标注当前子站关键项是继承全网策略、子站自定义还是全网锁定。"
+msgstr "标注当前子站关键项是继承全网策略、子站自定义还是全网锁定。"
+
+#: includes/class-wpslug-multisite-ui.php:383
+msgid "需要多站点网络超级管理员权限才可保存全网设置。"
+msgstr "需要多站点网络超级管理员权限才可保存全网设置。"
+
+#: includes/class-wpslug-multisite-ui.php:392
+#: includes/class-wpslug-telemetry.php:305
+msgid "安全校验失败，请刷新页面后重试。"
+msgstr "安全校验失败，请刷新页面后重试。"
+
+#: includes/class-wpslug-multisite-ui.php:450
+msgid "需要多站点网络超级管理员权限才可访问此页面。"
+msgstr "需要多站点网络超级管理员权限才可访问此页面。"
+
+#: includes/class-wpslug-suite-integration.php:325
+#: templates/admin/network.php:45
+msgid "本地拼音"
+msgstr "本地拼音"
+
+#: includes/class-wpslug-suite-integration.php:326
+#: includes/class-wpslug-suite-integration.php:343
+#: templates/admin/network.php:46 wpslug.php:163
+msgid "语义拼音"
+msgstr "语义拼音"
+
+#: includes/class-wpslug-suite-integration.php:327
+#: templates/admin/network.php:47
+msgid "多语言翻译"
+msgstr "多语言翻译"
+
+#: includes/class-wpslug-suite-integration.php:328
+#: templates/admin/network.php:48
+msgid "外语音译"
+msgstr "外语音译"
+
+#: includes/class-wpslug-suite-integration.php:333 templates/admin/help.php:34
+#: templates/admin/network.php:61
+msgid "文派心思"
+msgstr "文派心思"
+
+#: includes/class-wpslug-suite-integration.php:334
+#: templates/admin/network.php:62
+msgid "Google 翻译"
+msgstr "Google 翻译"
+
+#: includes/class-wpslug-suite-integration.php:335
+#: templates/admin/network.php:63
+msgid "百度翻译"
+msgstr "百度翻译"
+
+#: includes/class-wpslug-suite-integration.php:336
+msgid "未配置服务"
+msgstr "未配置服务"
+
+#: includes/class-wpslug-suite-integration.php:346 wpslug.php:166
+msgid "AI 翻译"
+msgstr "AI 翻译"
+
+#: includes/class-wpslug-suite-integration.php:367 templates/admin/help.php:31
+msgid "未启用"
+msgstr "未启用"
+
+#: includes/class-wpslug-suite-integration.php:368
+msgid "自动别名转换未开启"
+msgstr "自动别名转换未开启"
+
+#: includes/class-wpslug-suite-integration.php:371
+#: includes/settings/trait-wpslug-settings-schema.php:382
+#: templates/admin/help.php:37
+msgid "待配置"
+msgstr "待配置"
+
+#. translators: %s: active conversion mode label
+#: includes/class-wpslug-suite-integration.php:374
+#, php-format
+msgid "模式：%s，需完善翻译或文派心思配置（当前回退本地拼音）"
+msgstr "模式：%s，需完善翻译或文派心思配置（当前回退本地拼音）"
+
+#: includes/class-wpslug-suite-integration.php:379
+msgid "运行中"
+msgstr "运行中"
+
+#. translators: 1: conversion mode label, 2: translation service label
+#: includes/class-wpslug-suite-integration.php:383
+#, php-format
+msgid "已开启 · %1$s（%2$s）"
+msgstr "已开启 · %1$s（%2$s）"
+
+#. translators: %s: active conversion mode label
+#: includes/class-wpslug-suite-integration.php:390
+#, php-format
+msgid "已开启 · %s"
+msgstr "已开启 · %s"
+
+#: includes/class-wpslug-suite-integration.php:460
+#: includes/class-wpslug-telemetry.php:206
+msgid "管理设置"
+msgstr "管理设置"
+
+#: includes/class-wpslug-suite-integration.php:461
+#: includes/class-wpslug-telemetry.php:206
+msgid "前往配置"
+msgstr "前往配置"
+
+#: includes/class-wpslug-suite-integration.php:498
+msgid "文章、分类与媒体别名转换已接入文派心思，复用站点模型路由与额度。"
+msgstr "文章、分类与媒体别名转换已接入文派心思，复用站点模型路由与额度。"
+
+#: includes/class-wpslug-suite-integration.php:499
+msgid "已安装文派素格，开启语义拼音或 AI 翻译后即可复用文派心思模型路由。"
+msgstr "已安装文派素格，开启语义拼音或 AI 翻译后即可复用文派心思模型路由。"
+
+#: includes/class-wpslug-suite-integration.php:502 wpslug.php:197
+msgid "AI 别名转换"
+msgstr "AI 别名转换"
+
+#: includes/class-wpslug-suite-integration.php:508 templates/admin/help.php:36
+#: templates/admin/page.php:168
+msgid "已联动"
+msgstr "已联动"
+
+#: includes/class-wpslug-suite-integration.php:508
+msgid "未开启 AI"
+msgstr "未开启 AI"
+
+#: includes/class-wpslug-telemetry.php:296
+msgid "您没有足够权限修改此设置。"
+msgstr "您没有足够权限修改此设置。"
+
+#: includes/class-wpslug-validator.php:211
+#: includes/settings/trait-wpslug-settings-diagnostics.php:267
+msgid "Google API key is required for Google Translate service."
+msgstr "谷歌翻译服务需要谷歌 API 密钥。"
+
+#: includes/class-wpslug-validator.php:215
+#: includes/settings/trait-wpslug-settings-diagnostics.php:277
+msgid "Baidu App ID and Secret Key are required for Baidu Translate service."
+msgstr "百度翻译服务需要百度应用 ID 和密钥。"
+
+#: includes/class-wpslug-validator.php:225
+msgid "WPMind plugin is not installed."
+msgstr "WPMind 插件未安装。"
+
+#: includes/class-wpslug-validator.php:227
+msgid "WPMind is not configured. Please configure it in WPMind settings."
+msgstr "WPMind 未配置。请在 WPMind 设置中进行配置。"
+
+#: includes/class-wpslug-validator.php:247
+#: includes/settings/trait-wpslug-settings-diagnostics.php:286
+msgid "PHP 7.4 or higher is required."
+msgstr "需要 PHP 7.4 或更高版本。"
+
+#: includes/class-wpslug-validator.php:251
+#: includes/settings/trait-wpslug-settings-diagnostics.php:289
+msgid "WordPress 6.0 or higher is required."
+msgstr "需要 WordPress 6.0 或更高版本。"
+
+#: includes/class-wpslug-validator.php:255
+#: includes/settings/trait-wpslug-settings-diagnostics.php:295
+msgid "PHP mbstring extension is required."
+msgstr "需要 PHP mbstring 扩展。"
+
+#: includes/class-wpslug-validator.php:259
+#: includes/settings/trait-wpslug-settings-diagnostics.php:298
+msgid "PHP JSON extension is required."
+msgstr "需要 PHP JSON 扩展。"
+
+#: includes/core/trait-wpslug-core-post-hooks.php:250
+msgid "Auto Draft"
+msgstr "自动草稿"
+
+#: includes/core/trait-wpslug-core-term-media-columns.php:172
 msgid "N/A"
 msgstr "不适用"
 
-#: includes/class-wpslug-core.php:459
+#: includes/core/trait-wpslug-core-term-media-columns.php:187
 msgid "Error"
 msgstr "错误"
 
-#: includes/class-wpslug-settings.php:150
-msgid "On"
+#: includes/Demo/DemoCatalog.php:137
+msgid "演示故障态：多语言翻译服务未配置，已自动回退为本地拼音转换（无外部请求模拟）。"
+msgstr "演示故障态：多语言翻译服务未配置，已自动回退为本地拼音转换（无外部请求模拟）。"
+
+#: includes/Demo/DemoCatalog.php:190
+msgid "示例主站"
+msgstr "示例主站"
+
+#: includes/Demo/DemoCatalog.php:194
+msgid "示例子站"
+msgstr "示例子站"
+
+#: includes/Demo/DemoFixtures.php:57
+msgid "检测到 production 生产环境，已拒绝执行演示数据写入。如确需继续请显式传入 --allow-prod。"
+msgstr "检测到 production 生产环境，已拒绝执行演示数据写入。如确需继续请显式传入 --allow-prod。"
+
+#. translators: %s: Comma-separated list of valid states.
+#: includes/Demo/DemoFixtures.php:80
+#, php-format
+msgid "不支持的演示状态，可选值：%s。"
+msgstr "不支持的演示状态，可选值：%s。"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:18
+#: includes/settings/trait-wpslug-settings-catalog.php:242
+#: templates/admin/help.php:107 templates/admin/help.php:129
+msgid "Local pinyin"
+msgstr "本地拼音"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:29
+#: includes/settings/trait-wpslug-settings-catalog.php:253
+#: templates/admin/help.php:141
+msgid "Semantic pinyin"
+msgstr "语义拼音"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:34
+msgid "Semantic pinyin (requires WenPai XinSi)"
+msgstr "语义拼音（需要文派心思）"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:40
+#: includes/settings/trait-wpslug-settings-catalog.php:241
+#: templates/admin/help.php:108 templates/admin/help.php:133
+msgid "Multi-language translation"
+msgstr "多语言翻译"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:41
+#: templates/admin/help.php:109 templates/admin/help.php:137
+msgid "Foreign Language Transliteration"
+msgstr "外文转写"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:52
+msgid "Basic Character Mapping"
+msgstr "基础字符映射"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:56
+msgid "iconv Transliteration"
+msgstr "iconv 转写"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:60
+msgid "PHP Intl Extension"
+msgstr "PHP Intl 扩展"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:69
+msgid "None"
+msgstr "无"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:70
+msgid "Google Translate"
+msgstr "谷歌翻译"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:71
+msgid "Baidu Translate"
+msgstr "百度翻译"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:85
+msgid "XinSi AI (Recommended)"
+msgstr "心思 AI（推荐）"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:93
+msgid "WenPai XinSi (WPMind) (Not Configured)"
+msgstr "文派心思（未配置）"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:158
+msgid "Auto Detect"
+msgstr "自动检测"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:159
+msgid "Chinese (Simplified)"
+msgstr "中文（简体）"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:160
+msgid "Chinese (Traditional)"
+msgstr "中文（繁体）"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:161
+msgid "English"
+msgstr "英语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:162
+msgid "Spanish"
+msgstr "西班牙语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:163
+msgid "French"
+msgstr "法语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:164
+msgid "German"
+msgstr "德语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:165
+msgid "Japanese"
+msgstr "日语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:166
+msgid "Korean"
+msgstr "韩语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:167
+msgid "Russian"
+msgstr "俄语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:168
+msgid "Arabic"
+msgstr "阿拉伯语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:169
+msgid "Italian"
+msgstr "意大利语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:170
+msgid "Portuguese"
+msgstr "葡萄牙语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:171
+msgid "Dutch"
+msgstr "荷兰语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:172
+msgid "Polish"
+msgstr "波兰语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:173
+msgid "Turkish"
+msgstr "土耳其语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:174
+msgid "Swedish"
+msgstr "瑞典语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:175
+msgid "Danish"
+msgstr "丹麦语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:176
+msgid "Norwegian"
+msgstr "挪威语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:177
+msgid "Finnish"
+msgstr "芬兰语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:178
+msgid "Czech"
+msgstr "捷克语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:179
+msgid "Hungarian"
+msgstr "匈牙利语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:180
+msgid "Romanian"
+msgstr "罗马尼亚语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:181
+msgid "Bulgarian"
+msgstr "保加利亚语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:182
+msgid "Croatian"
+msgstr "克罗地亚语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:183
+msgid "Slovak"
+msgstr "斯洛伐克语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:184
+msgid "Slovenian"
+msgstr "斯洛文尼亚语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:185
+msgid "Estonian"
+msgstr "爱沙尼亚语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:186
+msgid "Latvian"
+msgstr "拉脱维亚语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:187
+msgid "Lithuanian"
+msgstr "立陶宛语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:188
+msgid "Maltese"
+msgstr "马耳他语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:189
+msgid "Greek"
+msgstr "希腊语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:190
+msgid "Welsh"
+msgstr "威尔士语"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:240
+msgid "Use global conversion mode"
+msgstr "跟随全局转换模式"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:362
+msgid "Invalid import data format."
+msgstr "无效的导入数据格式。"
+
+#: includes/settings/trait-wpslug-settings-catalog.php:387
+msgid "Failed to update options."
+msgstr "更新选项失败。"
+
+#: includes/settings/trait-wpslug-settings-diagnostics.php:143
+msgid "Normal Conversion (same as content)"
+msgstr "普通转换（与内容相同）"
+
+#: includes/settings/trait-wpslug-settings-diagnostics.php:144
+msgid "MD5 Hash (generates unique hash)"
+msgstr "MD5 哈希（生成唯一哈希）"
+
+#: includes/settings/trait-wpslug-settings-diagnostics.php:145
+msgid "No Conversion (keep original)"
+msgstr "不转换（保持原样）"
+
+#: includes/settings/trait-wpslug-settings-schema.php:47
+msgid "Not available with first-letter pinyin. Switch to full pinyin to turn it on."
+msgstr "首字母格式下不能用，改成完整拼音后可开启。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:53
+msgid "SEO optimization is off. Turn it on to use this."
+msgstr "SEO 优化未开启，开启后可用。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:54
+msgid "Stop word removal is off. Turn it on to use this."
+msgstr "删除停用词未开启，开启后可用。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:60
+msgid "Automatic file name conversion is disabled. Turn off the switch above to use this."
+msgstr "已禁用自动文件名转换，关掉上面的开关后可用。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:67
+msgid "Test Connection"
+msgstr "测试连接"
+
+#: includes/settings/trait-wpslug-settings-schema.php:70
+msgid "Testing"
+msgstr "正在测试"
+
+#: includes/settings/trait-wpslug-settings-schema.php:89
+#: templates/admin/help.php:98 templates/admin/help.php:156
+#: templates/admin/page.php:255
+msgid "Enable Plugin"
+msgstr "启用插件"
+
+#: includes/settings/trait-wpslug-settings-schema.php:90
+#: templates/admin/page.php:257
+msgid "Enable automatic slug conversion for your content"
+msgstr "为您的内容启用自动别名转换"
+
+#: includes/settings/trait-wpslug-settings-schema.php:94
+msgid "Conversion Mode"
+msgstr "转换模式"
+
+#: includes/settings/trait-wpslug-settings-schema.php:95
+msgid "Choose local pinyin, semantic pinyin (XinSi AI), multi-language translation, or transliteration."
+msgstr "可选本地拼音、语义拼音（心思 AI）、多语言翻译或转写。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:100
+msgid "Auto Convert"
+msgstr "自动转换"
+
+#: includes/settings/trait-wpslug-settings-schema.php:101
+msgid "Automatically convert slugs when saving posts and terms"
+msgstr "保存文章和分类项时自动转换别名"
+
+#: includes/settings/trait-wpslug-settings-schema.php:105
+msgid "Convert on Publish Only"
+msgstr "仅发布时转换"
+
+#: includes/settings/trait-wpslug-settings-schema.php:106
+msgid "Only convert post slugs when status is publish or future (skips draft autosaves)"
+msgstr "仅在状态为「已发布」或「定时」时转换文章别名（跳过草稿自动保存）"
+
+#: includes/settings/trait-wpslug-settings-schema.php:110
+msgid "Force Lowercase"
+msgstr "强制小写"
+
+#: includes/settings/trait-wpslug-settings-schema.php:111
+msgid "Convert all slugs to lowercase for consistency"
+msgstr "将所有别名转换为小写以保持一致性"
+
+#: includes/settings/trait-wpslug-settings-schema.php:114
+msgid "Preserve English letters in mixed content"
+msgstr "在混合内容中保留英文字母"
+
+#: includes/settings/trait-wpslug-settings-schema.php:115
+msgid "Preserve numbers in slugs"
+msgstr "在别名中保留数字"
+
+#: includes/settings/trait-wpslug-settings-schema.php:116
+msgid "Pinyin Format"
+msgstr "拼音格式"
+
+#: includes/settings/trait-wpslug-settings-schema.php:116
+msgid "Choose between full pinyin or first letters only. First letter mode creates very concise URLs and automatically disables SEO optimization."
+msgstr "选择完整拼音或仅首字母。首字母模式创建非常简洁的 URL 并自动禁用 SEO 优化。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:116
+msgid "Full Pinyin (ni-hao)"
+msgstr "完整拼音（ni-hao）"
+
+#: includes/settings/trait-wpslug-settings-schema.php:116
+msgid "First Letter Only (n-h)"
+msgstr "仅首字母（n-h）"
+
+#: includes/settings/trait-wpslug-settings-schema.php:117
+msgid "Word Separator"
+msgstr "单词分隔符"
+
+#: includes/settings/trait-wpslug-settings-schema.php:117
+msgid "Choose the separator between pinyin words."
+msgstr "选择拼音单词之间的分隔符。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:117
+msgid "Hyphen (-)"
+msgstr "连字符（-）"
+
+#: includes/settings/trait-wpslug-settings-schema.php:117
+msgid "Underscore (_)"
+msgstr "下划线（_）"
+
+#: includes/settings/trait-wpslug-settings-schema.php:117
+msgid "No Separator"
+msgstr "无分隔符"
+
+#: includes/settings/trait-wpslug-settings-schema.php:118
+msgid "Transliteration Method"
+msgstr "转写方法"
+
+#: includes/settings/trait-wpslug-settings-schema.php:118
+msgid "Choose the transliteration method. iconv and Intl provide better accuracy if available."
+msgstr "选择转写方法。如果可用，iconv 和 Intl 提供更好的准确性。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:119
+msgid "Translation Service"
+msgstr "翻译服务"
+
+#: includes/settings/trait-wpslug-settings-schema.php:119
+msgid "Choose translation service. Useful for non-English content to generate English slugs."
+msgstr "选择翻译服务。对于非英文内容生成英文别名很有用。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:120
+msgid "Source Language"
+msgstr "源语言"
+
+#: includes/settings/trait-wpslug-settings-schema.php:120
+msgid "Source language for translation. Auto-detect is recommended."
+msgstr "翻译的源语言。推荐自动检测。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:121
+msgid "Target Language"
+msgstr "目标语言"
+
+#: includes/settings/trait-wpslug-settings-schema.php:121
+msgid "Target language for translation. English is recommended for SEO."
+msgstr "翻译的目标语言。推荐英文以获得更好的 SEO 效果。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:124
+msgid "API Key"
+msgstr "API 密钥"
+
+#: includes/settings/trait-wpslug-settings-schema.php:125
+msgid "Enter your Google Translate API key."
+msgstr "输入您的谷歌翻译 API 密钥。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:130
+msgid "App ID"
+msgstr "应用 ID"
+
+#: includes/settings/trait-wpslug-settings-schema.php:131
+msgid "Enter your Baidu Translate App ID."
+msgstr "输入您的百度翻译应用 ID。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:136
+msgid "Secret Key"
+msgstr "密钥"
+
+#: includes/settings/trait-wpslug-settings-schema.php:137
+msgid "Enter your Baidu Translate Secret Key."
+msgstr "输入您的百度翻译密钥。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:142
+msgid "套件白标与站点诊断联动"
+msgstr "套件白标与站点诊断联动"
+
+#: includes/settings/trait-wpslug-settings-schema.php:143
+msgid "启用文派叶子后自动继承全套白标展示并接入统一文派菜单与站点诊断；本地拼音与外语音译始终免费可用。"
+msgstr "启用文派叶子后自动继承全套白标展示并接入统一文派菜单与站点诊断；本地拼音与外语音译始终免费可用。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:146
+msgid "启用文派叶子后解锁全套白标与统一站点诊断协同；本地拼音与音译核心功能保持免费。"
+msgstr "启用文派叶子后解锁全套白标与统一站点诊断协同；本地拼音与音译核心功能保持免费。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:147
+msgid "了解文派叶子"
+msgstr "了解文派叶子"
+
+#: includes/settings/trait-wpslug-settings-schema.php:148
+#: includes/settings/trait-wpslug-settings-schema.php:158
+msgid "前往管理"
+msgstr "前往管理"
+
+#: includes/settings/trait-wpslug-settings-schema.php:152
+#: templates/admin/wpmind-semantic-route-disabled.php:16
+msgid "AI 语义拼音与多语言智能路由"
+msgstr "AI 语义拼音与多语言智能路由"
+
+#: includes/settings/trait-wpslug-settings-schema.php:153
+msgid "启用文派心思后可直接复用全站多模型路由执行语义拼音与多语言翻译，无需重复填写第三方翻译密钥。"
+msgstr "启用文派心思后可直接复用全站多模型路由执行语义拼音与多语言翻译，无需重复填写第三方翻译密钥。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:156
+msgid "启用文派心思（WPMind）后解锁 AI 语义拼音与多语言智能别名路由；本地拼音与自备翻译密钥保持免费。"
+msgstr "启用文派心思（WPMind）后解锁 AI 语义拼音与多语言智能别名路由；本地拼音与自备翻译密钥保持免费。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:157
+msgid "了解文派心思（WPMind）"
+msgstr "了解文派心思（WPMind）"
+
+#: includes/settings/trait-wpslug-settings-schema.php:163
+msgid "Post Types"
+msgstr "文章类型"
+
+#: includes/settings/trait-wpslug-settings-schema.php:164
+msgid "Select post types to apply slug conversion. If none are selected, every post type is converted."
+msgstr "选择要应用别名转换的文章类型。都不勾时，所有文章类型都会转换。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:169
+msgid "Default strategy per post type"
+msgstr "按文章类型的默认策略"
+
+#: includes/settings/trait-wpslug-settings-schema.php:170
+msgid "Optional overrides per post type. Example: posts → multi-language translation; products → semantic pinyin (XinSi AI). Choose “use global” to follow the conversion mode above."
+msgstr "可按文章类型覆盖。例如：文章 → 多语言翻译；产品 → 语义拼音（心思 AI）。选「跟随全局」则使用上方的转换模式。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:172
+msgid "Post type"
+msgstr "文章类型"
+
+#: includes/settings/trait-wpslug-settings-schema.php:173
+msgid "Default feature"
+msgstr "默认能力"
+
+#: includes/settings/trait-wpslug-settings-schema.php:179
+msgid "Taxonomies"
+msgstr "分类法"
+
+#: includes/settings/trait-wpslug-settings-schema.php:180
+msgid "Select taxonomies to apply slug conversion. If none are selected, every taxonomy is converted."
+msgstr "选择要应用别名转换的分类法。都不勾时，所有分类法都会转换。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:183
+msgid "Disable automatic file name conversion for uploaded media"
+msgstr "禁用上传媒体的自动文件名转换"
+
+#: includes/settings/trait-wpslug-settings-schema.php:183
+msgid "When checked, media files will not be converted automatically."
+msgstr "选中时，媒体文件不会自动转换。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:184
+msgid "Media Conversion Mode"
+msgstr "媒体转换模式"
+
+#: includes/settings/trait-wpslug-settings-schema.php:184
+msgid "Choose how media file names should be processed. MD5 creates unique hashes for file names."
+msgstr "选择如何处理媒体文件名。MD5 为文件名创建唯一哈希。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:185
+msgid "Media File Prefix"
+msgstr "媒体文件前缀"
+
+#: includes/settings/trait-wpslug-settings-schema.php:185
+msgid "Optional prefix to add to all media file names (e.g., \"img-\", \"file-\")."
+msgstr "可选前缀添加到所有媒体文件名（例如：\"img-\"、\"file-\"）。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:186
+msgid "Always preserve the original file extension"
+msgstr "始终保留原始文件扩展名"
+
+#: includes/settings/trait-wpslug-settings-schema.php:186
+msgid "Ensures file extensions are kept even when using MD5 conversion."
+msgstr "确保即使使用 MD5 转换也保留文件扩展名。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:187
+msgid "Show slug column in post and page lists for easy reference"
+msgstr "在文章和页面列表中显示别名列以便于参考"
+
+#: includes/settings/trait-wpslug-settings-schema.php:188
+msgid "Show the slug preview panel in the block editor sidebar"
+msgstr "在区块编辑器侧栏显示别名预览面板"
+
+#: includes/settings/trait-wpslug-settings-schema.php:188
+msgid "Adds the AI and semantic pinyin preview buttons to the block editor sidebar. When off, the panel and its script are not loaded."
+msgstr "在区块编辑器侧栏加入「用 AI 生成」和「用语义拼音」预览按钮。关闭时不显示面板，也不加载相关脚本。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:189
+msgid "Enable SEO-friendly slug optimization"
+msgstr "启用 SEO 友好的别名优化"
+
+#: includes/settings/trait-wpslug-settings-schema.php:189
+msgid "Apply SEO best practices to generated slugs."
+msgstr "将 SEO 最佳实践应用于生成的别名。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:190
+msgid "Intelligently handle punctuation marks"
+msgstr "智能处理标点符号"
+
+#: includes/settings/trait-wpslug-settings-schema.php:190
+msgid "Convert colons, semicolons, and other punctuation to hyphens or remove them."
+msgstr "将冒号、分号和其他标点符号转换为连字符或删除它们。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:191
+msgid "Optimize mixed language and number content"
+msgstr "优化混合语言和数字内容"
+
+#: includes/settings/trait-wpslug-settings-schema.php:191
+msgid "Better handling of content mixing languages with numbers and English text."
+msgstr "更好地处理语言与数字和英文文本混合的内容。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:192
+msgid "Remove common stop words from slugs"
+msgstr "从别名中删除常见的停用词"
+
+#: includes/settings/trait-wpslug-settings-schema.php:192
+msgid "Remove words like \"the\", \"a\", \"an\", \"and\", etc. to create cleaner slugs."
+msgstr "删除像\"the\"、\"a\"、\"an\"、\"and\"等词语以创建更清洁的别名。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:193
+msgid "Maximum Words"
+msgstr "最大单词数"
+
+#: includes/settings/trait-wpslug-settings-schema.php:193
+msgid "Maximum number of words to keep in slug for SEO optimization."
+msgstr "为 SEO 优化在别名中保留的最大单词数。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:194
+msgid "Stop Words List"
+msgstr "停用词列表"
+
+#: includes/settings/trait-wpslug-settings-schema.php:194
+msgid "Comma-separated list of stop words to remove from slugs."
+msgstr "从别名中删除的停用词的逗号分隔列表。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:239
+msgid "WenPai XinSi"
+msgstr "文派心思"
+
+#: includes/settings/trait-wpslug-settings-schema.php:260
+msgid "Pinyin"
+msgstr "拼音"
+
+#: includes/settings/trait-wpslug-settings-schema.php:262
+msgid "Configure Chinese characters to Pinyin romanization."
+msgstr "配置中文字符转换到拼音。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:265
+msgid "Transliteration"
+msgstr "转写"
+
+#: includes/settings/trait-wpslug-settings-schema.php:267
+msgid "Convert foreign scripts (Cyrillic, Arabic, Greek) to Latin alphabet."
+msgstr "将外文字符（西里尔、阿拉伯、希腊）转换为拉丁字母。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:270
+msgid "Translation"
+msgstr "翻译"
+
+#: includes/settings/trait-wpslug-settings-schema.php:272
+msgid "Use online translation services to convert text to English slugs."
+msgstr "使用在线翻译服务将文本转换为英文别名。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:275
+msgid "SEO Optimization"
+msgstr "SEO 优化"
+
+#: includes/settings/trait-wpslug-settings-schema.php:277
+msgid "Optimize slugs for better search engine performance and user experience."
+msgstr "优化别名以获得更好的搜索引擎性能和用户体验。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:280
+msgid "Media Files"
+msgstr "媒体文件"
+
+#: includes/settings/trait-wpslug-settings-schema.php:282
+msgid "Configure how media file names are handled during upload."
+msgstr "配置上传期间如何处理媒体文件名。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:285
+msgid "Content Types"
+msgstr "内容类型"
+
+#: includes/settings/trait-wpslug-settings-schema.php:287
+msgid "哪些文章类型和分类法参与转换。"
+msgstr "哪些文章类型和分类法参与转换。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:367
+msgid "Active"
+msgstr "已启用"
+
+#: includes/settings/trait-wpslug-settings-schema.php:370
+msgid "Top up and manage keys in WenPai XinSi. This page does not sell credits."
+msgstr "充值和密钥请到文派心思。本页不售卖额度。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:374
+msgid "XinSi settings"
+msgstr "打开心思设置"
+
+#: includes/settings/trait-wpslug-settings-schema.php:384
+#: templates/admin/page.php:270
+msgid "已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。"
+msgstr "已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:398
+msgid "Not active"
+msgstr "未启用"
+
+#: includes/settings/trait-wpslug-settings-schema.php:400
+msgid "WenPai XinSi is off. Local pinyin still works."
+msgstr "文派心思未启用，仍可用本地拼音。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:406
+msgid "Learn more"
+msgstr "了解更多"
+
+#: includes/settings/trait-wpslug-settings-schema.php:422
+msgid "本插件按字转拼音。"
+msgstr "本插件按字转拼音。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:423
+msgid "文派心思生成拼音；连不上就用本插件拼音。"
+msgstr "文派心思生成拼音；连不上就用本插件拼音。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:424
+msgid "先译成英文，再做成别名。"
+msgstr "先译成英文，再做成别名。"
+
+#: includes/settings/trait-wpslug-settings-schema.php:425
+msgid "外文字母改成拉丁字母。"
+msgstr "外文字母改成拉丁字母。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:68
+#: templates/admin/page.php:155
+#: templates/admin/wpmind-semantic-route-disabled.php:26
+msgid "已开启"
 msgstr "已开启"
 
-#: includes/class-wpslug-settings.php:151
-msgid "Off"
+#: includes/settings/trait-wpslug-settings-validation.php:69
+#: templates/admin/page.php:155
+#: templates/admin/wpmind-semantic-route-disabled.php:27
+msgid "未开启"
 msgstr "未开启"
 
-#: includes/class-wpslug-settings.php:152
+#: includes/settings/trait-wpslug-settings-validation.php:70
 msgid "A value is saved and is not shown for security. Leave empty to keep it."
 msgstr "已保存一个值，出于安全不会显示。留空表示不修改。"
 
-#: includes/class-wpslug-settings.php:153
+#: includes/settings/trait-wpslug-settings-validation.php:71
 msgid "Not filled in yet."
 msgstr "还没有填写。"
 
-#: includes/class-wpslug-settings.php:154
+#: includes/settings/trait-wpslug-settings-validation.php:72
 msgid "Clear the saved value"
 msgstr "清除已保存的值"
 
-#: includes/class-wpslug-settings.php:155 templates/admin/page.php:19
+#: includes/settings/trait-wpslug-settings-validation.php:73
+#: templates/admin/page.php:41
 msgid "Settings saved."
 msgstr "设置已保存。"
 
 #. translators: %d: number of settings that were not saved.
-#: includes/class-wpslug-settings.php:157
+#: includes/settings/trait-wpslug-settings-validation.php:75
 #, php-format
 msgid "Could not save %d settings. Please follow the hint under each field."
 msgstr "暂时无法保存 %d 项设置，请按字段下的提示修改。"
 
-#: includes/class-wpslug-settings.php:158
+#: includes/settings/trait-wpslug-settings-validation.php:76
 msgid "This value is not valid. The previous setting was kept."
 msgstr "这一项的值无效，已保留原来的设置。"
 
-#: includes/class-wpslug-settings.php:159
+#: includes/settings/trait-wpslug-settings-validation.php:77
 msgid "Saving…"
 msgstr "正在保存…"
 
-#: includes/class-wpslug-settings.php:160
+#: includes/settings/trait-wpslug-settings-validation.php:78
 msgid "The other settings were saved."
 msgstr "其余设置已保存。"
 
 #. translators: %d: total number of fields with errors.
-#: includes/class-wpslug-settings.php:162
+#: includes/settings/trait-wpslug-settings-validation.php:80
 #, php-format
 msgid "and %d more"
 msgstr "等 %d 项"
 
-#: includes/class-wpslug-settings.php:163
+#: includes/settings/trait-wpslug-settings-validation.php:81
 msgid "Follow the global setting"
 msgstr "跟随全局设置"
 
 #. translators: %s: what would be listed, e.g. post types.
-#: includes/class-wpslug-settings.php:165
+#: includes/settings/trait-wpslug-settings-validation.php:83
 #, php-format
 msgid "No %s to choose from yet."
 msgstr "还没有可选的%s。"
 
 #. translators: 1: hidden tab label, 2: first tab label.
-#: includes/class-wpslug-settings.php:167
+#: includes/settings/trait-wpslug-settings-validation.php:85
 #, php-format
-msgid ""
-"The current mode does not use the %1$s settings, so you are back on %2$s."
+msgid "The current mode does not use the %1$s settings, so you are back on %2$s."
 msgstr "当前模式不需要%1$s的设置，已切回%2$s。"
 
-#: includes/class-wpslug-settings.php:168
+#: includes/settings/trait-wpslug-settings-validation.php:86
 msgid "Working"
 msgstr "正在处理"
 
-#: includes/class-wpslug-settings.php:169
+#: includes/settings/trait-wpslug-settings-validation.php:87
 msgid "Done."
 msgstr "已完成。"
 
-#: includes/class-wpslug-settings.php:170
+#: includes/settings/trait-wpslug-settings-validation.php:88
 msgid "Could not finish the action. Please try again later."
 msgstr "暂时无法完成操作，请稍后再试。"
 
-#: includes/class-wpslug-settings.php:171
-msgid ""
-"Could not save because the page has expired. Please reload it and try again."
+#: includes/settings/trait-wpslug-settings-validation.php:89
+msgid "Could not save because the page has expired. Please reload it and try again."
 msgstr "暂时无法保存，页面已过期，请刷新后再试。"
 
-#: includes/class-wpslug-settings.php:172
+#: includes/settings/trait-wpslug-settings-validation.php:90
 msgid "Could not finish the action. Please reload the page and try again."
 msgstr "暂时无法完成操作，请刷新页面后再试。"
 
-#: includes/class-wpslug-settings.php:173 templates/admin/page.php:50
-#: templates/admin/page.php:413
-msgid "(opens in a new tab)"
-msgstr "（在新标签页打开）"
-
-#: includes/class-wpslug-settings.php:174
+#: includes/settings/trait-wpslug-settings-validation.php:92
 msgid "Could not save the key. Please enter a single-line value."
 msgstr "暂时无法保存密钥，请填写单行的值。"
 
-#: includes/class-wpslug-settings.php:337
-#: includes/class-wpslug-settings.php:547 templates/admin/page.php:287
-#: templates/admin/page.php:333
-msgid "Local pinyin"
-msgstr "本地拼音"
-
-#: includes/class-wpslug-settings.php:341
-#: includes/class-wpslug-settings.php:554 templates/admin/page.php:339
-msgid "Semantic pinyin"
-msgstr "语义拼音"
-
-#: includes/class-wpslug-settings.php:346
-msgid "Semantic pinyin (requires WenPai XinSi)"
-msgstr "语义拼音（需要文派心思）"
-
-#: includes/class-wpslug-settings.php:352
-#: includes/class-wpslug-settings.php:546 templates/admin/page.php:288
-#: templates/admin/page.php:335
-msgid "Multi-language translation"
-msgstr "多语言翻译"
-
-#: includes/class-wpslug-settings.php:353 templates/admin/page.php:289
-#: templates/admin/page.php:337
-msgid "Foreign Language Transliteration"
-msgstr "外文转写"
-
-#: includes/class-wpslug-settings.php:364
-msgid "Basic Character Mapping"
-msgstr "基础字符映射"
-
-#: includes/class-wpslug-settings.php:368
-msgid "iconv Transliteration"
-msgstr "iconv 转写"
-
-#: includes/class-wpslug-settings.php:372
-msgid "PHP Intl Extension"
-msgstr "PHP Intl 扩展"
-
-#: includes/class-wpslug-settings.php:381
-msgid "None"
-msgstr "无"
-
-#: includes/class-wpslug-settings.php:382
-msgid "Google Translate"
-msgstr "谷歌翻译"
-
-#: includes/class-wpslug-settings.php:383
-msgid "Baidu Translate"
-msgstr "百度翻译"
-
-#: includes/class-wpslug-settings.php:390
-msgid "XinSi AI (Recommended)"
-msgstr "心思 AI（推荐）"
-
-#: includes/class-wpslug-settings.php:398
-msgid "WenPai XinSi (WPMind) (Not Configured)"
-msgstr "文派心思（未配置）"
-
-#: includes/class-wpslug-settings.php:463
-msgid "Auto Detect"
-msgstr "自动检测"
-
-#: includes/class-wpslug-settings.php:464
-msgid "Chinese (Simplified)"
-msgstr "中文（简体）"
-
-#: includes/class-wpslug-settings.php:465
-msgid "Chinese (Traditional)"
-msgstr "中文（繁体）"
-
-#: includes/class-wpslug-settings.php:466
-msgid "English"
-msgstr "英语"
-
-#: includes/class-wpslug-settings.php:467
-msgid "Spanish"
-msgstr "西班牙语"
-
-#: includes/class-wpslug-settings.php:468
-msgid "French"
-msgstr "法语"
-
-#: includes/class-wpslug-settings.php:469
-msgid "German"
-msgstr "德语"
-
-#: includes/class-wpslug-settings.php:470
-msgid "Japanese"
-msgstr "日语"
-
-#: includes/class-wpslug-settings.php:471
-msgid "Korean"
-msgstr "韩语"
-
-#: includes/class-wpslug-settings.php:472
-msgid "Russian"
-msgstr "俄语"
-
-#: includes/class-wpslug-settings.php:473
-msgid "Arabic"
-msgstr "阿拉伯语"
-
-#: includes/class-wpslug-settings.php:474
-msgid "Italian"
-msgstr "意大利语"
-
-#: includes/class-wpslug-settings.php:475
-msgid "Portuguese"
-msgstr "葡萄牙语"
-
-#: includes/class-wpslug-settings.php:476
-msgid "Dutch"
-msgstr "荷兰语"
-
-#: includes/class-wpslug-settings.php:477
-msgid "Polish"
-msgstr "波兰语"
-
-#: includes/class-wpslug-settings.php:478
-msgid "Turkish"
-msgstr "土耳其语"
-
-#: includes/class-wpslug-settings.php:479
-msgid "Swedish"
-msgstr "瑞典语"
-
-#: includes/class-wpslug-settings.php:480
-msgid "Danish"
-msgstr "丹麦语"
-
-#: includes/class-wpslug-settings.php:481
-msgid "Norwegian"
-msgstr "挪威语"
-
-#: includes/class-wpslug-settings.php:482
-msgid "Finnish"
-msgstr "芬兰语"
-
-#: includes/class-wpslug-settings.php:483
-msgid "Czech"
-msgstr "捷克语"
-
-#: includes/class-wpslug-settings.php:484
-msgid "Hungarian"
-msgstr "匈牙利语"
-
-#: includes/class-wpslug-settings.php:485
-msgid "Romanian"
-msgstr "罗马尼亚语"
-
-#: includes/class-wpslug-settings.php:486
-msgid "Bulgarian"
-msgstr "保加利亚语"
-
-#: includes/class-wpslug-settings.php:487
-msgid "Croatian"
-msgstr "克罗地亚语"
-
-#: includes/class-wpslug-settings.php:488
-msgid "Slovak"
-msgstr "斯洛伐克语"
-
-#: includes/class-wpslug-settings.php:489
-msgid "Slovenian"
-msgstr "斯洛文尼亚语"
-
-#: includes/class-wpslug-settings.php:490
-msgid "Estonian"
-msgstr "爱沙尼亚语"
-
-#: includes/class-wpslug-settings.php:491
-msgid "Latvian"
-msgstr "拉脱维亚语"
-
-#: includes/class-wpslug-settings.php:492
-msgid "Lithuanian"
-msgstr "立陶宛语"
-
-#: includes/class-wpslug-settings.php:493
-msgid "Maltese"
-msgstr "马耳他语"
-
-#: includes/class-wpslug-settings.php:494
-msgid "Greek"
-msgstr "希腊语"
-
-#: includes/class-wpslug-settings.php:495
-msgid "Welsh"
-msgstr "威尔士语"
-
-#: includes/class-wpslug-settings.php:545
-msgid "Use global conversion mode"
-msgstr "跟随全局转换模式"
-
-#: includes/class-wpslug-settings.php:663
-msgid "Invalid import data format."
-msgstr "无效的导入数据格式。"
-
-#: includes/class-wpslug-settings.php:688
-msgid "Failed to update options."
-msgstr "更新选项失败。"
-
-#: includes/class-wpslug-settings.php:733
-msgid ""
-"Not available with first-letter pinyin. Switch to full pinyin to turn it on."
-msgstr "首字母格式下不能用，改成完整拼音后可开启。"
-
-#: includes/class-wpslug-settings.php:739
-msgid "SEO optimization is off. Turn it on to use this."
-msgstr "SEO 优化未开启，开启后可用。"
-
-#: includes/class-wpslug-settings.php:740
-msgid "Stop word removal is off. Turn it on to use this."
-msgstr "删除停用词未开启，开启后可用。"
-
-#: includes/class-wpslug-settings.php:746
-msgid ""
-"Automatic file name conversion is disabled. Turn off the switch above to use "
-"this."
-msgstr "已禁用自动文件名转换，关掉上面的开关后可用。"
-
-#: includes/class-wpslug-settings.php:753
-msgid "Test Connection"
-msgstr "测试连接"
-
-#: includes/class-wpslug-settings.php:756
-msgid "Testing"
-msgstr "正在测试"
-
-#: includes/class-wpslug-settings.php:775 templates/admin/page.php:155
-#: templates/admin/page.php:275 templates/admin/page.php:358
-msgid "Enable Plugin"
-msgstr "启用插件"
-
-#: includes/class-wpslug-settings.php:776 templates/admin/page.php:156
-msgid "Enable automatic slug conversion for your content"
-msgstr "为您的内容启用自动别名转换"
-
-#: includes/class-wpslug-settings.php:780
-msgid "Conversion Mode"
-msgstr "转换模式"
-
-#: includes/class-wpslug-settings.php:781
-msgid ""
-"Choose local pinyin, semantic pinyin (XinSi AI), multi-language translation, "
-"or transliteration."
-msgstr "可选本地拼音、语义拼音（心思 AI）、多语言翻译或转写。"
-
-#: includes/class-wpslug-settings.php:786
-msgid "Auto Convert"
-msgstr "自动转换"
-
-#: includes/class-wpslug-settings.php:787
-msgid "Automatically convert slugs when saving posts and terms"
-msgstr "保存文章和分类项时自动转换别名"
-
-#: includes/class-wpslug-settings.php:791
-msgid "Convert on Publish Only"
-msgstr "仅发布时转换"
-
-#: includes/class-wpslug-settings.php:792
-msgid ""
-"Only convert post slugs when status is publish or future (skips draft "
-"autosaves)"
-msgstr "仅在状态为「已发布」或「定时」时转换文章别名（跳过草稿自动保存）"
-
-#: includes/class-wpslug-settings.php:796
-msgid "Force Lowercase"
-msgstr "强制小写"
-
-#: includes/class-wpslug-settings.php:797
-msgid "Convert all slugs to lowercase for consistency"
-msgstr "将所有别名转换为小写以保持一致性"
-
-#: includes/class-wpslug-settings.php:800
-msgid "Preserve English letters in mixed content"
-msgstr "在混合内容中保留英文字母"
-
-#: includes/class-wpslug-settings.php:801
-msgid "Preserve numbers in slugs"
-msgstr "在别名中保留数字"
-
-#: includes/class-wpslug-settings.php:802
-msgid "Pinyin Format"
-msgstr "拼音格式"
-
-#: includes/class-wpslug-settings.php:802
-msgid ""
-"Choose between full pinyin or first letters only. First letter mode creates "
-"very concise URLs and automatically disables SEO optimization."
-msgstr ""
-"选择完整拼音或仅首字母。首字母模式创建非常简洁的 URL 并自动禁用 SEO 优化。"
-
-#: includes/class-wpslug-settings.php:802
-msgid "Full Pinyin (ni-hao)"
-msgstr "完整拼音（ni-hao）"
-
-#: includes/class-wpslug-settings.php:802
-msgid "First Letter Only (n-h)"
-msgstr "仅首字母（n-h）"
-
-#: includes/class-wpslug-settings.php:803
-msgid "Word Separator"
-msgstr "单词分隔符"
-
-#: includes/class-wpslug-settings.php:803
-msgid "Choose the separator between pinyin words."
-msgstr "选择拼音单词之间的分隔符。"
-
-#: includes/class-wpslug-settings.php:803
-msgid "Hyphen (-)"
-msgstr "连字符（-）"
-
-#: includes/class-wpslug-settings.php:803
-msgid "Underscore (_)"
-msgstr "下划线（_）"
-
-#: includes/class-wpslug-settings.php:803
-msgid "No Separator"
-msgstr "无分隔符"
-
-#: includes/class-wpslug-settings.php:804
-msgid "Transliteration Method"
-msgstr "转写方法"
-
-#: includes/class-wpslug-settings.php:804
-msgid ""
-"Choose the transliteration method. iconv and Intl provide better accuracy if "
-"available."
-msgstr "选择转写方法。如果可用，iconv 和 Intl 提供更好的准确性。"
-
-#: includes/class-wpslug-settings.php:805
-msgid "Translation Service"
-msgstr "翻译服务"
-
-#: includes/class-wpslug-settings.php:805
-msgid ""
-"Choose translation service. Useful for non-English content to generate "
-"English slugs."
-msgstr "选择翻译服务。对于非英文内容生成英文别名很有用。"
-
-#: includes/class-wpslug-settings.php:806
-msgid "Source Language"
-msgstr "源语言"
-
-#: includes/class-wpslug-settings.php:806
-msgid "Source language for translation. Auto-detect is recommended."
-msgstr "翻译的源语言。推荐自动检测。"
-
-#: includes/class-wpslug-settings.php:807
-msgid "Target Language"
-msgstr "目标语言"
-
-#: includes/class-wpslug-settings.php:807
-msgid "Target language for translation. English is recommended for SEO."
-msgstr "翻译的目标语言。推荐英文以获得更好的 SEO 效果。"
-
-#: includes/class-wpslug-settings.php:810
-msgid "API Key"
-msgstr "API 密钥"
-
-#: includes/class-wpslug-settings.php:811
-msgid "Enter your Google Translate API key."
-msgstr "输入您的谷歌翻译 API 密钥。"
-
-#: includes/class-wpslug-settings.php:816
-msgid "App ID"
-msgstr "应用 ID"
-
-#: includes/class-wpslug-settings.php:817
-msgid "Enter your Baidu Translate App ID."
-msgstr "输入您的百度翻译应用 ID。"
-
-#: includes/class-wpslug-settings.php:822
-msgid "Secret Key"
-msgstr "密钥"
-
-#: includes/class-wpslug-settings.php:823
-msgid "Enter your Baidu Translate Secret Key."
-msgstr "输入您的百度翻译密钥。"
-
-#: includes/class-wpslug-settings.php:829
-msgid "Post Types"
-msgstr "文章类型"
-
-#: includes/class-wpslug-settings.php:830
-msgid ""
-"Select post types to apply slug conversion. If none are selected, every post "
-"type is converted."
-msgstr "选择要应用别名转换的文章类型。都不勾时，所有文章类型都会转换。"
-
-#: includes/class-wpslug-settings.php:835
-msgid "Default strategy per post type"
-msgstr "按文章类型的默认策略"
-
-#: includes/class-wpslug-settings.php:836
-msgid ""
-"Optional overrides per post type. Example: posts → multi-language "
-"translation; products → semantic pinyin (XinSi AI). Choose “use global” to "
-"follow the conversion mode above."
-msgstr ""
-"可按文章类型覆盖。例如：文章 → 多语言翻译；产品 → 语义拼音（心思 AI）。选「跟"
-"随全局」则使用上方的转换模式。"
-
-#: includes/class-wpslug-settings.php:838
-msgid "Post type"
-msgstr "文章类型"
-
-#: includes/class-wpslug-settings.php:839
-msgid "Default feature"
-msgstr "默认能力"
-
-#: includes/class-wpslug-settings.php:845
-msgid "Taxonomies"
-msgstr "分类法"
-
-#: includes/class-wpslug-settings.php:846
-msgid ""
-"Select taxonomies to apply slug conversion. If none are selected, every "
-"taxonomy is converted."
-msgstr "选择要应用别名转换的分类法。都不勾时，所有分类法都会转换。"
-
-#: includes/class-wpslug-settings.php:849
-msgid "Disable automatic file name conversion for uploaded media"
-msgstr "禁用上传媒体的自动文件名转换"
-
-#: includes/class-wpslug-settings.php:849
-msgid "When checked, media files will not be converted automatically."
-msgstr "选中时，媒体文件不会自动转换。"
-
-#: includes/class-wpslug-settings.php:850
-msgid "Media Conversion Mode"
-msgstr "媒体转换模式"
-
-#: includes/class-wpslug-settings.php:850
-msgid ""
-"Choose how media file names should be processed. MD5 creates unique hashes "
-"for file names."
-msgstr "选择如何处理媒体文件名。MD5 为文件名创建唯一哈希。"
-
-#: includes/class-wpslug-settings.php:851
-msgid "Media File Prefix"
-msgstr "媒体文件前缀"
-
-#: includes/class-wpslug-settings.php:851
-msgid ""
-"Optional prefix to add to all media file names (e.g., \"img-\", \"file-\")."
-msgstr "可选前缀添加到所有媒体文件名（例如：\"img-\"、\"file-\"）。"
-
-#: includes/class-wpslug-settings.php:852
-msgid "Always preserve the original file extension"
-msgstr "始终保留原始文件扩展名"
-
-#: includes/class-wpslug-settings.php:852
-msgid "Ensures file extensions are kept even when using MD5 conversion."
-msgstr "确保即使使用 MD5 转换也保留文件扩展名。"
-
-#: includes/class-wpslug-settings.php:853
-msgid "Show slug column in post and page lists for easy reference"
-msgstr "在文章和页面列表中显示别名列以便于参考"
-
-#: includes/class-wpslug-settings.php:854
-msgid "Show the slug preview panel in the block editor sidebar"
-msgstr "在区块编辑器侧栏显示别名预览面板"
-
-#: includes/class-wpslug-settings.php:854
-msgid ""
-"Adds the AI and semantic pinyin preview buttons to the block editor sidebar. "
-"When off, the panel and its script are not loaded."
-msgstr "在区块编辑器侧栏加入「用 AI 生成」和「用语义拼音」预览按钮。关闭时不显示面板，也不加载相关脚本。"
-
-#: includes/class-wpslug-settings.php:855
-msgid "Enable SEO-friendly slug optimization"
-msgstr "启用 SEO 友好的别名优化"
-
-#: includes/class-wpslug-settings.php:855
-msgid "Apply SEO best practices to generated slugs."
-msgstr "将 SEO 最佳实践应用于生成的别名。"
-
-#: includes/class-wpslug-settings.php:856
-msgid "Intelligently handle punctuation marks"
-msgstr "智能处理标点符号"
-
-#: includes/class-wpslug-settings.php:856
-msgid ""
-"Convert colons, semicolons, and other punctuation to hyphens or remove them."
-msgstr "将冒号、分号和其他标点符号转换为连字符或删除它们。"
-
-#: includes/class-wpslug-settings.php:857
-msgid "Optimize mixed language and number content"
-msgstr "优化混合语言和数字内容"
-
-#: includes/class-wpslug-settings.php:857
-msgid ""
-"Better handling of content mixing languages with numbers and English text."
-msgstr "更好地处理语言与数字和英文文本混合的内容。"
-
-#: includes/class-wpslug-settings.php:858
-msgid "Remove common stop words from slugs"
-msgstr "从别名中删除常见的停用词"
-
-#: includes/class-wpslug-settings.php:858
-msgid ""
-"Remove words like \"the\", \"a\", \"an\", \"and\", etc. to create cleaner "
-"slugs."
-msgstr "删除像\"the\"、\"a\"、\"an\"、\"and\"等词语以创建更清洁的别名。"
-
-#: includes/class-wpslug-settings.php:859
-msgid "Maximum Words"
-msgstr "最大单词数"
-
-#: includes/class-wpslug-settings.php:859
-msgid "Maximum number of words to keep in slug for SEO optimization."
-msgstr "为 SEO 优化在别名中保留的最大单词数。"
-
-#: includes/class-wpslug-settings.php:860
-msgid "Stop Words List"
-msgstr "停用词列表"
-
-#: includes/class-wpslug-settings.php:860
-msgid "Comma-separated list of stop words to remove from slugs."
-msgstr "从别名中删除的停用词的逗号分隔列表。"
-
-#: includes/class-wpslug-settings.php:902
-msgid "WenPai XinSi"
-msgstr "文派心思"
-
-#: includes/class-wpslug-settings.php:951
-msgid "Active"
-msgstr "已启用"
-
-#: includes/class-wpslug-settings.php:954
-msgid "Top up and manage keys in WenPai XinSi. This page does not sell credits."
-msgstr "充值和密钥请到文派心思。本页不售卖额度。"
-
-#: includes/class-wpslug-settings.php:958
-msgid "XinSi settings"
-msgstr "打开心思设置"
-
-#: includes/class-wpslug-settings.php:964
-msgid "Not active"
-msgstr "未启用"
-
-#: includes/class-wpslug-settings.php:966
-msgid "WenPai XinSi is off. Local pinyin still works."
-msgstr "文派心思未启用，仍可用本地拼音。"
-
-#: templates/admin/page.php:166
-msgid ""
-"Install WenPai XinSi (WPMind) for semantic pinyin (XinSi AI) and multi-"
-"language translation. Until then, local pinyin remains available."
-msgstr ""
-"安装文派心思以使用语义拼音与多语言翻译；在此之前仍可使用"
-"本地拼音。"
-
-#: includes/class-wpslug-settings.php:971
-msgid "Learn more"
-msgstr "了解更多"
-
-#: includes/class-wpslug-settings.php:986
-msgid "本插件按字转拼音。"
-msgstr "本插件按字转拼音。"
-
-#: includes/class-wpslug-settings.php:987
-msgid "文派心思生成拼音；连不上就用本插件拼音。"
-msgstr "文派心思生成拼音；连不上就用本插件拼音。"
-
-#: includes/class-wpslug-settings.php:988
-msgid "先译成英文，再做成别名。"
-msgstr "先译成英文，再做成别名。"
-
-#: includes/class-wpslug-settings.php:989
-msgid "外文字母改成拉丁字母。"
-msgstr "外文字母改成拉丁字母。"
-
-#: includes/class-wpslug-settings.php:1163
-msgid "Normal Conversion (same as content)"
-msgstr "普通转换（与内容相同）"
-
-#: includes/class-wpslug-settings.php:1164
-msgid "MD5 Hash (generates unique hash)"
-msgstr "MD5 哈希（生成唯一哈希）"
-
-#: includes/class-wpslug-settings.php:1165
-msgid "No Conversion (keep original)"
-msgstr "不转换（保持原样）"
-
-#: includes/class-wpslug-settings.php:1287
-#: includes/class-wpslug-validator.php:211
-msgid "Google API key is required for Google Translate service."
-msgstr "谷歌翻译服务需要谷歌 API 密钥。"
-
-#: includes/class-wpslug-settings.php:1297
-#: includes/class-wpslug-validator.php:215
-msgid "Baidu App ID and Secret Key are required for Baidu Translate service."
-msgstr "百度翻译服务需要百度应用 ID 和密钥。"
-
-#: includes/class-wpslug-settings.php:1306
-#: includes/class-wpslug-validator.php:242
-msgid "PHP 7.4 or higher is required."
-msgstr "需要 PHP 7.4 或更高版本。"
-
-#: includes/class-wpslug-settings.php:1309
-#: includes/class-wpslug-validator.php:246
-msgid "WordPress 6.0 or higher is required."
-msgstr "需要 WordPress 6.0 或更高版本。"
-
-#: includes/class-wpslug-settings.php:1315
-#: includes/class-wpslug-validator.php:250
-msgid "PHP mbstring extension is required."
-msgstr "需要 PHP mbstring 扩展。"
-
-#: includes/class-wpslug-settings.php:1318
-#: includes/class-wpslug-validator.php:254
-msgid "PHP JSON extension is required."
-msgstr "需要 PHP JSON 扩展。"
-
-#: includes/class-wpslug-validator.php:221
-msgid "WPMind plugin is not installed."
-msgstr "WPMind 插件未安装。"
-
-#: includes/class-wpslug-validator.php:223
-msgid "WPMind is not configured. Please configure it in WPMind settings."
-msgstr "WPMind 未配置。请在 WPMind 设置中进行配置。"
-
-#: templates/admin/page.php:23
-msgid "重置前请先勾选确认。"
-msgstr "重置前请先勾选确认。"
-
-#: templates/admin/page.php:39 templates/admin/page.php:67
-#: templates/admin/page.php:310
-msgid "概览"
-msgstr "概览"
-
-#: templates/admin/page.php:41 templates/admin/page.php:226
-#: templates/admin/page.php:316
-msgid "工具"
-msgstr "工具"
-
-#: templates/admin/page.php:44 templates/admin/page.php:257
-msgid "帮助"
-msgstr "帮助"
-
-#: templates/admin/page.php:47
-msgid "反馈"
-msgstr "反馈"
-
-#: templates/admin/page.php:68
-msgid "将标题改写成拼音或翻译别名，可按文章类型分别选用。"
-msgstr "将标题改写成拼音或翻译别名，可按文章类型分别选用。"
-
-#: templates/admin/page.php:76
-msgid "转换还没开"
-msgstr "转换还没开"
-
-#: templates/admin/page.php:77
-msgid "去设置里选拼音、心思或翻译。"
-msgstr "去设置里选拼音、心思或翻译。"
-
-#: templates/admin/page.php:80 templates/admin/page.php:279
-msgid "去设置"
-msgstr "去设置"
-
-#: templates/admin/page.php:85
-msgid "运行状态"
-msgstr "运行状态"
-
-#: templates/admin/page.php:89 templates/admin/page.php:327
-msgid "转换模式"
-msgstr "转换模式"
-
-#: templates/admin/page.php:90
-msgid "未启用。"
-msgstr "未启用。"
-
-#: templates/admin/page.php:92
-msgid "已开启"
-msgstr "已开启"
-
-#: templates/admin/page.php:92
-msgid "未开启"
-msgstr "未开启"
-
-#: templates/admin/page.php:97
-msgid "文派心思"
-msgstr "文派心思"
-
-#: templates/admin/page.php:98
-msgid "已装好。充值请到文派心思。"
-msgstr "已装好。充值请到文派心思。"
-
-#: templates/admin/page.php:98
-msgid "装上后才能用语义拼音和翻译。"
-msgstr "装上后才能用语义拼音和翻译。"
-
-#: templates/admin/page.php:100
-msgid "已安装"
-msgstr "已安装"
-
-#: templates/admin/page.php:100
-msgid "未安装"
-msgstr "未安装"
-
-#: templates/admin/page.php:105
-msgid "文章类型范围"
-msgstr "文章类型范围"
-
-#: templates/admin/page.php:117
-msgid "一次只看一组。预览在这页下面。"
-msgstr "一次只看一组。预览在这页下面。"
-
-#: templates/admin/page.php:117
-msgid "选好模式后，在下面直接看别名。"
-msgstr "选好模式后，在下面直接看别名。"
-
-#: templates/admin/page.php:121
-msgid "简单"
-msgstr "简单"
-
-#: templates/admin/page.php:122
-msgid "Advanced"
-msgstr "高级"
-
-#: templates/admin/page.php:174 templates/admin/page.php:204
-msgid "Save Settings"
-msgstr "保存设置"
-
-#: templates/admin/page.php:227
-msgid "本页可直接预览别名，不写进文章。重置是危险动作，要先勾选确认。"
-msgstr "本页可直接预览别名，不写进文章。重置是危险动作，要先勾选确认。"
-
-#: templates/admin/page.php:236 templates/admin/page.php:249
-msgid "Reset to Defaults"
-msgstr "重置为默认值"
-
-#: templates/admin/page.php:237
-msgid "把本插件的设置恢复为默认值，不可撤销。"
-msgstr "把本插件的设置恢复为默认值，不可撤销。"
-
-#: templates/admin/page.php:244
+#: includes/settings/trait-wpslug-settings-validation.php:93
+msgid "Show"
+msgstr "显示"
+
+#: includes/settings/trait-wpslug-settings-validation.php:94
+msgid "Hide"
+msgstr "隐藏"
+
+#: includes/settings/trait-wpslug-settings-validation.php:95
+msgid "Please tick the confirmation box first."
+msgstr "请先勾选确认框。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:96
+msgid "Please enter a valid email address."
+msgstr "请输入有效的电子邮箱地址。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:97
+msgid "Please enter an address starting with http:// or https://."
+msgstr "请输入以 http:// 或 https:// 开头的地址。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:98
+msgid "Dismiss"
+msgstr "忽略"
+
+#. translators: %s: the recommended product (status dismiss context, else the field label). Screen-reader only.
+#: includes/settings/trait-wpslug-settings-validation.php:100
+#, php-format
+msgid ": recommendation for %s"
+msgstr "：%s 的配置建议"
+
+#: includes/settings/trait-wpslug-settings-validation.php:101
+msgid "Recommendation dismissed."
+msgstr "已忽略该建议。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:102
+msgid "Settings imported."
+msgstr "设置已导入。"
+
+#. translators: %d: number of fields that were not imported.
+#: includes/settings/trait-wpslug-settings-validation.php:104
+#, php-format
+msgid "Settings imported; %d invalid entries kept their previous values."
+msgstr "设置已导入；%d 项无效配置已保留原值。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:105
+msgid "Could not import this file. Please use a file exported by this plugin."
+msgstr "无法导入此文件，请使用本插件导出的配置文件。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:106
+msgid "Could not import settings from a newer version. Please upgrade the plugin first."
+msgstr "无法导入来自更高版本的设置，请先升级插件。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:107
+msgid "Could not import this file. Please keep it under 256 KB."
+msgstr "无法导入此文件，请确保文件大小不超过 256 KB。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:108
+msgid "Settings restored to defaults."
+msgstr "设置已恢复为默认值。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:109
+msgid "Please tick the confirmation box before resetting."
+msgstr "重置前请先勾选确认框。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:110
+msgid "Please tick the confirmation box before importing."
+msgstr "导入前请先勾选确认框。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:111
+#: templates/admin/page.php:389
 msgid "I confirm I want to restore this plugin's settings to their defaults"
 msgstr "我已确认要把本插件的设置恢复为默认值"
 
-#: templates/admin/page.php:245
-msgid "这会清掉本插件的设置，不清文章别名。"
-msgstr "这会清掉本插件的设置，不清文章别名。"
+#: includes/settings/trait-wpslug-settings-validation.php:112
+#: includes/settings/trait-wpslug-settings-validation.php:114
+msgid "Export settings"
+msgstr "导出设置"
 
-#: templates/admin/page.php:248
-msgid "未勾选不能点。"
-msgstr "未勾选不能点。"
+#: includes/settings/trait-wpslug-settings-validation.php:113
+msgid "Download a settings file (JSON) without secrets."
+msgstr "下载不含密钥的 JSON 配置文件。"
 
-#: templates/admin/page.php:258
+#: includes/settings/trait-wpslug-settings-validation.php:115
+#: includes/settings/trait-wpslug-settings-validation.php:117
+msgid "Import settings"
+msgstr "导入设置"
+
+#: includes/settings/trait-wpslug-settings-validation.php:116
+msgid "Restore settings from a previous export. Secrets stay unchanged."
+msgstr "从此前导出的备份恢复设置，已保存密钥保持不变。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:118
+msgid "Settings file"
+msgstr "配置文件"
+
+#: includes/settings/trait-wpslug-settings-validation.php:119
+msgid "I confirm this file should overwrite the current settings"
+msgstr "我确认使用此文件覆盖当前设置"
+
+#: includes/settings/trait-wpslug-settings-validation.php:120
+msgid "Choose a file first"
+msgstr "请先选择文件"
+
+#: includes/settings/trait-wpslug-settings-validation.php:121
+#: includes/settings/trait-wpslug-settings-validation.php:125
+msgid "Reset settings"
+msgstr "重置设置"
+
+#. translators: %s: in-page link labelled export a copy.
+#: includes/settings/trait-wpslug-settings-validation.php:123
+#, php-format
+msgid "Restores this plugin's settings to their defaults. This cannot be undone. Please %s first."
+msgstr "将本插件设置恢复为默认值，此操作不可撤销。建议先%s。"
+
+#: includes/settings/trait-wpslug-settings-validation.php:124
+msgid "export a copy"
+msgstr "导出备份"
+
+#: includes/settings/trait-wpslug-settings-validation.php:126
+msgid "Also clear saved secrets"
+msgstr "同时清除已保存的密钥"
+
+#: includes/settings/trait-wpslug-settings-validation.php:127
+msgid "Resetting"
+msgstr "正在重置"
+
+#. translators: %d: item position.
+#: includes/settings/trait-wpslug-settings-validation.php:129
+#, php-format
+msgid "Item %d"
+msgstr "第 %d 项"
+
+#. translators: %d: item position.
+#: includes/settings/trait-wpslug-settings-validation.php:131
+#, php-format
+msgid "Delete item %d"
+msgstr "删除第 %d 项"
+
+#: includes/settings/trait-wpslug-settings-validation.php:132
+msgid "Add an item"
+msgstr "添加一项"
+
+#: includes/settings/trait-wpslug-settings-validation.php:133
+msgid "Move up"
+msgstr "上移"
+
+#: includes/settings/trait-wpslug-settings-validation.php:134
+msgid "Move down"
+msgstr "下移"
+
+#: includes/settings/trait-wpslug-settings-validation.php:136
+msgid "Select"
+msgstr "选择"
+
+#: includes/settings/trait-wpslug-settings-validation.php:137
+#: includes/settings/trait-wpslug-settings-validation.php:142
+#: includes/settings/trait-wpslug-settings-validation.php:146
+msgid "Clear"
+msgstr "清除"
+
+#: includes/settings/trait-wpslug-settings-validation.php:138
+msgid "None selected"
+msgstr "未选择"
+
+#. translators: 1: selected count, 2: total count.
+#: includes/settings/trait-wpslug-settings-validation.php:140
+#, php-format
+msgid "Selected %1$d / %2$d"
+msgstr "已选 %1$d / %2$d"
+
+#: includes/settings/trait-wpslug-settings-validation.php:141
+msgid "Select all"
+msgstr "全选"
+
+#: includes/settings/trait-wpslug-settings-validation.php:143
+msgid "Filter…"
+msgstr "Filter…"
+
+#: includes/settings/trait-wpslug-settings-validation.php:144
+msgid "Search…"
+msgstr "Search…"
+
+#: includes/settings/trait-wpslug-settings-validation.php:145
+msgid "No matches"
+msgstr "无匹配项"
+
+#: includes/settings/trait-wpslug-settings-validation.php:147
+msgid "Choose file"
+msgstr "选择文件"
+
+#: includes/settings/trait-wpslug-settings-validation.php:148
+msgid "Drop files here or click to choose"
+msgstr "将文件拖放到此处或点击选择"
+
+#: includes/settings/trait-wpslug-settings-validation.php:149
+msgid "Remove"
+msgstr "移除"
+
+#: includes/settings/trait-wpslug-settings-validation.php:150
+msgid "Uploading…"
+msgstr "Uploading…"
+
+#: includes/settings/trait-wpslug-settings-validation.php:151
+msgid "Upload failed"
+msgstr "上传失败"
+
+#: includes/settings/trait-wpslug-settings-validation.php:152
+msgid "Type and press Enter to add"
+msgstr "输入内容后按回车添加"
+
+#. translators: %s: next scheduled run time.
+#: includes/settings/trait-wpslug-settings-validation.php:154
+#, php-format
+msgid "Next run: %s"
+msgstr "下次运行：%s"
+
+#: includes/settings/trait-wpslug-settings-validation.php:155
+msgid "Not scheduled"
+msgstr "未计划"
+
+#: includes/settings/trait-wpslug-settings-validation.php:156
+msgid "Generate"
+msgstr "生成"
+
+#. translators: %s: item title (sortable move-up button aria-label).
+#: includes/settings/trait-wpslug-settings-validation.php:158
+#, php-format
+msgid "Move %s up"
+msgstr "将 %s 上移"
+
+#. translators: %s: item title (sortable move-down button aria-label).
+#: includes/settings/trait-wpslug-settings-validation.php:160
+#, php-format
+msgid "Move %s down"
+msgstr "将 %s 下移"
+
+#. translators: 1: item title, 2: new position, 3: item count.
+#: includes/settings/trait-wpslug-settings-validation.php:162
+#, php-format
+msgid "%1$s moved to position %2$d of %3$d"
+msgstr "%1$s 已移至第 %2$d / %3$d 位"
+
+#: includes/settings/trait-wpslug-settings-validation.php:163
+msgid "View data"
+msgstr "查看数据"
+
+#: includes/settings/trait-wpslug-settings-validation.php:164
+msgid "No data yet"
+msgstr "暂无数据"
+
+#: includes/settings/trait-wpslug-settings-validation.php:165
+msgid "(click to copy)"
+msgstr "（点击复制）"
+
+#: templates/admin/help.php:16 templates/admin/page.php:83
+msgid "帮助"
+msgstr "帮助"
+
+#: templates/admin/help.php:17
 msgid "新保存的标题按所选模式写成拉丁字母别名。"
 msgstr "新保存的标题按所选模式写成拉丁字母别名。"
 
-#: templates/admin/page.php:265
+#: templates/admin/help.php:22
+msgid "当前版本"
+msgstr "当前版本"
+
+#: templates/admin/help.php:26
+msgid "WordPress / PHP"
+msgstr "WordPress / PHP"
+
+#: templates/admin/help.php:30 templates/admin/page.php:151
+msgid "转换模式"
+msgstr "转换模式"
+
+#: templates/admin/help.php:37
+msgid "未安装"
+msgstr "未安装"
+
+#: templates/admin/help.php:48
+msgid "前往设置"
+msgstr "前往设置"
+
+#: templates/admin/help.php:49
+msgid "切换转换模式、调整拼音与翻译配置。"
+msgstr "切换转换模式、调整拼音与翻译配置。"
+
+#: templates/admin/help.php:56 templates/admin/network.php:218
+#: templates/admin/page.php:409
+msgid "使用文档"
+msgstr "使用文档"
+
+#: templates/admin/help.php:57
+msgid "查看模式说明、WP-CLI 与常见问题。"
+msgstr "查看模式说明、WP-CLI 与常见问题。"
+
+#: templates/admin/help.php:66
+msgid "问题反馈"
+msgstr "问题反馈"
+
+#: templates/admin/help.php:67
+msgid "反馈转换兼容问题或功能建议。"
+msgstr "反馈转换兼容问题或功能建议。"
+
+#: templates/admin/help.php:85
+msgid "使用指南与常见问题"
+msgstr "使用指南与常见问题"
+
+#: templates/admin/help.php:88
 msgid "快速开始"
 msgstr "快速开始"
 
-#: templates/admin/page.php:266
+#: templates/admin/help.php:89
 msgid "首次配置按以下顺序完成。"
 msgstr "首次配置按以下顺序完成。"
 
 #. translators: %s: Enable Plugin label
-#: templates/admin/page.php:274
+#: templates/admin/help.php:97
 #, php-format
 msgid "打开「%s」"
 msgstr "打开「%s」"
 
-#: templates/admin/page.php:278
+#: templates/admin/help.php:100
 msgid "关掉后新保存的不再改，已经写进文章的别名不动。"
 msgstr "关掉后新保存的不再改，已经写进文章的别名不动。"
 
-#: templates/admin/page.php:282
+#: templates/admin/help.php:103
 msgid "选一种模式"
 msgstr "选一种模式"
 
 #. translators: 1: Local pinyin, 2: Multi-language translation, 3: Foreign Language Transliteration
-#: templates/admin/page.php:286
+#: templates/admin/help.php:106
 #, php-format
 msgid "%1$s、%2$s或%3$s。没装心思时没有语义拼音。"
 msgstr "%1$s、%2$s或%3$s。没装心思时没有语义拼音。"
 
-#: templates/admin/page.php:294
+#: templates/admin/help.php:113
 msgid "预览别名"
 msgstr "预览别名"
 
-#: templates/admin/page.php:295
+#: templates/admin/help.php:114
 msgid "设置页下面输入标题，立刻看到结果，不写进文章。"
 msgstr "设置页下面输入标题，立刻看到结果，不写进文章。"
 
-#: templates/admin/page.php:304
-msgid "后台页面"
-msgstr "后台页面"
+#: templates/admin/help.php:119
+msgid "后台页面与转换模式"
+msgstr "后台页面与转换模式"
 
-#: templates/admin/page.php:305
-msgid "概览、设置、工具各负责什么。"
-msgstr "概览、设置、工具各负责什么。"
+#: templates/admin/help.php:120
+msgid "各页面职责与四种模式说明，失败会退回本地拼音。"
+msgstr "各页面职责与四种模式说明，失败会退回本地拼音。"
 
-#: templates/admin/page.php:311
-msgid "转换是否开启、心思是否装了、哪些文章类型会改别名。"
-msgstr "转换是否开启、心思是否装了、哪些文章类型会改别名。"
+#: templates/admin/help.php:125
+msgid "概览 / 设置 / 工具 / 文章列表"
+msgstr "概览 / 设置 / 工具 / 文章列表"
 
-#: templates/admin/page.php:312
-msgid "设置 · 简单"
-msgstr "设置 · 简单"
+#: templates/admin/help.php:126
+msgid "概览查看开关与范围；设置支持简单与高级分组保存；工具提供独立预览和重置；批量改已有内容在文章列表执行。"
+msgstr "概览查看开关与范围；设置支持简单与高级分组保存；工具提供独立预览和重置；批量改已有内容在文章列表执行。"
 
-#: templates/admin/page.php:313
-msgid "启用、转换模式、自动转换 / 仅发布时 / 强制小写。预览在这张表单下面。"
-msgstr "启用、转换模式、自动转换 / 仅发布时 / 强制小写。预览在这张表单下面。"
-
-#: templates/admin/page.php:314
-msgid "设置 · 高级"
-msgstr "设置 · 高级"
-
-#: templates/admin/page.php:315
-msgid ""
-"拼音、转写、翻译、SEO、媒体、内容类型。一次打开一组，没打开的保存时不会被改"
-"掉。"
-msgstr ""
-"拼音、转写、翻译、SEO、媒体、内容类型。一次打开一组，没打开的保存时不会被改"
-"掉。"
-
-#: templates/admin/page.php:317
-msgid "再留一份预览，以及重置。重置要先勾选确认。"
-msgstr "再留一份预览，以及重置。重置要先勾选确认。"
-
-#: templates/admin/page.php:318
-msgid "文章列表"
-msgstr "文章列表"
-
-#: templates/admin/page.php:319
-msgid "批量改已有内容在文章列表，不在工具页。"
-msgstr "批量改已有内容在文章列表，不在工具页。"
-
-#: templates/admin/page.php:328
-msgid "按标题语言选。失败会退回本地拼音，保存不会中断。"
-msgstr "按标题语言选。失败会退回本地拼音，保存不会中断。"
-
-#: templates/admin/page.php:334
+#: templates/admin/help.php:130
 msgid "本插件按字转拼音。没装心思时也用这个。"
 msgstr "本插件按字转拼音。没装心思时也用这个。"
 
-#: templates/admin/page.php:336
-msgid "标题要先译成另一种语言再写成别名。需要心思或自备翻译服务。"
-msgstr "标题要先译成另一种语言再写成别名。需要心思或自备翻译服务。"
+#: templates/admin/help.php:134
+msgid "标题先译成目标语言再生成别名。可复用文派心思或自备翻译密钥。"
+msgstr "标题先译成目标语言再生成别名。可复用文派心思或自备翻译密钥。"
 
-#: templates/admin/page.php:338
+#: templates/admin/help.php:138
 msgid "西里尔、阿拉伯、希腊等字母转成拉丁字母。"
 msgstr "西里尔、阿拉伯、希腊等字母转成拉丁字母。"
 
-#: templates/admin/page.php:340
-msgid "用文派心思生成。装了心思才会出现。"
-msgstr "用文派心思生成。装了心思才会出现。"
+#: templates/admin/help.php:142
+msgid "用文派心思按词语分词生成拼音，安装并启用心思后自动出现。"
+msgstr "用文派心思按词语分词生成拼音，安装并启用心思后自动出现。"
 
-#: templates/admin/page.php:348
+#: templates/admin/help.php:147
 msgid "常见问题"
 msgstr "常见问题"
 
-#: templates/admin/page.php:349
-msgid "关掉启用、预览、重置、批量。"
-msgstr "关掉启用、预览、重置、批量。"
+#: templates/admin/help.php:148
+msgid "关掉启用、预览、回退、重置与密钥安全。"
+msgstr "关掉启用、预览、回退、重置与密钥安全。"
 
 #. translators: %s: Enable Plugin label
-#: templates/admin/page.php:357
+#: templates/admin/help.php:155
 #, php-format
 msgid "关掉「%s」后，已经写进文章的别名会怎样？"
 msgstr "关掉「%s」后，已经写进文章的别名会怎样？"
 
-#: templates/admin/page.php:361
+#: templates/admin/help.php:158
 msgid "不动。新保存的不再改。模式和三项开关会立刻藏起来，保存过的值还在。"
 msgstr "不动。新保存的不再改。模式和三项开关会立刻藏起来，保存过的值还在。"
 
-#: templates/admin/page.php:362
-msgid "预览会写进文章吗？"
-msgstr "预览会写进文章吗？"
-
-#: templates/admin/page.php:363
-msgid ""
-"不会。设置页下面输入标题，立刻看到结果。启用关掉时，设置页这份跟着藏；工具页"
-"那份还在。"
-msgstr ""
-"不会。设置页下面输入标题，立刻看到结果。启用关掉时，设置页这份跟着藏；工具页"
-"那份还在。"
-
-#: templates/admin/page.php:364
-msgid "没装心思能用吗？"
-msgstr "没装心思能用吗？"
-
-#: templates/admin/page.php:365
-msgid "能。用本地拼音。"
-msgstr "能。用本地拼音。"
-
-#: templates/admin/page.php:366
+#: templates/admin/help.php:161
 msgid "翻译或转写失败能保存吗？"
 msgstr "翻译或转写失败能保存吗？"
 
-#: templates/admin/page.php:367
+#: templates/admin/help.php:162
 msgid "能。退回本地拼音，保存不会中断。"
 msgstr "能。退回本地拼音，保存不会中断。"
 
-#: templates/admin/page.php:368
+#: templates/admin/help.php:165
 msgid "重置会清掉文章别名吗？"
 msgstr "重置会清掉文章别名吗？"
 
-#: templates/admin/page.php:369
-msgid "不会。只清本插件选项。要先勾选确认。"
-msgstr "不会。只清本插件选项。要先勾选确认。"
+#: templates/admin/help.php:166
+msgid "不会。只清本插件选项，且重置前要先勾选确认。"
+msgstr "不会。只清本插件选项，且重置前要先勾选确认。"
 
-#: templates/admin/page.php:370
-msgid "批量改已有内容在哪？"
-msgstr "批量改已有内容在哪？"
-
-#: templates/admin/page.php:371
-msgid "文章列表。"
-msgstr "文章列表。"
-
-#: templates/admin/page.php:372
+#: templates/admin/help.php:169
 msgid "翻译密钥空着是什么意思？"
 msgstr "翻译密钥空着是什么意思？"
 
-#: templates/admin/page.php:373
-msgid "不改已保存的值。页面上不会再显示密钥。"
-msgstr "不改已保存的值。页面上不会再显示密钥。"
+#: templates/admin/help.php:170
+msgid "不改已保存的值。页面上不会再回显明文密钥。"
+msgstr "不改已保存的值。页面上不会再回显明文密钥。"
 
-#: templates/admin/page.php:381
+#: templates/admin/help.php:175
 msgid "WP-CLI"
 msgstr "WP-CLI"
 
-#: templates/admin/page.php:382
+#: templates/admin/help.php:176
 msgid "在已激活插件的站点上可用。"
 msgstr "在已激活插件的站点上可用。"
 
+#: templates/admin/help.php:181
+msgid "常用命令"
+msgstr "常用命令"
+
+#: templates/admin/help.php:187
+msgid "不要在命令行里粘贴翻译密钥。"
+msgstr "不要在命令行里粘贴翻译密钥。"
+
+#: templates/admin/help.php:193
+msgid "环境与支持信息"
+msgstr "环境与支持信息"
+
+#: templates/admin/help.php:194
+msgid "提交支持工单时可复制附带，不含任何密钥。"
+msgstr "提交支持工单时可复制附带，不含任何密钥。"
+
+#: templates/admin/help.php:210
+msgid "共享文派生态中枢、菜单收纳、白标配置与全站诊断汇总。"
+msgstr "共享文派生态中枢、菜单收纳、白标配置与全站诊断汇总。"
+
+#: templates/admin/help.php:211
+msgid "为语义拼音与多语言英文别名提供统一 AI 模型路由，免重复填写密钥。"
+msgstr "为语义拼音与多语言英文别名提供统一 AI 模型路由，免重复填写密钥。"
+
+#: templates/admin/network.php:51
+msgid "全拼"
+msgstr "全拼"
+
+#: templates/admin/network.php:52
+msgid "首字母"
+msgstr "首字母"
+
+#: templates/admin/network.php:55
+msgid "连字符 (-)"
+msgstr "连字符 (-)"
+
+#: templates/admin/network.php:56
+msgid "下划线 (_)"
+msgstr "下划线 (_)"
+
+#: templates/admin/network.php:57
+msgid "无分隔符"
+msgstr "无分隔符"
+
+#: templates/admin/network.php:60
+msgid "不使用第三方翻译"
+msgstr "不使用第三方翻译"
+
+#: templates/admin/network.php:66
+msgid "按内容规则转换"
+msgstr "按内容规则转换"
+
+#: templates/admin/network.php:67
+msgid "MD5 哈希"
+msgstr "MD5 哈希"
+
+#: templates/admin/network.php:68
+msgid "不转换（保留原名）"
+msgstr "不转换（保留原名）"
+
+#: templates/admin/network.php:93
+msgid "文派多站点"
+msgstr "文派多站点"
+
+#: templates/admin/network.php:99 templates/admin/page.php:86
+msgid "反馈"
+msgstr "反馈"
+
+#: templates/admin/network.php:110
+msgid "文派多站点全网策略已保存。"
+msgstr "文派多站点全网策略已保存。"
+
+#: templates/admin/network.php:120
+msgid "配置子站继承的别名转换默认规则，并可按字段锁定以防止子站修改。"
+msgstr "配置子站继承的别名转换默认规则，并可按字段锁定以防止子站修改。"
+
+#: templates/admin/network.php:133
+msgid "全网默认转换策略与字段锁"
+msgstr "全网默认转换策略与字段锁"
+
+#: templates/admin/network.php:134
+msgid "未锁定字段允许子站独立覆盖；勾选「锁定全网」后子站保存将被服务端拦截。"
+msgstr "未锁定字段允许子站独立覆盖；勾选「锁定全网」后子站保存将被服务端拦截。"
+
+#: templates/admin/network.php:198
+msgid "子站后台菜单可见性"
+msgstr "子站后台菜单可见性"
+
+#: templates/admin/network.php:199
+msgid "在文派多站点网络中统一隐藏或开放子站管理员的菜单入口。"
+msgstr "在文派多站点网络中统一隐藏或开放子站管理员的菜单入口。"
+
+#: templates/admin/network.php:207
+msgid "保存全网策略"
+msgstr "保存全网策略"
+
+#: templates/admin/page.php:45
+msgid "重置前请先勾选确认。"
+msgstr "重置前请先勾选确认。"
+
+#: templates/admin/page.php:78 templates/admin/page.php:109
+msgid "概览"
+msgstr "概览"
+
+#: templates/admin/page.php:79 templates/admin/page.php:202
+msgid "设置"
+msgstr "设置"
+
+#: templates/admin/page.php:80 templates/admin/page.php:368
+msgid "工具"
+msgstr "工具"
+
+#: templates/admin/page.php:110
+msgid "将标题改写成拼音或翻译别名，可按文章类型分别选用。"
+msgstr "将标题改写成拼音或翻译别名，可按文章类型分别选用。"
+
+#: templates/admin/page.php:132
+msgid "转换还没开"
+msgstr "转换还没开"
+
+#: templates/admin/page.php:133
+msgid "去设置里选拼音或翻译。"
+msgstr "去设置里选拼音或翻译。"
+
+#: templates/admin/page.php:133
+msgid "去设置里选拼音、心思或翻译。"
+msgstr "去设置里选拼音、心思或翻译。"
+
+#: templates/admin/page.php:135
+msgid "去设置"
+msgstr "去设置"
+
+#: templates/admin/page.php:144
+msgid "运行状态"
+msgstr "运行状态"
+
+#: templates/admin/page.php:152
+msgid "可在设置页切换本地拼音、语义拼音、多语言翻译或外语音译。"
+msgstr "可在设置页切换本地拼音、语义拼音、多语言翻译或外语音译。"
+
+#: templates/admin/page.php:153
+msgid "未启用。"
+msgstr "未启用。"
+
+#: templates/admin/page.php:164
+msgid "AI 语义别名"
+msgstr "AI 语义别名"
+
+#: templates/admin/page.php:164
+msgid "文派心思 AI 语义别名"
+msgstr "文派心思 AI 语义别名"
+
+#: templates/admin/page.php:166
+msgid "语义拼音与 AI 翻译复用全站统一模型路由和额度，未安装时本地拼音仍可免费使用。"
+msgstr "语义拼音与 AI 翻译复用全站统一模型路由和额度，未安装时本地拼音仍可免费使用。"
+
+#: templates/admin/page.php:167
+msgid "语义拼音与 AI 翻译复用文派心思的模型路由和额度，未安装时本地拼音仍可免费使用。"
+msgstr "语义拼音与 AI 翻译复用文派心思的模型路由和额度，未安装时本地拼音仍可免费使用。"
+
+#: templates/admin/page.php:179
+msgid "全部公开文章类型"
+msgstr "全部公开文章类型"
+
+#: templates/admin/page.php:183
+msgid "文章类型范围"
+msgstr "文章类型范围"
+
+#: templates/admin/page.php:184
+msgid "未勾选任何文章类型时，默认作用于全部公开文章类型；可在高级设置「内容类型」中调整。"
+msgstr "未勾选任何文章类型时，默认作用于全部公开文章类型；可在高级设置「内容类型」中调整。"
+
+#: templates/admin/page.php:195
+msgid "设置深度"
+msgstr "设置深度"
+
+#: templates/admin/page.php:197
+msgid "简单"
+msgstr "简单"
+
+#: templates/admin/page.php:198
+msgid "高级"
+msgstr "高级"
+
+#: templates/admin/page.php:204
+msgid "一次只看一组。预览在这页下面。"
+msgstr "一次只看一组。预览在这页下面。"
+
+#: templates/admin/page.php:205
+msgid "选好模式后，在下面直接看别名。"
+msgstr "选好模式后，在下面直接看别名。"
+
+#: templates/admin/page.php:219
+msgid "设置分组"
+msgstr "设置分组"
+
+#: templates/admin/page.php:285
+msgid "未安装时本地拼音仍可正常使用。安装文派心思后可使用语义拼音与多语言翻译。"
+msgstr "未安装时本地拼音仍可正常使用。安装文派心思后可使用语义拼音与多语言翻译。"
+
+#: templates/admin/page.php:304 templates/admin/page.php:339
+msgid "保存设置"
+msgstr "保存设置"
+
+#: templates/admin/page.php:369
+msgid "本页可直接预览别名，不写进文章。重置是危险动作，要先勾选确认。"
+msgstr "本页可直接预览别名，不写进文章。重置是危险动作，要先勾选确认。"
+
+#: templates/admin/page.php:376 templates/admin/page.php:396
+msgid "Reset to Defaults"
+msgstr "重置为默认值"
+
+#: templates/admin/page.php:377
+msgid "把本插件的设置恢复为默认值，不可撤销。"
+msgstr "把本插件的设置恢复为默认值，不可撤销。"
+
 #: templates/admin/page.php:390
-msgid "完整说明在文档站。不要在命令行里粘贴翻译密钥。"
-msgstr "完整说明在文档站。不要在命令行里粘贴翻译密钥。"
+msgid "这会清掉本插件的设置，不清文章别名。"
+msgstr "这会清掉本插件的设置，不清文章别名。"
 
-#: templates/admin/page.php:397
-msgid "需要更多帮助"
-msgstr "需要更多帮助"
+#: templates/admin/page.php:395
+msgid "未勾选不能点。"
+msgstr "未勾选不能点。"
 
-#: templates/admin/page.php:398
-msgid "产品文档与工单支持请访问 wpcy.com。"
-msgstr "产品文档与工单支持请访问 wpcy.com。"
+#: templates/admin/wpmind-semantic-route-disabled.php:36
+msgid "已启用文派心思，但尚未配置可用的 AI 模型通道。请先完成模型配置后再开启此开关。"
+msgstr "已启用文派心思，但尚未配置可用的 AI 模型通道。请先完成模型配置后再开启此开关。"
 
-#: templates/admin/page.php:402
-msgid "打开文档"
-msgstr "打开文档"
+#: templates/admin/wpmind-semantic-route-disabled.php:37
+msgid "前往配置文派心思"
+msgstr "前往配置文派心思"
 
-#: templates/admin/page.php:403
-msgid "提交反馈"
-msgstr "提交反馈"
+#: wpslug.php:196
+msgid "文章、分类与媒体别名转换已接入文派心思，复用站点路由与预算。"
+msgstr "文章、分类与媒体别名转换已接入文派心思，复用站点路由与预算。"
 
-#: templates/admin/page.php:412
-msgid "文档"
-msgstr "文档"
-
-#: templates/admin/page.php:412
-msgid "支持"
-msgstr "支持"
-
-#: wpslug.php:111
+#: wpslug.php:226
 msgid "WPSlug requires PHP 7.4 or higher. Please upgrade your PHP version."
 msgstr "文派素格需要 PHP 7.4 或更高版本。请升级 PHP。"
 
-#: wpslug.php:120
-msgid ""
-"WPSlug requires WordPress 6.0 or higher. Please upgrade your WordPress "
-"version."
+#: wpslug.php:235
+msgid "WPSlug requires WordPress 6.0 or higher. Please upgrade your WordPress version."
 msgstr "文派素格需要 WordPress 6.0 或更高版本。请升级 WordPress。"
 
-#: wpslug.php:188
-msgid ""
-"WP Slug plugin requirements not met. Please check your PHP and WordPress "
-"versions."
+#: wpslug.php:307
+msgid "WP Slug plugin requirements not met. Please check your PHP and WordPress versions."
 msgstr "文派素格插件要求未满足。请检查您的 PHP 和 WordPress 版本。"
 
-#: wpslug.php:189 wpslug.php:209
+#: wpslug.php:308 wpslug.php:328
 msgid "Plugin Activation Error"
 msgstr "插件激活错误"
 
-#: wpslug.php:208
-msgid ""
-"An error occurred during plugin activation. Please check your server logs."
+#: wpslug.php:327
+msgid "An error occurred during plugin activation. Please check your server logs."
 msgstr "插件激活期间发生错误。请检查您的服务器日志。"

@@ -22,6 +22,25 @@ Media conversion applies only to newly uploaded filenames. Bulk conversion is an
 2. Activate WPSlug from Plugins.
 3. Configure it under Settings > Slug.
 
+== Frequently Asked Questions ==
+
+= Does WPSlug require an external API key to convert Chinese titles? =
+
+No. Local Chinese Pinyin conversion is built in and works completely offline without any external API key.
+
+= Will WPSlug overwrite existing post or taxonomy slugs? =
+
+No. Automatic conversion only fills empty slugs on new content and preserves existing or manually edited slugs.
+
+= What happens if Google Translate, Baidu Translate, or WPMind is temporarily unavailable? =
+
+WPSlug automatically falls back to local Pinyin conversion so publishing is never blocked.
+
+== Screenshots ==
+
+1. Overview page showing active conversion mode, WPMind AI integration status, and enabled post types.
+2. Settings page for selecting local Pinyin, semantic Pinyin, multi-language translation, or transliteration modes.
+
 == Changelog ==
 
 = 1.3.3 =

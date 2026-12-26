@@ -140,22 +140,24 @@ trait WPSlug_Settings_Schema_Trait
             ],
             "wpcy_suite_sync" => [
                 "label" => __("套件白标与站点诊断联动", "wpslug"),
-                "desc" => __("启用文派叶子后自动继承全套白标展示并接入统一文派菜单与站点诊断；本地拼音与外语音译始终免费可用。", "wpslug"),
+                "desc" => __("继承文派叶子白标展示，并接入统一菜单与诊断。", "wpslug"),
                 "requires_plugin" => "wp-china-yes",
                 "requires_plugin_args" => [
-                    "feature_desc" => __("启用文派叶子后解锁全套白标与统一站点诊断协同；本地拼音与音译核心功能保持免费。", "wpslug"),
+                    "feature_desc" => __("启用文派叶子后解锁全套白标与统一诊断。", "wpslug"),
+                    "active_desc" => __("已联动文派叶子，白标与诊断同步已就绪。", "wpslug"),
                     "cta_label" => __("了解文派叶子", "wpslug"),
-                    "manage_label" => __("前往管理", "wpslug"),
+                    "manage_label" => __("打开设置", "wpslug"),
                 ],
             ],
             "wpmind_semantic_route" => [
                 "label" => __("AI 语义拼音与多语言智能路由", "wpslug"),
-                "desc" => __("启用文派心思后可直接复用全站多模型路由执行语义拼音与多语言翻译，无需重复填写第三方翻译密钥。", "wpslug"),
+                "desc" => __("复用文派心思模型路由执行语义拼音与多语言翻译。", "wpslug"),
                 "requires_plugin" => "wpmind",
                 "requires_plugin_args" => [
-                    "feature_desc" => __("启用文派心思（WPMind）后解锁 AI 语义拼音与多语言智能别名路由；本地拼音与自备翻译密钥保持免费。", "wpslug"),
-                    "cta_label" => __("了解文派心思（WPMind）", "wpslug"),
-                    "manage_label" => __("前往管理", "wpslug"),
+                    "feature_desc" => __("启用文派心思后解锁语义拼音与 AI 别名路由。", "wpslug"),
+                    "active_desc" => __("已联动文派心思统一模型路由。", "wpslug"),
+                    "cta_label" => __("了解文派心思", "wpslug"),
+                    "manage_label" => __("打开设置", "wpslug"),
                 ],
             ],
             "enabled_post_types" => [

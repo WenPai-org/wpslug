@@ -416,16 +416,19 @@ trait WPSlug_Admin_Page_Trait
             "active" => $wpmind_ready || $wpmind_installed,
             "feature_title" => $wl ? __("AI 模型路由", "wpslug") : __("文派心思模型路由", "wpslug"),
             "feature_desc" => $wl
-                ? __("启用 AI 模型路由后可复用全站统一翻译接口，免重复填写密钥；本地拼音与自备密钥保持免费。", "wpslug")
-                : __("启用文派心思后可复用全站统一 AI 模型路由，免重复填写翻译密钥；本地拼音与自备密钥保持免费。", "wpslug"),
+                ? __("启用 AI 服务后复用全站统一翻译接口。", "wpslug")
+                : __("启用文派心思后复用全站统一模型路由。", "wpslug"),
+            "active_desc" => $wpmind_ready
+                ? ($wl ? __("已联动全站统一 AI 模型路由。", "wpslug") : __("已联动文派心思统一模型路由。", "wpslug"))
+                : __("已启用，完成模型配置后即可使用。", "wpslug"),
             "active_status_label" => $wpmind_ready
                 ? ($wl ? __("已联动 AI 服务", "wpslug") : __("已联动文派心思", "wpslug"))
                 : __("已启用 · 待配置", "wpslug"),
-            "cta_label" => __("了解心思", "wpslug"),
+            "cta_label" => __("了解文派心思", "wpslug"),
             "manage_url" => $wpmind_url,
             "manage_label" => $wpmind_ready
-                ? ($wl ? __("打开 AI 服务", "wpslug") : __("打开心思", "wpslug"))
-                : ($wl ? __("配置 AI 服务", "wpslug") : __("配置心思", "wpslug")),
+                ? __("打开设置", "wpslug")
+                : __("去配置", "wpslug"),
             "whitelabel" => $wl,
             "class" => "wpslug-wpmind-s1",
         ]);

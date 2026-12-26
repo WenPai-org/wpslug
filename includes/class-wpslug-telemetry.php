@@ -203,7 +203,7 @@ if ( ! class_exists( 'WPSlug_Telemetry', false ) ) {
 			return array(
 				'status'       => $state,
 				'summary'      => (string) $snapshot['summary'],
-				'action_label' => 'ok' === $state ? __( '管理设置', 'wpslug' ) : __( '前往配置', 'wpslug' ),
+				'action_label' => 'ok' === $state ? __( '管理设置', 'wpslug' ) : __( '去配置', 'wpslug' ),
 				'action_url'   => $url,
 			);
 		}

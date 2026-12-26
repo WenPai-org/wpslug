@@ -45,7 +45,7 @@ foreach ( $wpslug_diag_items as $wpslug_ditem ) {
 $wpslug_quick_links = array(
 	array(
 		'icon'  => 'equalizer',
-		'title' => __( '前往设置', 'wpslug' ),
+		'title' => __( '打开设置', 'wpslug' ),
 		'desc'  => __( '切换转换模式、调整拼音与翻译配置。', 'wpslug' ),
 		'href'  => $url( 'settings' ),
 	),

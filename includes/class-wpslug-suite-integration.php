@@ -458,7 +458,7 @@ class WPSlug_Suite_Integration
             'state' => $snapshot['state'],
             'action_label' => 'ok' === $snapshot['state']
                 ? __('管理设置', 'wpslug')
-                : __('前往配置', 'wpslug'),
+                : __('去配置', 'wpslug'),
             'action_url' => self::settings_url(['tab' => 'settings']),
         ];
 

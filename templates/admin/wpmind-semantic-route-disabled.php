@@ -34,7 +34,7 @@ $wpslug_switch_html = class_exists("Wenpai_Admin_Settings", false)
         <?php echo $wpslug_switch_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kit-escaped. ?>
         <p class="wenpai-field__desc">
             <?php esc_html_e("已启用文派心思，但尚未配置可用的 AI 模型通道。请先完成模型配置后再开启此开关。", "wpslug"); ?>
-            <a href="<?php echo esc_url($wpslug_wpmind_url); ?>"><?php esc_html_e("前往配置文派心思", "wpslug"); ?></a>
+            <a href="<?php echo esc_url($wpslug_wpmind_url); ?>"><?php esc_html_e("配置文派心思", "wpslug"); ?></a>
         </p>
     </div>
 </div>

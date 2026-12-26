@@ -245,7 +245,7 @@ $render_s1->setAccessible(true);
 ob_start();
 $render_s1->invoke($admin);
 $s1_active = (string) ob_get_clean();
-$assert(strpos($s1_active, '已联动文派心思') !== false && strpos($s1_active, '打开心思') !== false && strpos($s1_active, 'https://wpcy.com/mind') === false, 'S1 slot shows synced state and WPMind settings link when active');
+$assert(strpos($s1_active, '已联动文派心思') !== false && strpos($s1_active, '打开设置') !== false && strpos($s1_active, 'https://wpcy.com/mind') === false, 'S1 slot shows synced state and WPMind settings link when active');
 
 remove_all_filters('wpmind_is_available');
 
@@ -255,13 +255,13 @@ $assert(true === WPSlug_Suite_Integration::is_wpmind_installed_active() && false
 ob_start();
 $render_s1->invoke($admin);
 $s1_awaiting = (string) ob_get_clean();
-$assert(strpos($s1_awaiting, '待配置') !== false && strpos($s1_awaiting, '配置心思') !== false && strpos($s1_awaiting, 'https://wpcy.com/mind') === false, 'S1 slot shows 待配置 and 配置心思 button when WPMind is active but unconfigured');
+$assert(strpos($s1_awaiting, '待配置') !== false && strpos($s1_awaiting, '去配置') !== false && strpos($s1_awaiting, 'https://wpcy.com/mind') === false, 'S1 slot shows 待配置 and 去配置 button when WPMind is active but unconfigured');
 $GLOBALS['wpslug_test_options']['active_plugins'] = [];
 
 ob_start();
 $render_s1->invoke($admin);
 $s1_inactive = (string) ob_get_clean();
-$assert(strpos($s1_inactive, 'https://wpcy.com/mind') !== false && strpos($s1_inactive, '了解心思') !== false, 'S1 slot shows calm wpcy.com/mind suggestion when inactive and non-whitelabel');
+$assert(strpos($s1_inactive, 'https://wpcy.com/mind') !== false && strpos($s1_inactive, '了解文派心思') !== false, 'S1 slot shows calm wpcy.com/mind suggestion when inactive and non-whitelabel');
 
 // 6c. Chinese switch labels in Wenpai_Admin_Settings strings.
 $fw_strings = (new WPSlug_Settings())->getFrameworkStrings();

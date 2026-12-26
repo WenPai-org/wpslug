@@ -149,7 +149,7 @@ Wenpai_Admin_Shell::open([
           "icon" => "flash",
           "title" => __("转换模式", "wpslug"),
           "tip" => __("可在设置页切换本地拼音、语义拼音、多语言翻译或外语音译。", "wpslug"),
-          "desc" => $wpslug_enabled ? ($wpslug_modes[$wpslug_conv] ?? $wpslug_conv) : __("未启用。", "wpslug"),
+          "desc" => $wpslug_enabled ? ($wpslug_modes[$wpslug_conv] ?? $wpslug_conv) : "",
           "pill" => [
               "text" => $wpslug_enabled ? __("已开启", "wpslug") : __("未开启", "wpslug"),
               "state" => $wpslug_enabled ? "ok" : "warn",
@@ -174,13 +174,16 @@ Wenpai_Admin_Shell::open([
               "requires_plugin" => "wpmind",
               "feature_title" => $wpslug_wl ? __("AI 语义别名", "wpslug") : __("文派心思 AI 语义别名", "wpslug"),
               "feature_desc" => $wpslug_wl
-                  ? __("语义拼音与 AI 翻译复用全站统一模型路由和额度，未安装时本地拼音仍可免费使用。", "wpslug")
-                  : __("语义拼音与 AI 翻译复用文派心思的模型路由和额度，未安装时本地拼音仍可免费使用。", "wpslug"),
+                  ? __("启用 AI 服务后解锁语义拼音与翻译路由。", "wpslug")
+                  : __("启用文派心思后解锁语义拼音与 AI 翻译。", "wpslug"),
+              "active_desc" => $wpslug_mind
+                  ? ($wpslug_wl ? __("已联动全站统一 AI 模型路由。", "wpslug") : __("已联动文派心思统一模型路由。", "wpslug"))
+                  : __("已启用，完成模型配置后即可使用。", "wpslug"),
               "active_status_label" => $wpslug_mind ? __("已联动", "wpslug") : __("已启用 · 待配置", "wpslug"),
               "manage_url" => $wpslug_wpmind_url,
               "manage_label" => $wpslug_mind
-                  ? ($wpslug_wl ? __("打开 AI 服务", "wpslug") : __("打开心思", "wpslug"))
-                  : ($wpslug_wl ? __("配置 AI 服务", "wpslug") : __("配置心思", "wpslug")),
+                  ? __("打开设置", "wpslug")
+                  : __("去配置", "wpslug"),
               "whitelabel" => $wpslug_wl,
           ]);
       }

@@ -199,7 +199,7 @@ check(strpos($fw->field_html('google_api_key'), 'data-wenpai-multiline="Could no
 // WPMind status link: on-site in the current tab, off-site in a new tab with noopener.
 $GLOBALS['wpslug_options'] = $tab_base;
 $ws_on = $fw->field_html('wpmind_status');
-check(strpos($ws_on, 'href="https://example.test/wp-admin/options-general.php?page=wpmind">') !== false && strpos($ws_on, 'target=') === false, 'WPMind settings link (on-site) opens in the current tab');
+check(strpos($ws_on, 'href="https://example.test/wp-admin/admin.php?page=wpmind">') !== false && strpos($ws_on, 'target=') === false, 'WPMind settings link (on-site) opens in the current tab');
 $GLOBALS['wpslug_wpmind_available'] = false;
 $ws_off = $fw->field_html('wpmind_status');
 unset($GLOBALS['wpslug_wpmind_available']);

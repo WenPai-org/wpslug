@@ -23,8 +23,8 @@ $wpslug_display = class_exists("WPSlug_Suite_Integration", false)
         "menu_label" => "",
         "homepage_url" => "https://wpcy.com/slug",
         "help_url" => "",
-        "docs_url" => "https://wpcy.com/slug",
-        "feedback_url" => "https://wpcy.com/support",
+        "docs_url" => "https://wpcy.com/document",
+        "feedback_url" => "https://meta.cyberforums.com/new-topic?category_id=2&tags=wpslug",
         "icon_style" => "brand",
         "logo_url" => "",
         "hide_logo" => false,
@@ -38,7 +38,7 @@ $wpslug_level = "";
 // phpcs:disable WordPress.Security.NonceVerification.Recommended
 // The settings tab uses the kit notice (receipt / error summary) below.
 if ("settings" !== $tab && isset($_GET["settings-updated"]) && "true" === $_GET["settings-updated"]) {
-    $wpslug_notice = __("Settings saved.", "wpslug");
+    $wpslug_notice = __("设置已保存。", "wpslug");
     $wpslug_level = "ok";
 }
 if (isset($_GET["wpslug_notice"]) && "reset-confirm" === $_GET["wpslug_notice"]) {
@@ -130,7 +130,7 @@ Wenpai_Admin_Shell::open([
       Wenpai_Admin_UI::next([
           "icon" => "flash",
           "title" => __("转换还没开", "wpslug"),
-          "desc" => $wpslug_wl ? __("去设置里选拼音或翻译。", "wpslug") : __("去设置里选拼音、心思或翻译。", "wpslug"),
+          "desc" => $wpslug_wl ? __("去设置里选拼音或翻译。", "wpslug") : __("去设置里选拼音、文派心思或翻译。", "wpslug"),
           "actions" => [[
               "label" => __("去设置", "wpslug"),
               "variant" => "primary",
@@ -169,23 +169,37 @@ Wenpai_Admin_Shell::open([
       echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
       echo Wenpai_Admin_UI::card_close_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
 
-      if ($wpslug_mind || $wpslug_mind_installed || !($wpslug_wl && !empty($wpslug_display["hide_links"]))) {
-          Wenpai_Admin_UI::unlock_gate([
-              "requires_plugin" => "wpmind",
-              "feature_title" => $wpslug_wl ? __("AI 语义别名", "wpslug") : __("文派心思 AI 语义别名", "wpslug"),
-              "feature_desc" => $wpslug_wl
-                  ? __("启用 AI 服务后解锁语义拼音与翻译路由。", "wpslug")
-                  : __("启用文派心思后解锁语义拼音与 AI 翻译。", "wpslug"),
-              "active_desc" => $wpslug_mind
-                  ? ($wpslug_wl ? __("已联动全站统一 AI 模型路由。", "wpslug") : __("已联动文派心思统一模型路由。", "wpslug"))
-                  : __("已启用，完成模型配置后即可使用。", "wpslug"),
-              "active_status_label" => $wpslug_mind ? __("已联动", "wpslug") : __("已启用 · 待配置", "wpslug"),
-              "manage_url" => $wpslug_wpmind_url,
-              "manage_label" => $wpslug_mind
-                  ? __("打开设置", "wpslug")
-                  : __("去配置", "wpslug"),
-              "whitelabel" => $wpslug_wl,
-          ]);
+      if (method_exists("Wenpai_Admin_UI", "ecosystem_card")) {
+          Wenpai_Admin_UI::ecosystem_card(
+              [
+                  [
+                      "requires_plugin" => "wp-china-yes",
+                      "feature_title" => __("文派叶子生态中枢", "wpslug"),
+                      "feature_desc" => __("统一管理套件白标、菜单收纳与全站诊断汇总。", "wpslug"),
+                      "active_desc" => __("已联动文派叶子，白标与诊断汇总已就绪。", "wpslug"),
+                      "cta_label" => __("了解文派叶子", "wpslug"),
+                      "manage_label" => __("打开设置", "wpslug"),
+                  ],
+                  [
+                      "requires_plugin" => "wpmind",
+                      "feature_title" => $wpslug_wl ? __("AI 语义别名", "wpslug") : __("文派心思 AI 语义别名", "wpslug"),
+                      "feature_desc" => $wpslug_wl
+                          ? __("启用 AI 服务后使用语义拼音与翻译路由。", "wpslug")
+                          : __("启用文派心思后使用语义拼音与 AI 翻译。", "wpslug"),
+                      "active_desc" => $wpslug_mind
+                          ? ($wpslug_wl ? __("已联动全站统一 AI 模型路由。", "wpslug") : __("已联动文派心思统一模型路由。", "wpslug"))
+                          : __("已启用，完成模型配置后即可使用。", "wpslug"),
+                      "active_status_state" => $wpslug_mind ? "ok" : "warn",
+                      "active_status_label" => $wpslug_mind ? __("已联动", "wpslug") : __("待配置", "wpslug"),
+                      "manage_url" => $wpslug_wpmind_url,
+                      "manage_label" => $wpslug_mind ? __("打开设置", "wpslug") : __("去配置", "wpslug"),
+                  ],
+              ],
+              [
+                  "caller_slug" => "wpslug",
+                  "whitelabel" => $wpslug_wl,
+              ]
+          );
       }
       ?>
     </div>
@@ -201,9 +215,7 @@ Wenpai_Admin_Shell::open([
     ]);
     Wenpai_Admin_Shell::page_head(
         __("设置", "wpslug"),
-        "advanced" === $mode
-            ? __("一次只看一组。预览在这页下面。", "wpslug")
-            : __("选好模式后，在下面直接看别名。", "wpslug"),
+        "",
         $wpslug_mode_switch
     );
     ?>
@@ -257,9 +269,9 @@ Wenpai_Admin_Shell::open([
         }
         $wpslug_ui_html = Wenpai_Admin_UI::row_html([
             "icon" => "flash",
-            "title" => __("Enable Plugin", "wpslug"),
+            "title" => __("启用转换", "wpslug"),
             "title_id" => "wpslug-row-enable_conversion-t",
-            "tip" => __("Enable automatic slug conversion for your content", "wpslug"),
+            "tip" => __("开启后自动转换文章、分类与媒体别名。", "wpslug"),
             "control_html" => $wpslug_control,
         ]);
         echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
@@ -275,7 +287,7 @@ Wenpai_Admin_Shell::open([
                 "text_html" => esc_html__("已启用文派心思，配置模型通道后即可使用语义拼音与多语言翻译。", "wpslug")
                     . " "
                     . Wenpai_Admin_UI::button_html([
-                        "label" => __("配置心思", "wpslug"),
+                        "label" => __("打开设置", "wpslug"),
                         "href" => $wpslug_wpmind_url,
                         "variant" => "ghost",
                         "size" => "sm",
@@ -295,19 +307,12 @@ Wenpai_Admin_Shell::open([
           <?php $this->renderSwitchRow("auto_convert"); ?>
           <?php $this->renderSwitchRow("convert_on_publish_only"); ?>
           <?php $this->renderSwitchRow("force_lowercase"); ?>
+          </div>
           <?php
-          if ($wpslug_fw) {
-              if (class_exists("Wenpai_Admin_UI", false) && Wenpai_Admin_UI::is_required_plugin_active("wp-china-yes")) {
-                  $this->renderSwitchRow("wpcy_suite_sync");
-              } else {
-                  $wpslug_fw->render_field("wpcy_suite_sync");
-              }
-          }
+          Wenpai_Admin_UI::card_foot([
+              "actions" => [["label" => __("保存设置", "wpslug"), "type" => "submit", "variant" => "primary"]],
+          ]);
           ?>
-          </div>
-          <div class="card-foot">
-            <button type="submit" class="btn btn-primary"><?php esc_html_e("保存设置", "wpslug"); ?></button>
-          </div>
         <?php echo Wenpai_Admin_UI::card_close_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper. ?>
         <?php else : ?>
         <?php
@@ -337,12 +342,12 @@ Wenpai_Admin_Shell::open([
             ]);
             echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
             $this->{$wpslug_method}($options);
-            if ($section === $wpslug_section_id) :
+            if ($section === $wpslug_section_id) {
+                Wenpai_Admin_UI::card_foot([
+                    "actions" => [["label" => __("保存设置", "wpslug"), "type" => "submit", "variant" => "primary"]],
+                ]);
+            }
             ?>
-          <div class="card-foot">
-            <button type="submit" class="btn btn-primary"><?php esc_html_e("保存设置", "wpslug"); ?></button>
-          </div>
-            <?php endif; ?>
         <?php
             echo Wenpai_Admin_UI::card_close_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
         endforeach;
@@ -368,17 +373,14 @@ Wenpai_Admin_Shell::open([
 
 <?php elseif ("tools" === $tab) : ?>
     <?php
-    Wenpai_Admin_Shell::page_head(
-        __("工具", "wpslug"),
-        __("本页可直接预览别名，不写进文章。重置是危险动作，要先勾选确认。", "wpslug")
-    );
+    Wenpai_Admin_Shell::page_head(__("工具", "wpslug"));
     ?>
     <div class="wenpai-stack">
       <?php $this->renderPreviewCard(); ?>
       <?php
       $wpslug_ui_html = Wenpai_Admin_UI::card_open_html([
           "class" => "wenpai-tool-card wenpai-tool-card--reset",
-          "title" => __("Reset to Defaults", "wpslug"),
+          "title" => __("恢复默认", "wpslug"),
           "tip" => __("把本插件的设置恢复为默认值，不可撤销。", "wpslug"),
           "icon" => "refresh",
       ]);
@@ -390,15 +392,21 @@ Wenpai_Admin_Shell::open([
           <?php
           $wpslug_ui_html = Wenpai_Admin_UI::gate_html([
               "name" => "wpslug_reset_confirm",
-              "label" => __("I confirm I want to restore this plugin's settings to their defaults", "wpslug"),
-              "note" => __("这会清掉本插件的设置，不清文章别名。", "wpslug"),
+              "label" => __("确认将本插件设置恢复为默认值", "wpslug"),
+              "note" => __("仅重置本插件设置，不改动已有文章别名。", "wpslug"),
           ]);
           echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
+          Wenpai_Admin_UI::card_foot([
+              "start" => true,
+              "meta" => __("未勾选不能点。", "wpslug"),
+              "actions" => [[
+                  "label" => __("恢复默认", "wpslug"),
+                  "type" => "submit",
+                  "variant" => "danger",
+                  "attrs" => ["data-wenpai-need-apply" => true, "disabled" => true],
+              ]],
+          ]);
           ?>
-          <div class="card-foot start">
-            <span class="meta"><?php esc_html_e("未勾选不能点。", "wpslug"); ?></span>
-            <button type="submit" class="btn btn-danger" data-wenpai-need-apply disabled><?php esc_html_e("Reset to Defaults", "wpslug"); ?></button>
-          </div>
         </form>
       <?php echo Wenpai_Admin_UI::card_close_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper. ?>
     </div>

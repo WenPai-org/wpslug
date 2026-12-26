@@ -271,8 +271,8 @@ check(strpos($admin_source, 'https://wpcy.com/c/wpslug/') === false, 'does not l
 $admin_ui = $admin_source . file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/page.php');
 check(substr_count($admin_ui, 'https://wpcy.com/slug') >= 2, 'points documentation and support at wpcy.com/slug');
 check(strpos($admin_ui, 'convert_on_publish_only') !== false, 'exposes convert-on-publish-only in the admin UI');
-check(strpos($admin_source, 'Bulk Convert is an explicit migration') !== false, 'tips that bulk convert is an explicit migration');
-check(strpos($admin_source, 'WPMind quota or budget was exceeded') !== false, 'surfaces WPMind quota notices in admin');
+check(strpos($admin_source, '批量转换会按当前规则重写所选内容的固定链接别名。') !== false, 'tips that bulk convert is an explicit migration');
+check(strpos($admin_source, 'AI 服务调用暂不可用') !== false, 'surfaces WPMind quota notices in admin');
 check(strpos($admin_source, 'wpslug_editor_preview') !== false, 'registers editor slug preview AJAX');
 check(strpos($admin_source, '用 AI 生成') !== false, 'exposes AI generate preview button copy');
 check(strpos($admin_source, '用语义拼音') !== false, 'exposes semantic pinyin preview button copy');

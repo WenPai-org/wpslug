@@ -13,6 +13,7 @@ function remove_action($hook, $callback) {
     }
     return true;
 }
+require_once WPSLUG_PLUGIN_DIR . 'lib/wenpai-admin-ui/php/class-wenpai-admin-icons.php';
 require_once WPSLUG_PLUGIN_DIR . 'lib/wenpai-admin-ui/php/class-wenpai-admin-ui.php';
 require_once WPSLUG_PLUGIN_DIR . 'lib/wenpai-admin-ui/php/class-wenpai-admin-settings.php';
 
@@ -213,7 +214,7 @@ $GLOBALS['wpslug_options']['enable_seo_optimization'] = true;
 // Read-only WPMind status field.
 check($fields['wpmind_status']['type'] === 'status', 'WPMind block is the kit status field');
 $ws_html = $fw->field_html('wpmind_status');
-check(strpos($ws_html, 'class="pill ok"') !== false && strpos($ws_html, '>Active<') !== false && strpos($ws_html, 'admin.php?page=wpmind') !== false && strpos($ws_html, 'aria-labelledby="wenpai-f-wpslug_options-wpmind_status-label wenpai-f-wpslug_options-wpmind_status-pill"') !== false, 'WPMind status: pill, link to its settings, label + pill read together');
+check(strpos($ws_html, 'class="pill ok"') !== false && strpos($ws_html, '>已联动<') !== false && strpos($ws_html, 'admin.php?page=wpmind') !== false && strpos($ws_html, 'aria-labelledby="wenpai-f-wpslug_options-wpmind_status-label wenpai-f-wpslug_options-wpmind_status-pill"') !== false, 'WPMind status: pill, link to its settings, label + pill read together');
 check(strpos($ws_html, 'data-wenpai-depends-value="wpmind"') !== false && strpos($ws_html, 'name=') === false, 'WPMind status follows translation_service and submits nothing');
 $st_off = (new WPSlug_Settings())->getWpmindStatus();
 check($st_off['level'] === 'ok', 'status reflects wpmind_is_available()');

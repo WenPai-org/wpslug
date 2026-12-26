@@ -80,7 +80,7 @@ class WPSlug_Translator {
                 $params['source'] = $source_lang;
             }
 
-            $response = wp_remote_post($url, array(
+            $response = wp_remote_post($url, array( // wenpai-lint-disable-line no-sync-http-on-render -- Translation API runs only on post-save, CLI, or explicit AJAX preview/test. // wenpai-lint-disable-line no-sync-http-on-render -- Translation API runs only on post-save, CLI, or explicit AJAX preview/test.
                 'timeout' => 15,
                 'body' => $params,
                 'headers' => array(
@@ -145,7 +145,7 @@ class WPSlug_Translator {
                 'sign' => $sign
             );
 
-            $response = wp_remote_post($url, array(
+            $response = wp_remote_post($url, array( // wenpai-lint-disable-line no-sync-http-on-render -- Translation API runs only on post-save, CLI, or explicit AJAX preview/test.
                 'timeout' => 15,
                 'body' => $params,
                 'headers' => array(

@@ -20,8 +20,8 @@ $wpslug_net_display = class_exists( 'WPSlug_Suite_Integration', false )
 		'menu_label'   => '',
 		'homepage_url' => 'https://wpcy.com/slug',
 		'help_url'     => '',
-		'docs_url'     => 'https://wpcy.com/slug',
-		'feedback_url' => 'https://wpcy.com/support',
+		'docs_url'     => 'https://wpcy.com/document',
+		'feedback_url' => 'https://meta.cyberforums.com/new-topic?category_id=2&tags=wpslug',
 		'icon_style'   => 'brand',
 		'logo_url'     => '',
 		'hide_logo'    => false,
@@ -116,8 +116,8 @@ Wenpai_Admin_Shell::open(
 
 <?php
 Wenpai_Admin_Shell::page_head(
-	__( '文派多站点 · 全网默认策略', 'wpslug' ),
-	__( '配置子站继承的别名转换默认规则，并可按字段锁定以防止子站修改。', 'wpslug' )
+	__( '全网默认策略', 'wpslug' ),
+	__( '设定子站默认规则，可按项锁定防篡改。', 'wpslug' )
 );
 ?>
 
@@ -203,9 +203,19 @@ Wenpai_Admin_Shell::page_head(
 		echo $wpslug_vis_card; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
 		WPSlug_Multisite_UI::render_hide_subsite_menu_row();
 		?>
-		<div class="card-foot">
-			<button type="submit" class="btn btn-primary"><?php esc_html_e( '保存全网策略', 'wpslug' ); ?></button>
-		</div>
+		<?php
+		Wenpai_Admin_UI::card_foot(
+			array(
+				'actions' => array(
+					array(
+						'label'   => __( '保存设置', 'wpslug' ),
+						'type'    => 'submit',
+						'variant' => 'primary',
+					),
+				),
+			)
+		);
+		?>
 		<?php echo Wenpai_Admin_UI::card_close_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper. ?>
 	</form>
 </div>

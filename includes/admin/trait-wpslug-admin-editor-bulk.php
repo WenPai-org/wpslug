@@ -28,6 +28,11 @@ trait WPSlug_Admin_Editor_Bulk_Trait
             return;
         }
 
+        $display = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::display()
+            : ["brand" => "文派素格", "whitelabel" => false];
+        $wl = !empty($display["whitelabel"]);
+        $brand = "" !== (string) ($display["brand"] ?? "") ? (string) $display["brand"] : __("文派素格", "wpslug");
         $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
             ? WPSlug_Suite_Integration::is_wpmind_available()
             : (function_exists("wpmind_is_available") && wpmind_is_available());
@@ -35,16 +40,17 @@ trait WPSlug_Admin_Editor_Bulk_Trait
         <div id="wpslug-editor-tools" class="misc-pub-section wpslug-editor-tools" data-post-id="<?php echo esc_attr(
             (string) $post->ID
         ); ?>">
-            <strong><?php esc_html_e("WPSlug 预览", "wpslug"); ?></strong>
+            <strong><?php echo esc_html($brand . " " . __("预览", "wpslug")); ?></strong>
             <p class="description wpslug-editor-desc">
                 <?php esc_html_e(
                     "先预览，确认后再写入。不会在自动保存时静默覆盖。",
                     "wpslug"
                 ); ?>
                 <?php if (!$wpmind_ready): ?>
-                    <?php esc_html_e(
-                        "未启用 WPMind 时将回退本地拼音。",
-                        "wpslug"
+                    <?php echo esc_html(
+                        $wl
+                            ? __("未启用 AI 服务时将回退本地拼音。", "wpslug")
+                            : __("未启用文派心思时将回退本地拼音。", "wpslug")
                     ); ?>
                 <?php endif; ?>
             </p>
@@ -109,7 +115,7 @@ trait WPSlug_Admin_Editor_Bulk_Trait
             }
         } elseif (!current_user_can("edit_posts")) {
             wp_send_json_error(
-                ["message" => __("无权生成 slug 预览。", "wpslug")],
+                ["message" => __("无权生成别名预览。", "wpslug")],
                 403
             );
         }
@@ -232,11 +238,11 @@ trait WPSlug_Admin_Editor_Bulk_Trait
             $count = absint($_GET["wpslug-converted"]);
             $message = sprintf(
                 /* translators: %d: number of converted slugs. */
-                __("Successfully converted %d slug(s).", "wpslug"),
+                __("已成功转换 %d 篇内容的别名。", "wpslug"),
                 $count
             );
             $tip = __(
-                "Bulk Convert is an explicit migration: it rewrites selected posts now and may consume WPMind quota when AI modes are active.",
+                "批量转换会按当前规则重写所选内容的固定链接别名。",
                 "wpslug"
             );
             printf(

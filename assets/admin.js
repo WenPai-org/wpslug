@@ -155,9 +155,12 @@ jQuery(document).ready(function ($) {
 
       if (value > 10) {
         if ($warning.length === 0) {
-          $(this).after(
-            '<span class="seo-warning">High word count may impact SEO</span>',
-          );
+          var msg =
+            (window.wpslug_ajax &&
+              wpslug_ajax.strings &&
+              wpslug_ajax.strings.seo_word_warning) ||
+            "词数过多可能不利于搜索收录。";
+          $("<span>", { class: "seo-warning", text: msg }).insertAfter($(this));
         }
       } else {
         $warning.remove();

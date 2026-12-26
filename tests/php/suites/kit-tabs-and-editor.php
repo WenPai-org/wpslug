@@ -203,7 +203,7 @@ check(strpos($ws_on, 'href="https://example.test/wp-admin/admin.php?page=wpmind"
 $GLOBALS['wpslug_wpmind_available'] = false;
 $ws_off = $fw->field_html('wpmind_status');
 unset($GLOBALS['wpslug_wpmind_available']);
-check(strpos($ws_off, 'href="https://wpcy.com/mind/" target="_blank" rel="noopener noreferrer"') !== false && strpos($ws_off, '<span class="screen-reader-text">(opens in a new tab)</span>') !== false, 'Learn more link (off-site) opens in a new tab with noopener and a screen-reader note');
+check(strpos($ws_off, 'href="https://wpcy.com/mind/') !== false && strpos($ws_off, 'target="_blank" rel="noopener noreferrer"') !== false && strpos($ws_off, '<span class="screen-reader-text">(opens in a new tab)</span>') !== false, 'Learn more link (off-site) opens in a new tab with noopener and a screen-reader note');
 // Kit 0.3.0 claims core's settings_errors() on its pages (S7/S8), so WPSlug no longer hides core notices itself.
 check(!method_exists($admin030, 'hideDefaultNotices'), 'WPSlug no longer injects CSS to hide core settings notices (kit 0.3.0 claims them)');
 check(substr_count($main030, 'lib/wenpai-admin-ui/php/load.php') === 1, 'kit load.php is required exactly once, at plugin load time');

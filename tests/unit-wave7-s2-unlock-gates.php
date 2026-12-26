@@ -238,36 +238,21 @@ $assert($fw instanceof Wenpai_Admin_Settings, 'WPSlug settings framework boots')
 $GLOBALS['wpslug_w7_filters']['wenpai_is_wp_china_yes_active'] = [static fn() => false];
 $GLOBALS['wpslug_w7_filters']['wenpai_is_wpmind_active']       = [static fn() => false];
 
-$wpcy_html   = $fw->field_html('wpcy_suite_sync');
-$wpmind_html = $fw->field_html('wpmind_semantic_route');
-$assert(false !== strpos($wpcy_html, 'data-wenpai-unlock-gate="wp-china-yes"'), 'wpcy_suite_sync renders wp-china-yes unlock gate');
-$assert(false !== strpos($wpcy_html, 'data-wenpai-unlock-state="locked"'), 'wpcy_suite_sync gate state is locked');
-$assert(false !== strpos($wpcy_html, 'disabled'), 'wpcy_suite_sync toggle disabled when wp-china-yes inactive');
-$assert(false !== strpos($wpmind_html, 'data-wenpai-unlock-gate="wpmind"'), 'wpmind_semantic_route renders wpmind unlock gate');
-$assert(false !== strpos($wpmind_html, 'data-wenpai-unlock-state="locked"'), 'wpmind_semantic_route gate state is locked');
-$assert(false !== strpos($wpmind_html, 'disabled'), 'wpmind_semantic_route toggle disabled when wpmind inactive');
+$fields = $fw->fields();
+$assert(!isset($fields['wpcy_suite_sync']), 'dead no-op switch wpcy_suite_sync removed from settings schema');
+$assert(!isset($fields['wpmind_semantic_route']), 'dead no-op switch wpmind_semantic_route removed from settings schema');
 
-// 2. Server-side sanitize() rejects forged POST for locked fields.
-$GLOBALS['wpslug_w7_options']['wpslug_options'] = array_merge($settings->getDefaults(), [
-    'wpcy_suite_sync' => false,
-    'wpmind_semantic_route' => false,
-]);
-$forged = $fw->sanitize([
-    'wpcy_suite_sync' => '1',
-    'wpmind_semantic_route' => '1',
-]);
-$assert(false === $forged['wpcy_suite_sync'], 'server-side sanitize rejects forged wpcy_suite_sync when wp-china-yes inactive');
-$assert(false === $forged['wpmind_semantic_route'], 'server-side sanitize rejects forged wpmind_semantic_route when wpmind inactive');
+// 2. Kit ecosystem_card() renders clean Tier-1/2 upward funnel gates when inactive.
+$eco_locked = Wenpai_Admin_UI::ecosystem_card_html([
+    ['requires_plugin' => 'wp-china-yes', 'feature_title' => '文派叶子生态中枢'],
+    ['requires_plugin' => 'wpmind', 'feature_title' => '文派心思 AI 语义别名'],
+], ['caller_slug' => 'wpslug']);
+$assert(false !== strpos($eco_locked, 'data-wenpai-unlock-gate="wp-china-yes"'), 'ecosystem_card renders wp-china-yes upward funnel gate');
+$assert(false !== strpos($eco_locked, 'data-wenpai-unlock-gate="wpmind"'), 'ecosystem_card renders wpmind upward funnel gate');
 
-// 3. Unlocked states allow saving and render unlocked badge.
+// 3. Unlocked state switches badge to unlocked + 已联动 when active.
 $GLOBALS['wpslug_w7_filters']['wenpai_is_wp_china_yes_active'] = [static fn() => true];
 $GLOBALS['wpslug_w7_filters']['wenpai_is_wpmind_active']       = [static fn() => true];
-$saved = $fw->sanitize([
-    'wpcy_suite_sync' => '1',
-    'wpmind_semantic_route' => '1',
-]);
-$assert(true === $saved['wpcy_suite_sync'], 'server-side sanitize accepts wpcy_suite_sync when wp-china-yes active');
-$assert(true === $saved['wpmind_semantic_route'], 'server-side sanitize accepts wpmind_semantic_route when wpmind active');
 
 $unlocked = Wenpai_Admin_UI::unlock_gate_html(['requires_plugin' => 'wpmind']);
 $assert(false !== strpos($unlocked, 'data-wenpai-unlock-state="unlocked"') && false !== strpos($unlocked, '已联动'), 'unlock_gate switches to unlocked + 已联动 when active');
@@ -299,8 +284,8 @@ $ov_start  = strpos($page_src, 'if ("overview" === $tab)');
 $ov_end    = strpos($page_src, 'elseif ("settings" === $tab)');
 $ov_src    = (false !== $ov_start && false !== $ov_end) ? substr($page_src, $ov_start, $ov_end - $ov_start) : "";
 $close_pos = strpos($ov_src, "card_close_html()");
-$gate_pos  = strpos($ov_src, "Wenpai_Admin_UI::unlock_gate(");
-$assert(false !== $close_pos && false !== $gate_pos && $gate_pos > $close_pos, "Overview places wpmind unlock_gate after 运行状态 card_close_html()");
+$gate_pos  = strpos($ov_src, "Wenpai_Admin_UI::ecosystem_card(");
+$assert(false !== $close_pos && false !== $gate_pos && $gate_pos > $close_pos, "Overview places ecosystem_card after 运行状态 card_close_html()");
 $assert(false === strpos($page_src, '"state" => "accent"'), "templates/admin/page.php has zero accent-tinted card/row icons");
 $assert(false === strpos($trait_src, '"state" => "accent"') && false !== strpos($trait_src, "card_close_html()"), "renderPreviewCard uses calm muted icon, standard tip, and card_close_html()");
 $assert(false !== strpos($page_src, 'wenpai-tool-card--reset'), "Tools reset card uses kit wenpai-tool-card--reset class");

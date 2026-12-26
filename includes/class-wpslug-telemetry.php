@@ -11,6 +11,7 @@
 
 use WenPai\PluginCore\Ecosystem\EcoServiceGuard;
 use WenPai\PluginCore\Ecosystem\SuiteRegistrar;
+use WenPai\PluginCore\Telemetry\UsageBeacon;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -87,9 +88,9 @@ if ( ! class_exists( 'WPSlug_Telemetry', false ) ) {
 			if ( function_exists( 'update_option' ) ) {
 				update_option( self::OPT_IN_OPTION, $enabled ? 1 : 0, false );
 			}
-			if ( class_exists( '\WenPai\PluginCore\Ecosystem\EcoServiceGuard' ) ) {
-				$guard = new EcoServiceGuard( 'wpslug', array( 'telemetry_usage' ) );
-				$guard->set_service_enabled( 'telemetry_usage', $enabled );
+			if ( class_exists( '\WenPai\PluginCore\Ecosystem\EcoServiceGuard' ) && class_exists( '\WenPai\PluginCore\Telemetry\UsageBeacon' ) ) {
+				$guard = new EcoServiceGuard( 'wpslug', array( UsageBeacon::SERVICE_ID ) );
+				$guard->set_service_enabled( UsageBeacon::SERVICE_ID, $enabled );
 			}
 			if ( class_exists( '\WenPai\PluginCore\Ecosystem\SuiteRegistrar' ) ) {
 				$beacon = SuiteRegistrar::beacon( 'wpslug' );
@@ -141,8 +142,8 @@ if ( ! class_exists( 'WPSlug_Telemetry', false ) ) {
 					'plugin_name'       => $plugin_name,
 					'version'           => $version,
 					'homepage_url'      => 'https://wpcy.com/slug',
-					'docs_url'          => 'https://wpcy.com/slug',
-					'support_url'       => 'https://wpcy.com/support',
+					'docs_url'          => 'https://wpcy.com/document',
+					'support_url'       => 'https://meta.cyberforums.com/new-topic?category_id=2&tags=wpslug',
 					'multisite_profile' => 'M1',
 					'store'             => $store,
 					'diagnostics'       => array( __CLASS__, 'diagnostics_payload' ),
@@ -328,7 +329,11 @@ if ( ! class_exists( 'WPSlug_Telemetry', false ) ) {
 
 			if ( is_wp_error( $result ) ) {
 				if ( function_exists( 'wp_die' ) ) {
-					wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 403 ) );
+					$err_code = $result->get_error_code();
+					$err_msg  = 'wpslug_telemetry_bad_nonce' === $err_code
+						? __( '安全校验失败，请刷新页面后重试。', 'wpslug' )
+						: __( '您没有足够权限修改此设置。', 'wpslug' );
+					wp_die( esc_html( $err_msg ), '', array( 'response' => 403 ) );
 				}
 				return;
 			}

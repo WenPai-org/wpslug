@@ -66,9 +66,9 @@ trait WPSlug_Settings_Catalog_Trait
     public function getTranslationServices()
     {
         $services = [
-            "none" => __("None", "wpslug"),
-            "google" => __("Google Translate", "wpslug"),
-            "baidu" => __("Baidu Translate", "wpslug"),
+            "none" => __("不使用", "wpslug"),
+            "google" => __("Google 翻译", "wpslug"),
+            "baidu" => __("百度翻译", "wpslug"),
         ];
         
         // WenPai XinSi (WPMind) first; Google/Baidu stay as BYOK pipelines.
@@ -83,7 +83,7 @@ trait WPSlug_Settings_Catalog_Trait
             $services = array_merge(
                 [
                     "wpmind" => __(
-                        "XinSi AI (Recommended)",
+                        "文派心思",
                         "wpslug"
                     ),
                 ],
@@ -91,7 +91,7 @@ trait WPSlug_Settings_Catalog_Trait
             );
         } elseif ($wpmind_installed) {
             $services["wpmind"] = __(
-                "WenPai XinSi (WPMind) (Not Configured)",
+                "文派心思（待配置）",
                 "wpslug"
             );
         }

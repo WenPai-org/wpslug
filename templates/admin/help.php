@@ -95,7 +95,7 @@ Wenpai_Admin_UI::help_page(
 						'title' => sprintf(
 							/* translators: %s: Enable Plugin label */
 							__( '打开「%s」', 'wpslug' ),
-							__( 'Enable Plugin', 'wpslug' )
+							__( '启用转换', 'wpslug' )
 						),
 						'body'  => __( '关掉后新保存的不再改，已经写进文章的别名不动。', 'wpslug' ),
 					),
@@ -103,7 +103,7 @@ Wenpai_Admin_UI::help_page(
 						'title' => __( '选一种模式', 'wpslug' ),
 						'body'  => sprintf(
 							/* translators: 1: Local pinyin, 2: Multi-language translation, 3: Foreign Language Transliteration */
-							__( '%1$s、%2$s或%3$s。没装心思时没有语义拼音。', 'wpslug' ),
+							__( '%1$s、%2$s或%3$s。未安装文派心思时不显示语义拼音。', 'wpslug' ),
 							__( 'Local pinyin', 'wpslug' ),
 							__( 'Multi-language translation', 'wpslug' ),
 							__( 'Foreign Language Transliteration', 'wpslug' )
@@ -126,20 +126,20 @@ Wenpai_Admin_UI::help_page(
 						'body'  => __( '概览查看开关与范围；设置支持简单与高级分组保存；工具提供独立预览和重置；批量改已有内容在文章列表执行。', 'wpslug' ),
 					),
 					array(
-						'title' => __( 'Local pinyin', 'wpslug' ),
-						'body'  => __( '本插件按字转拼音。没装心思时也用这个。', 'wpslug' ),
+						'title' => __( '本地拼音', 'wpslug' ),
+						'body'  => __( '本插件按字转拼音，未安装文派心思时默认使用。', 'wpslug' ),
 					),
 					array(
-						'title' => __( 'Multi-language translation', 'wpslug' ),
+						'title' => __( '多语言翻译', 'wpslug' ),
 						'body'  => __( '标题先译成目标语言再生成别名。可复用文派心思或自备翻译密钥。', 'wpslug' ),
 					),
 					array(
-						'title' => __( 'Foreign Language Transliteration', 'wpslug' ),
+						'title' => __( '外语音译', 'wpslug' ),
 						'body'  => __( '西里尔、阿拉伯、希腊等字母转成拉丁字母。', 'wpslug' ),
 					),
 					array(
-						'title' => __( 'Semantic pinyin', 'wpslug' ),
-						'body'  => __( '用文派心思按词语分词生成拼音，安装并启用心思后自动出现。', 'wpslug' ),
+						'title' => __( '语义拼音', 'wpslug' ),
+						'body'  => __( '通过文派心思按词义分词生成拼音，安装并启用文派心思后自动出现。', 'wpslug' ),
 					),
 				),
 			),
@@ -153,7 +153,7 @@ Wenpai_Admin_UI::help_page(
 						'title' => sprintf(
 							/* translators: %s: Enable Plugin label */
 							__( '关掉「%s」后，已经写进文章的别名会怎样？', 'wpslug' ),
-							__( 'Enable Plugin', 'wpslug' )
+							__( '启用转换', 'wpslug' )
 						),
 						'body'  => __( '不动。新保存的不再改。模式和三项开关会立刻藏起来，保存过的值还在。', 'wpslug' ),
 					),
@@ -201,19 +201,18 @@ Wenpai_Admin_UI::help_page(
 );
 
 if ( method_exists( 'Wenpai_Admin_UI', 'affiliated_plugins' ) ) {
-	echo '<div class="wpslug-affiliated-wrap">';
 	Wenpai_Admin_UI::affiliated_plugins(
-		[
-			"current_slug" => "wpslug",
-			"only" => ["wp-china-yes", "wpmind"],
-			"synergies" => [
-				"wp-china-yes" => __( '共享文派生态中枢、菜单收纳、白标配置与全站诊断汇总。', 'wpslug' ),
-				"wpmind"       => __( '为语义拼音与多语言英文别名提供统一 AI 模型路由，免重复填写密钥。', 'wpslug' ),
-			],
-			"show_all_drawer" => false,
-			"show_partners" => false,
-			"whitelabel" => $wpslug_wl,
-		]
+		array(
+			'current_slug'    => 'wpslug',
+			'only'            => array( 'wp-china-yes', 'wpmind', 'wpbridge' ),
+			'synergies'       => array(
+				'wp-china-yes' => __( '共享文派生态中枢、菜单收纳、白标配置与全站诊断汇总。', 'wpslug' ),
+				'wpmind'       => __( '为语义拼音与多语言英文别名提供统一 AI 模型路由，免重复填写密钥。', 'wpslug' ),
+				'wpbridge'     => __( '提供稳定的文派生态插件更新分发与版本校验通道。', 'wpslug' ),
+			),
+			'show_all_drawer' => false,
+			'show_partners'   => false,
+			'whitelabel'      => $wpslug_wl,
+		)
 	);
-	echo '</div>';
 }

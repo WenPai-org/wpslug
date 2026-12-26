@@ -291,5 +291,19 @@ $admin->enqueueBlockEditorAssets();
 $assert(!isset($GLOBALS['wpslug_w7_styles'][Wenpai_Admin_Loader::EMBED_HANDLE]), 'block editor does not enqueue wenpai-admin-ui-embed');
 $assert(!isset($GLOBALS['wpslug_w7_styles'][Wenpai_Admin_Loader::STYLE_HANDLE]), 'block editor does not enqueue full wenpai-admin-ui');
 
+// 6. Overview places wpmind unlock_gate AFTER card_close_html() (never wedged inside 运行状态 rows),
+// and all cards use unified calm headers (zero state => accent blue card icons, zero raw </section> in preview).
+$page_src  = (string) file_get_contents(WPSLUG_PLUGIN_DIR . "templates/admin/page.php");
+$trait_src = (string) file_get_contents(WPSLUG_PLUGIN_DIR . "includes/admin/trait-wpslug-admin-page.php");
+$ov_start  = strpos($page_src, 'if ("overview" === $tab)');
+$ov_end    = strpos($page_src, 'elseif ("settings" === $tab)');
+$ov_src    = (false !== $ov_start && false !== $ov_end) ? substr($page_src, $ov_start, $ov_end - $ov_start) : "";
+$close_pos = strpos($ov_src, "card_close_html()");
+$gate_pos  = strpos($ov_src, "Wenpai_Admin_UI::unlock_gate(");
+$assert(false !== $close_pos && false !== $gate_pos && $gate_pos > $close_pos, "Overview places wpmind unlock_gate after 运行状态 card_close_html()");
+$assert(false === strpos($page_src, '"state" => "accent"'), "templates/admin/page.php has zero accent-tinted card/row icons");
+$assert(false === strpos($trait_src, '"state" => "accent"') && false !== strpos($trait_src, "card_close_html()"), "renderPreviewCard uses calm muted icon, standard tip, and card_close_html()");
+$assert(false !== strpos($page_src, 'wenpai-tool-card--reset'), "Tools reset card uses kit wenpai-tool-card--reset class");
+
 echo "PASS wpslug wave7-s2-unlock-gates: {$passed} passed, {$failed} failed\n";
 exit($failed > 0 ? 1 : 0);

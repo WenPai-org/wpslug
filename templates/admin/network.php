@@ -131,8 +131,8 @@ Wenpai_Admin_Shell::page_head(
 		$wpslug_net_card_open = Wenpai_Admin_UI::card_open_html(
 			array(
 				'title' => __( '全网默认转换策略与字段锁', 'wpslug' ),
-				'sub'   => __( '未锁定字段允许子站独立覆盖；勾选「锁定全网」后子站保存将被服务端拦截。', 'wpslug' ),
-				'tile'  => false,
+				'tip'   => __( '未锁定字段允许子站独立覆盖；勾选「锁定全网」后子站保存将被服务端拦截。', 'wpslug' ),
+				'icon'  => 'globe',
 			)
 		);
 		echo $wpslug_net_card_open; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
@@ -196,8 +196,8 @@ Wenpai_Admin_Shell::page_head(
 		$wpslug_vis_card = Wenpai_Admin_UI::card_open_html(
 			array(
 				'title' => __( '子站后台菜单可见性', 'wpslug' ),
-				'sub'   => __( '在文派多站点网络中统一隐藏或开放子站管理员的菜单入口。', 'wpslug' ),
-				'tile'  => false,
+				'tip'   => __( '在文派多站点网络中统一隐藏或开放子站管理员的菜单入口。', 'wpslug' ),
+				'icon'  => 'equalizer',
 			)
 		);
 		echo $wpslug_vis_card; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.

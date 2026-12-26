@@ -516,8 +516,8 @@ $help_normal = Wenpai_Admin_UI::help_page_html([
 ]);
 $assert(
     strpos($help_normal, 'data-wenpai-telemetry-card="1"') !== false
-    && strpos($help_normal, 'updates.wenpai.net') !== false,
-    'Help page renders D-54 opt-in telemetry card targeting updates.wenpai.net'
+    && strpos($help_normal, 'updates.wenpai.net') === false,
+    'Help page renders D-54 opt-in telemetry card without leaking internal hostname'
 );
 
 $GLOBALS['__gt_state']['whitelabel'] = true;

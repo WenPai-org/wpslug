@@ -346,8 +346,8 @@ if ( ! class_exists( 'WPSlug_Multisite_UI', false ) ) {
 			$open    = Wenpai_Admin_UI::card_open_html(
 				array(
 					'title' => __( '文派多站点字段来源', 'wpslug' ),
-					'sub'   => __( '标注当前子站关键项是继承全网策略、子站自定义还是全网锁定。', 'wpslug' ),
-					'tile'  => false,
+					'tip'   => __( '标注当前子站关键项是继承全网策略、子站自定义还是全网锁定。', 'wpslug' ),
+					'icon'  => 'info',
 				)
 			);
 			echo $open; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.

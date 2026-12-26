@@ -283,30 +283,27 @@ trait WPSlug_Admin_Page_Trait
 
     private function renderPreviewCard()
     {
-        ?>
-        <?php
         $wpslug_ui_html = Wenpai_Admin_UI::card_open_html([
             "class" => "wpslug-preview",
             "title" => __("Preview", "wpslug"),
-            "sub" => __("Test your conversion settings with live preview.", "wpslug"),
+            "tip" => __("Test your conversion settings with live preview.", "wpslug"),
             "icon" => "eye",
-            "state" => "accent",
         ]);
         echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
         ?>
           <div class="wpslug-preview-fields">
-            <div class="field">
-              <label class="field-label" for="wpslug-preview-input"><?php esc_html_e("原文", "wpslug"); ?></label>
+            <div class="field wenpai-field--row wenpai-field--center">
+              <div class="field-label"><label class="wenpai-field__label" for="wpslug-preview-input"><?php esc_html_e("原文", "wpslug"); ?></label></div>
               <div class="field-ctl"><input type="search" id="wpslug-preview-input" placeholder="<?php esc_attr_e("Enter text to preview conversion...", "wpslug"); ?>" autocomplete="off"></div>
             </div>
-            <div class="field" id="wpslug-preview-result-row" hidden>
-              <div class="field-label" id="wpslug-preview-result-label"><?php esc_html_e("Slug", "wpslug"); ?></div>
+            <div class="field wenpai-field--row wenpai-field--center" id="wpslug-preview-result-row" hidden>
+              <div class="field-label" id="wpslug-preview-result-label"><span class="wenpai-field__label"><?php esc_html_e("Slug", "wpslug"); ?></span></div>
               <div class="field-ctl"><div class="preview-out" id="wpslug-preview-result" role="status" aria-live="polite" aria-labelledby="wpslug-preview-result-label"></div></div>
             </div>
           </div>
           <p class="meta"><?php esc_html_e("不写进文章。输入后直接显示。", "wpslug"); ?></p>
-        </section>
         <?php
+        echo Wenpai_Admin_UI::card_close_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
     }
 
     public function displayAdminPage()

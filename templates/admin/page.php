@@ -142,12 +142,11 @@ Wenpai_Admin_Shell::open([
       <?php
       $wpslug_ui_html = Wenpai_Admin_UI::card_open_html([
           "title" => __("运行状态", "wpslug"),
-          "tile" => false,
+          "icon" => "flash",
       ]);
       echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
       $wpslug_ui_html = Wenpai_Admin_UI::row_html([
           "icon" => "flash",
-          "state" => $wpslug_enabled ? "ok" : "warn",
           "title" => __("转换模式", "wpslug"),
           "tip" => __("可在设置页切换本地拼音、语义拼音、多语言翻译或外语音译。", "wpslug"),
           "desc" => $wpslug_enabled ? ($wpslug_modes[$wpslug_conv] ?? $wpslug_conv) : __("未启用。", "wpslug"),
@@ -157,6 +156,18 @@ Wenpai_Admin_Shell::open([
           ],
       ]);
       echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
+
+      $wpslug_scope_text = !empty($wpslug_types)
+          ? implode(" / ", $wpslug_types)
+          : __("全部公开文章类型", "wpslug");
+      $wpslug_ui_html = Wenpai_Admin_UI::row_html([
+          "icon" => "info",
+          "title" => __("文章类型范围", "wpslug"),
+          "tip" => __("未勾选任何文章类型时，默认作用于全部公开文章类型；可在高级设置「内容类型」中调整。", "wpslug"),
+          "right_html" => '<span class="scope">' . esc_html($wpslug_scope_text) . '</span>',
+      ]);
+      echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
+      echo Wenpai_Admin_UI::card_close_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
 
       if ($wpslug_mind || $wpslug_mind_installed || !($wpslug_wl && !empty($wpslug_display["hide_links"]))) {
           Wenpai_Admin_UI::unlock_gate([
@@ -173,19 +184,6 @@ Wenpai_Admin_Shell::open([
               "whitelabel" => $wpslug_wl,
           ]);
       }
-
-      $wpslug_scope_text = !empty($wpslug_types)
-          ? implode(" / ", $wpslug_types)
-          : __("全部公开文章类型", "wpslug");
-      $wpslug_ui_html = Wenpai_Admin_UI::row_html([
-          "icon" => "info",
-          "state" => "ok",
-          "title" => __("文章类型范围", "wpslug"),
-          "tip" => __("未勾选任何文章类型时，默认作用于全部公开文章类型；可在高级设置「内容类型」中调整。", "wpslug"),
-          "right_html" => '<span class="scope">' . esc_html($wpslug_scope_text) . '</span>',
-      ]);
-      echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
-      echo Wenpai_Admin_UI::card_close_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
       ?>
     </div>
 
@@ -239,26 +237,30 @@ Wenpai_Admin_Shell::open([
       }
       ?>
         <?php if ("simple" === $mode) : ?>
-        <section class="card wpslug-simple">
-          <?php
-          $wpslug_fw = $this->settings->getFramework();
-          $wpslug_on_attrs = $wpslug_fw ? $wpslug_fw->depends_on_attrs(["field" => "enable_conversion", "value" => true]) : "";
-          $wpslug_control = "";
-          if ($wpslug_fw) {
-              ob_start();
-              $wpslug_fw->render_control("enable_conversion", ["labelledby" => "wpslug-row-enable_conversion-t"]);
-              $wpslug_control = (string) ob_get_clean();
-          }
-          $wpslug_ui_html = Wenpai_Admin_UI::row_html([
-              "icon" => "flash",
-              "state" => "accent",
-              "title" => __("Enable Plugin", "wpslug"),
-              "title_id" => "wpslug-row-enable_conversion-t",
-              "tip" => __("Enable automatic slug conversion for your content", "wpslug"),
-              "control_html" => $wpslug_control,
-          ]);
-          echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
-          ?>
+        <?php
+        $wpslug_ui_html = Wenpai_Admin_UI::card_open_html([
+            "class" => "wpslug-simple",
+            "title" => __("转换设置", "wpslug"),
+            "icon" => "equalizer",
+        ]);
+        echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
+        $wpslug_fw = $this->settings->getFramework();
+        $wpslug_on_attrs = $wpslug_fw ? $wpslug_fw->depends_on_attrs(["field" => "enable_conversion", "value" => true]) : "";
+        $wpslug_control = "";
+        if ($wpslug_fw) {
+            ob_start();
+            $wpslug_fw->render_control("enable_conversion", ["labelledby" => "wpslug-row-enable_conversion-t"]);
+            $wpslug_control = (string) ob_get_clean();
+        }
+        $wpslug_ui_html = Wenpai_Admin_UI::row_html([
+            "icon" => "flash",
+            "title" => __("Enable Plugin", "wpslug"),
+            "title_id" => "wpslug-row-enable_conversion-t",
+            "tip" => __("Enable automatic slug conversion for your content", "wpslug"),
+            "control_html" => $wpslug_control,
+        ]);
+        echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
+        ?>
           <div class="wpslug-on-group"<?php echo $wpslug_on_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kit-escaped data attributes. ?>>
           <div class="wpslug-mode-field">
             <?php if ($wpslug_fw) { $wpslug_fw->render_field("conversion_mode"); } ?>
@@ -303,7 +305,7 @@ Wenpai_Admin_Shell::open([
           <div class="card-foot">
             <button type="submit" class="btn btn-primary"><?php esc_html_e("保存设置", "wpslug"); ?></button>
           </div>
-        </section>
+        <?php echo Wenpai_Admin_UI::card_close_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper. ?>
         <?php else : ?>
         <?php
         $wpslug_renderers = [
@@ -326,9 +328,8 @@ Wenpai_Admin_Shell::open([
             }
             $wpslug_ui_html = Wenpai_Admin_UI::card_open_html([
                 "title" => $wpslug_meta["label"],
-                "sub" => $wpslug_meta["sub"],
+                "tip" => $wpslug_meta["sub"],
                 "icon" => $wpslug_meta["icon"],
-                "state" => "accent",
                 "attrs" => $wpslug_card_attrs,
             ]);
             echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
@@ -373,10 +374,10 @@ Wenpai_Admin_Shell::open([
       <?php $this->renderPreviewCard(); ?>
       <?php
       $wpslug_ui_html = Wenpai_Admin_UI::card_open_html([
+          "class" => "wenpai-tool-card wenpai-tool-card--reset",
           "title" => __("Reset to Defaults", "wpslug"),
-          "sub" => __("把本插件的设置恢复为默认值，不可撤销。", "wpslug"),
-          "icon" => "info",
-          "state" => "bad",
+          "tip" => __("把本插件的设置恢复为默认值，不可撤销。", "wpslug"),
+          "icon" => "refresh",
       ]);
       echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
       ?>

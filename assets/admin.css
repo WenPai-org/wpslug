@@ -27,8 +27,8 @@
     font-size: var(--wenpai-text-caption);
 }
 
-/* Simple settings card: stack conversion mode label above choice cards and preserve row dividers. */
-body.wenpai-ui-page .wenpai-app .wpslug-simple .field {
+/* Simple settings card: stack conversion mode label above choice cards and keep standard 2-column rows for other fields. */
+body.wenpai-ui-page .wenpai-app .wpslug-simple .wpslug-mode-field .field {
     grid-template-columns: 1fr;
     gap: var(--wenpai-space-2);
 }
@@ -75,13 +75,9 @@ body.wenpai-ui-page .wenpai-app .wpslug-simple > .card-foot {
     padding-top: var(--wenpai-space-3);
 }
 
-/* Live preview card fields inside settings and tools tabs. */
+/* Live preview card fields inside settings and tools tabs: align with standard kit 2-column field hairline rhythm. */
 body.wenpai-ui-page .wenpai-app .wpslug-preview-fields .field {
-    grid-template-columns: 1fr;
-    gap: var(--wenpai-space-2);
-    border-top: 0;
-    padding-top: 0;
-    padding-bottom: var(--wenpai-space-3);
+    margin: 0;
 }
 
 body.wenpai-ui-page .wenpai-app .wpslug-preview-fields input[type="search"],
@@ -119,9 +115,13 @@ body.wenpai-ui-page .wenpai-app .wpslug-api-actions {
     margin-top: var(--wenpai-space-2);
 }
 
-body.wenpai-ui-page .wenpai-app .wpslug-wpmind-s1 {
-    border-bottom: 1px solid var(--wenpai-line-soft);
-    margin-bottom: var(--wenpai-space-2);
+
+/* Canonical bottom Overview S2 unlock gate: align geometry & padding with kit cards. */
+body.wenpai-ui-page .wenpai-app[data-wenpai-product="wpslug"] .wenpai-stack > .wenpai-unlock-gate {
+    padding: var(--wenpai-space-5) var(--wenpai-space-7);
+    border-color: var(--wenpai-line-card);
+    border-radius: var(--wenpai-radius);
+    background: var(--wenpai-card);
 }
 
 /* Help tab affiliated plugins spacing below Wenpai_Admin_UI::help_page(). */

@@ -185,7 +185,11 @@ trait WPSlug_Admin_Page_Trait
             $brand = "" !== (string) ($display["brand"] ?? "") ? (string) $display["brand"] : __("文派素格", "wpslug");
             $wpmind_url = class_exists("WPSlug_Suite_Integration", false) ? WPSlug_Suite_Integration::wpmind_settings_url() : admin_url("admin.php?page=wpmind"); // wenpai-lint-disable-line plugin-rules -- WPMind top-level hub fallback when suite/menu helper is absent.
             $link = '<a href="' . esc_url($wpmind_url) . '">' . esc_html(!empty($display["whitelabel"]) ? __("AI 服务设置", "wpslug") : __("文派心思设置", "wpslug")) . "</a>";
-            echo '<div class="notice notice-warning is-dismissible"><p>' . sprintf(esc_html__("AI 服务调用暂不可用，%s 已自动回退本地拼音以确保保存不中断。", "wpslug"), esc_html($brand)) . " " . sprintf(esc_html__("可在 %s 检查模型通道，或改用自有翻译密钥。", "wpslug"), $link) . "</p></div>"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $link is pre-escaped.
+            /* translators: %s: Plugin brand name. */
+            $msg1 = sprintf(esc_html__("AI 服务调用暂不可用，%s 已自动回退本地拼音以确保保存不中断。", "wpslug"), esc_html($brand));
+            /* translators: %s: AI settings link HTML. */
+            $msg2 = sprintf(esc_html__("可在 %s 检查模型通道，或改用自有翻译密钥。", "wpslug"), $link);
+            echo '<div class="notice notice-warning is-dismissible"><p>' . $msg1 . " " . $msg2 . "</p></div>"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $msg1/$msg2 are pre-escaped.
         }
     }
 

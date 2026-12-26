@@ -51,7 +51,7 @@ $wpslug_icon = static function ($n) {
 };
 $wpslug_wpmind_url = class_exists("WPSlug_Suite_Integration", false)
     ? WPSlug_Suite_Integration::wpmind_settings_url()
-    : admin_url("admin.php?page=wpmind");
+    : admin_url("admin.php?page=wpmind"); // wenpai-lint-disable-line plugin-rules -- WPMind top-level hub fallback when suite/menu helper is absent.
 
 if ($wpslug_wl && !empty($wpslug_display["hide_logo"])) {
     $wpslug_mark_html = "";

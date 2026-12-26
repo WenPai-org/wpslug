@@ -180,7 +180,7 @@ trait WPSlug_Admin_Page_Trait
         if (is_array($quota)) {
             $wpmind_url = class_exists("WPSlug_Suite_Integration", false)
                 ? WPSlug_Suite_Integration::wpmind_settings_url()
-                : admin_url("admin.php?page=wpmind");
+                : admin_url("admin.php?page=wpmind"); // wenpai-lint-disable-line plugin-rules -- WPMind top-level hub fallback when suite/menu helper is absent.
             echo '<div class="notice notice-warning is-dismissible"><p>';
             echo esc_html__(
                 "WPMind quota or budget was exceeded while generating a slug. WPSlug fell back to local pinyin so the save was not blocked.",
@@ -412,7 +412,7 @@ trait WPSlug_Admin_Page_Trait
         }
         $wpmind_url = class_exists("WPSlug_Suite_Integration", false)
             ? WPSlug_Suite_Integration::wpmind_settings_url()
-            : admin_url("admin.php?page=wpmind");
+            : admin_url("admin.php?page=wpmind"); // wenpai-lint-disable-line plugin-rules -- WPMind top-level hub fallback when suite/menu helper is absent.
 
         Wenpai_Admin_UI::unlock_gate([
             "requires_plugin" => "wpmind",

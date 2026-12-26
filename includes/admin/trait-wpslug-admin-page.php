@@ -104,10 +104,10 @@ trait WPSlug_Admin_Page_Trait
         $wl = !empty($display["whitelabel"]);
         $menu_label = "" !== (string) ($display["menu_label"] ?? "")
             ? (string) $display["menu_label"]
-            : ($wl ? __("别名", "wpslug") : __("Slug", "wpslug"));
-        $page_title = $wl && "" !== (string) ($display["brand"] ?? "")
+            : ($wl ? __("别名", "wpslug") : __("素格", "wpslug"));
+        $page_title = "" !== (string) ($display["brand"] ?? "")
             ? (string) $display["brand"]
-            : __("WPSlug Settings", "wpslug");
+            : __("文派素格", "wpslug");
 
         if (class_exists("Wenpai_Admin_Menu", false)) {
             $hook = Wenpai_Admin_Menu::register([
@@ -165,39 +165,27 @@ trait WPSlug_Admin_Page_Trait
 
     public function showAdminNotices()
     {
-        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only admin status parameters.
-        if (isset($_GET["page"]) && "wpslug" === sanitize_key(wp_unslash($_GET["page"]))) {
-            if (isset($_GET["wpslug-error"])) {
-                $error_message = sanitize_text_field(wp_unslash($_GET["wpslug-error"]));
-                echo '<div class="notice notice-error is-dismissible"><p>' .
-                    esc_html($error_message) .
-                    "</p></div>";
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Allowlisted admin notice codes.
+        if (isset($_GET["page"], $_GET["wpslug-error"]) && "wpslug" === sanitize_key(wp_unslash($_GET["page"]))) {
+            $code = sanitize_key(wp_unslash($_GET["wpslug-error"]));
+            $map = [
+                "invalid_nonce" => __("安全校验失败，请刷新页面后重试。", "wpslug"),
+                "permission_denied" => __("您没有权限执行此操作。", "wpslug"),
+                "reset_failed" => __("重置设置失败，请重试。", "wpslug"),
+                "api_test_failed" => __("翻译接口测试失败，请检查配置。", "wpslug"),
+                "save_failed" => __("保存设置失败，请检查填写内容。", "wpslug"),
+            ];
+            if (isset($map[$code])) {
+                echo '<div class="notice notice-error is-dismissible"><p>' . esc_html($map[$code]) . "</p></div>";
             }
         }
         // phpcs:enable WordPress.Security.NonceVerification.Recommended
-
-        $quota = $this->settings->pullWpmindQuotaNotice();
-        if (is_array($quota)) {
-            $wpmind_url = class_exists("WPSlug_Suite_Integration", false)
-                ? WPSlug_Suite_Integration::wpmind_settings_url()
-                : admin_url("admin.php?page=wpmind"); // wenpai-lint-disable-line plugin-rules -- WPMind top-level hub fallback when suite/menu helper is absent.
-            echo '<div class="notice notice-warning is-dismissible"><p>';
-            echo esc_html__(
-                "WPMind quota or budget was exceeded while generating a slug. WPSlug fell back to local pinyin so the save was not blocked.",
-                "wpslug"
-            );
-            echo " ";
-            printf(
-                /* translators: %s: WPMind settings URL. */
-                esc_html__(
-                    "Top up credits or switch to your own API key in %s.",
-                    "wpslug"
-                ),
-                '<a href="' . esc_url($wpmind_url) . '">' .
-                    esc_html__("WPMind settings", "wpslug") .
-                    "</a>"
-            );
-            echo "</p></div>";
+        if (is_array($this->settings->pullWpmindQuotaNotice())) {
+            $display = class_exists("WPSlug_Suite_Integration", false) ? WPSlug_Suite_Integration::display() : ["brand" => "文派素格", "whitelabel" => false];
+            $brand = "" !== (string) ($display["brand"] ?? "") ? (string) $display["brand"] : __("文派素格", "wpslug");
+            $wpmind_url = class_exists("WPSlug_Suite_Integration", false) ? WPSlug_Suite_Integration::wpmind_settings_url() : admin_url("admin.php?page=wpmind"); // wenpai-lint-disable-line plugin-rules -- WPMind top-level hub fallback when suite/menu helper is absent.
+            $link = '<a href="' . esc_url($wpmind_url) . '">' . esc_html(!empty($display["whitelabel"]) ? __("AI 服务设置", "wpslug") : __("文派心思设置", "wpslug")) . "</a>";
+            echo '<div class="notice notice-warning is-dismissible"><p>' . sprintf(esc_html__("AI 服务调用暂不可用，%s 已自动回退本地拼音以确保保存不中断。", "wpslug"), esc_html($brand)) . " " . sprintf(esc_html__("可在 %s 检查模型通道，或改用自有翻译密钥。", "wpslug"), $link) . "</p></div>"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $link is pre-escaped.
         }
     }
 
@@ -285,8 +273,8 @@ trait WPSlug_Admin_Page_Trait
     {
         $wpslug_ui_html = Wenpai_Admin_UI::card_open_html([
             "class" => "wpslug-preview",
-            "title" => __("Preview", "wpslug"),
-            "tip" => __("Test your conversion settings with live preview.", "wpslug"),
+            "title" => __("实时预览", "wpslug"),
+            "tip" => __("输入测试标题，即时查看当前规则生成的别名。", "wpslug"),
             "icon" => "eye",
         ]);
         echo $wpslug_ui_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Wenpai_Admin_UI helper.
@@ -294,10 +282,10 @@ trait WPSlug_Admin_Page_Trait
           <div class="wpslug-preview-fields">
             <div class="field wenpai-field--row wenpai-field--center">
               <div class="field-label"><label class="wenpai-field__label" for="wpslug-preview-input"><?php esc_html_e("原文", "wpslug"); ?></label></div>
-              <div class="field-ctl"><input type="search" id="wpslug-preview-input" placeholder="<?php esc_attr_e("Enter text to preview conversion...", "wpslug"); ?>" autocomplete="off"></div>
+              <div class="field-ctl"><input type="search" id="wpslug-preview-input" placeholder="<?php esc_attr_e("输入标题以预览转换结果…", "wpslug"); ?>" autocomplete="off"></div>
             </div>
             <div class="field wenpai-field--row wenpai-field--center" id="wpslug-preview-result-row" hidden>
-              <div class="field-label" id="wpslug-preview-result-label"><span class="wenpai-field__label"><?php esc_html_e("Slug", "wpslug"); ?></span></div>
+              <div class="field-label" id="wpslug-preview-result-label"><span class="wenpai-field__label"><?php esc_html_e("别名", "wpslug"); ?></span></div>
               <div class="field-ctl"><div class="preview-out" id="wpslug-preview-result" role="status" aria-live="polite" aria-labelledby="wpslug-preview-result-label"></div></div>
             </div>
           </div>
@@ -421,9 +409,11 @@ trait WPSlug_Admin_Page_Trait
             "active_desc" => $wpmind_ready
                 ? ($wl ? __("已联动全站统一 AI 模型路由。", "wpslug") : __("已联动文派心思统一模型路由。", "wpslug"))
                 : __("已启用，完成模型配置后即可使用。", "wpslug"),
+            "caller_slug" => "wpslug",
+            "active_status_state" => $wpmind_ready ? "ok" : "warn",
             "active_status_label" => $wpmind_ready
                 ? ($wl ? __("已联动 AI 服务", "wpslug") : __("已联动文派心思", "wpslug"))
-                : __("已启用 · 待配置", "wpslug"),
+                : __("待配置", "wpslug"),
             "cta_label" => __("了解文派心思", "wpslug"),
             "manage_url" => $wpmind_url,
             "manage_label" => $wpmind_ready
@@ -442,25 +432,19 @@ trait WPSlug_Admin_Page_Trait
     private function renderTranslationSettings($options)
     {
         $this->renderWpmindTranslationSlot();
-        if (class_exists("WPSlug_Suite_Integration", false) && WPSlug_Suite_Integration::is_wpmind_installed_active() && !WPSlug_Suite_Integration::is_wpmind_available()) {
-            include WPSLUG_PLUGIN_DIR . "templates/admin/wpmind-semantic-route-disabled.php";
-        } else {
-            $this->field("wpmind_semantic_route");
-        }
         $this->field("translation_service");
         $this->field("translation_source_lang");
         $this->field("translation_target_lang");
         ?>
         <?php $this->field("google_api_key"); ?>
         <div class="wpslug-api-actions"<?php echo $this->dependsAttrs(["field" => "translation_service", "value" => "google"]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-            <a href="https://cloud.google.com/translate/docs/setup" target="_blank" rel="noopener noreferrer"><?php esc_html_e("Get API Key", "wpslug"); ?><span class="screen-reader-text"><?php esc_html_e("(opens in a new tab)", "wpslug"); ?></span></a>
+            <a href="https://cloud.google.com/translate/docs/setup" target="_blank" rel="noopener noreferrer"><?php esc_html_e("获取密钥", "wpslug"); ?><span class="screen-reader-text"><?php esc_html_e("(opens in a new tab)", "wpslug"); ?></span></a>
         </div>
         <?php $this->field("baidu_app_id"); ?>
         <?php $this->field("baidu_secret_key"); ?>
         <div class="wpslug-api-actions"<?php echo $this->dependsAttrs(["field" => "translation_service", "value" => "baidu"]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-            <a href="https://fanyi-api.baidu.com/doc/21" target="_blank" rel="noopener noreferrer"><?php esc_html_e("Get API Key", "wpslug"); ?><span class="screen-reader-text"><?php esc_html_e("(opens in a new tab)", "wpslug"); ?></span></a>
+            <a href="https://fanyi-api.baidu.com/doc/21" target="_blank" rel="noopener noreferrer"><?php esc_html_e("获取密钥", "wpslug"); ?><span class="screen-reader-text"><?php esc_html_e("(opens in a new tab)", "wpslug"); ?></span></a>
         </div>
-        <?php $this->field("wpmind_status"); ?>
         <?php
     }
 

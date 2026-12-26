@@ -66,12 +66,14 @@ if ( ! class_exists( 'WPSlug_Multisite_UI', false ) ) {
 			if ( ! function_exists( 'add_submenu_page' ) ) {
 				return;
 			}
-			$brand = function_exists( 'wpslug_brand_name' ) ? wpslug_brand_name() : '文派素格';
+			$display    = class_exists( 'WPSlug_Suite_Integration', false ) ? WPSlug_Suite_Integration::display() : array();
+			$wl         = ! empty( $display['whitelabel'] );
+			$brand      = ! empty( $display['brand'] ) ? (string) $display['brand'] : ( function_exists( 'wpslug_brand_name' ) ? wpslug_brand_name() : '文派素格' );
+			$menu_label = ! empty( $display['menu_label'] ) ? (string) $display['menu_label'] : ( $wl ? __( '别名', 'wpslug' ) : __( '素格', 'wpslug' ) );
 			add_submenu_page(
 				'settings.php',
-				/* translators: %s: Plugin brand name. */
-				sprintf( __( '%s · 文派多站点网络设置', 'wpslug' ), $brand ),
-				__( '别名（多站点）', 'wpslug' ),
+				$brand,
+				$menu_label,
 				'manage_network_options',
 				self::MENU_SLUG,
 				array( __CLASS__, 'render_network_page' )
@@ -226,7 +228,7 @@ if ( ! class_exists( 'WPSlug_Multisite_UI', false ) ) {
 				Wenpai_Admin_UI::multisite_scope_banner(
 					array(
 						'scope' => 'network',
-						'title' => __( '文派多站点 · 全网默认策略', 'wpslug' ),
+						'title' => __( '文派多站点全网默认策略', 'wpslug' ),
 						'desc'  => __( '此处保存为全网默认配置；勾选「锁定全网」的字段将禁止子站修改。', 'wpslug' ),
 					)
 				);
@@ -237,7 +239,7 @@ if ( ! class_exists( 'WPSlug_Multisite_UI', false ) ) {
 			Wenpai_Admin_UI::multisite_scope_banner(
 				array(
 					'scope'           => 'site',
-					'title'           => __( '文派多站点 · 当前子站配置', 'wpslug' ),
+					'title'           => __( '文派多站点当前子站配置', 'wpslug' ),
 					'locked_count'    => $summary['locked'],
 					'inherited_count' => $summary['inherited'],
 					'network_url'     => self::network_settings_url(),
@@ -429,7 +431,11 @@ if ( ! class_exists( 'WPSlug_Multisite_UI', false ) ) {
 
 			if ( is_wp_error( $result ) ) {
 				if ( function_exists( 'wp_die' ) ) {
-					wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 403 ) );
+					$err_code = $result->get_error_code();
+					$err_msg  = 'wpslug_network_bad_nonce' === $err_code
+						? __( '安全校验失败，请刷新页面后重试。', 'wpslug' )
+						: __( '需要多站点网络超级管理员权限才可修改此设置。', 'wpslug' );
+					wp_die( esc_html( $err_msg ), '', array( 'response' => 403 ) );
 				}
 				return;
 			}

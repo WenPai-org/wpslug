@@ -4,7 +4,7 @@
 .wpslug-slug {
     background: var(--wenpai-line-soft);
     padding: var(--wenpai-space-0-5) var(--wenpai-space-2);
-    border-radius: var(--wenpai-radius-xs);
+    border-radius: var(--wenpai-radius-sm);
     font-family: var(--wenpai-font-mono);
     font-size: var(--wenpai-text-caption);
     color: var(--wenpai-ink);
@@ -122,11 +122,6 @@ body.wenpai-ui-page .wenpai-app[data-wenpai-product="wpslug"] .wenpai-stack > .w
     border-color: var(--wenpai-line-card);
     border-radius: var(--wenpai-radius);
     background: var(--wenpai-card);
-}
-
-/* Help tab affiliated plugins spacing below Wenpai_Admin_UI::help_page(). */
-body.wenpai-ui-page .wenpai-app .wpslug-affiliated-wrap {
-    margin-top: var(--wenpai-space-5);
 }
 
 /* Keep kit button links inside rows and notices free of browser underlines. */

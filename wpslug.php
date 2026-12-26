@@ -120,8 +120,6 @@ class WPSlug
         }
         $this->core = new WPSlug_Core();
         $this->updater = new WPSlug_Updater( WPSLUG_PLUGIN_BASENAME, WPSLUG_VERSION );
-        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Cross-plugin WPMind ecosystem integration contract.
-        add_filter('wpmind_ecosystem_integrations', [$this, 'filterWpmindEcosystemIntegrations'], 10, 2);
     }
 
     /**

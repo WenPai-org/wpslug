@@ -147,7 +147,7 @@ WPSlug_Suite_Integration::init();
 // 1. L0: wenpai_plugin_display default and white-label masking.
 $display_default = WPSlug_Suite_Integration::display();
 $assert('文派素格' === $display_default['brand'] && 'WPSlug' === $display_default['plugin_name'], 'default display brand and plugin_name');
-$assert('https://wpcy.com/slug' === $display_default['docs_url'] && false === $display_default['whitelabel'], 'default display exposes wpcy.com/slug docs_url');
+$assert('https://wpcy.com/document' === $display_default['docs_url'] && false === $display_default['whitelabel'], 'default display exposes wpcy.com/document docs_url');
 
 add_filter('wenpai_plugin_display', static function ($defaults, $slug) {
     if ('wpslug' === $slug) {
@@ -249,7 +249,7 @@ $assert(strpos($s1_active, '已联动文派心思') !== false && strpos($s1_acti
 
 remove_all_filters('wpmind_is_available');
 
-// 6b. 3-state WPMind detection: installed+active but awaiting provider config -> 待配置 + 配置心思.
+// 6b. 3-state WPMind detection: installed+active but awaiting provider config -> 待配置 + 打开设置.
 $GLOBALS['wpslug_test_options']['active_plugins'] = ['wpmind/wpmind.php'];
 $assert(true === WPSlug_Suite_Integration::is_wpmind_installed_active() && false === WPSlug_Suite_Integration::is_wpmind_available(), 'is_wpmind_installed_active detects active wpmind plugin before provider is configured');
 ob_start();
@@ -284,8 +284,8 @@ $tpl = (string) file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/page.php'
     . (string) file_get_contents(WPSLUG_PLUGIN_DIR . 'templates/admin/help.php');
 $assert(strpos($tpl, '"row_icon_style" => "bare"') !== false, 'Shell::open sets row_icon_style => bare');
 $assert(strpos($tpl, 'Wenpai_Admin_UI::help_page(') !== false, 'Help tab uses D-54 Wenpai_Admin_UI::help_page()');
-$assert(strpos($tpl, 'Wenpai_Admin_UI::affiliated_plugins(') !== false && strpos($tpl, '["wp-china-yes", "wpmind"]') !== false, 'Help tab uses affiliated_plugins allowlist [wp-china-yes, wpmind]');
-$assert(strpos($tpl, '"show_all_drawer" => false') !== false && strpos($tpl, '"show_partners" => false') !== false, 'affiliated_plugins disables drawer and partners');
+$assert(strpos($tpl, 'Wenpai_Admin_UI::affiliated_plugins(') !== false && strpos($tpl, "array( 'wp-china-yes', 'wpmind', 'wpbridge' )") !== false, 'Help tab uses affiliated_plugins allowlist [wp-china-yes, wpmind, wpbridge]');
+$assert(strpos($tpl, "'show_all_drawer' => false") !== false && strpos($tpl, "'show_partners'   => false") !== false, 'affiliated_plugins disables drawer and partners');
 $assert(strpos($tpl, '"doc_label" => __("使用文档", "wpslug")') !== false && strpos($tpl, '"feedback" => [') === false, 'D-53 minimal footer uses version left and 使用文档 right only');
 
 remove_all_filters('wenpai_plugin_display');

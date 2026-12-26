@@ -27,22 +27,23 @@ trait WPSlug_Admin_Assets_Ajax_Trait
         if (!$options["enable_conversion"]) {
             return;
         }
+        $display = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::display()
+            : ["brand" => "文派素格", "whitelabel" => false];
+        $brand = "" !== (string) ($display["brand"] ?? "") ? (string) $display["brand"] : __("文派素格", "wpslug");
         $settings_url = class_exists("WPSlug_Suite_Integration", false)
             ? WPSlug_Suite_Integration::settings_url(["tab" => "settings"])
             : admin_url("options-general.php?page=wpslug&tab=settings");
         ?>
         <div class="notice notice-info">
             <p>
-                <strong><?php esc_html_e(
-                    "WP Slug Plugin Active",
-                    "wpslug"
-                ); ?></strong> -
+                <strong><?php echo esc_html($brand); ?></strong>：
                 <?php esc_html_e(
-                    "Your slugs are automatically converted based on your WP Slug settings.",
+                    "文章、分类与媒体别名将按当前设置自动转换。",
                     "wpslug"
                 ); ?>
                 <a href="<?php echo esc_url($settings_url); ?>" class="button button-small">
-                    <?php esc_html_e("Configure WP Slug", "wpslug"); ?>
+                    <?php esc_html_e("打开设置", "wpslug"); ?>
                 </a>
             </p>
         </div>
@@ -158,10 +159,11 @@ trait WPSlug_Admin_Assets_Ajax_Trait
             "nonce" => wp_create_nonce("wpslug_nonce"),
             "current_tab" => $saved_tab ?: "general",
             "strings" => [
-                "preview" => __("Preview", "wpslug"),
-                "converting" => __("Converting...", "wpslug"),
-                "no_text" => __("Please enter some text to preview.", "wpslug"),
-                "conversion_error" => __("Conversion failed. Please check your settings.", "wpslug"),
+                "preview" => __("实时预览", "wpslug"),
+                "converting" => __("转换中…", "wpslug"),
+                "no_text" => __("请输入要预览的标题。", "wpslug"),
+                "conversion_error" => __("转换失败，请检查相关设置。", "wpslug"),
+                "seo_word_warning" => __("词数过多可能不利于搜索收录。", "wpslug"),
             ],
         ]);
     }
@@ -227,6 +229,11 @@ trait WPSlug_Admin_Assets_Ajax_Trait
             true
         );
 
+        $display = class_exists("WPSlug_Suite_Integration", false)
+            ? WPSlug_Suite_Integration::display()
+            : ["brand" => "文派素格", "whitelabel" => false];
+        $wl = !empty($display["whitelabel"]);
+        $brand = "" !== (string) ($display["brand"] ?? "") ? (string) $display["brand"] : __("文派素格", "wpslug");
         $wpmind_ready = class_exists("WPSlug_Suite_Integration", false)
             ? WPSlug_Suite_Integration::is_wpmind_available()
             : (function_exists("wpmind_is_available") && wpmind_is_available());
@@ -238,7 +245,7 @@ trait WPSlug_Admin_Assets_Ajax_Trait
             "wpmindReady" => $wpmind_ready,
             "isBlock" => (bool) $block,
             "strings" => [
-                "panelTitle" => __("WPSlug", "wpslug"),
+                "panelTitle" => $brand,
                 "seoButton" => __("用 AI 生成", "wpslug"),
                 "pinyinButton" => __("用语义拼音", "wpslug"),
                 "applyButton" => __("应用到固定链接", "wpslug"),
@@ -247,10 +254,9 @@ trait WPSlug_Admin_Assets_Ajax_Trait
                 "previewLabel" => __("预览", "wpslug"),
                 "applied" => __("已写入固定链接，保存后生效。", "wpslug"),
                 "error" => __("生成失败，已可改用本地拼音或稍后重试。", "wpslug"),
-                "wpmindMissing" => __(
-                    "未启用 WPMind 时将回退本地拼音。",
-                    "wpslug"
-                ),
+                "wpmindMissing" => $wl
+                    ? __("未启用 AI 服务时将回退本地拼音。", "wpslug")
+                    : __("未启用文派心思时将回退本地拼音。", "wpslug"),
                 "hint" => __(
                     "先预览，确认后再写入。不会在自动保存时静默覆盖。",
                     "wpslug"

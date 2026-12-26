@@ -138,28 +138,6 @@ trait WPSlug_Settings_Schema_Trait
                 "depends_on" => ["field" => "translation_service", "value" => "baidu"],
                 "actions" => [$test_action("baidu", ["baidu_app_id", "baidu_secret_key"], __("Enter the App ID and Secret Key first.", "wpslug"))],
             ],
-            "wpcy_suite_sync" => [
-                "label" => __("套件白标与站点诊断联动", "wpslug"),
-                "desc" => __("继承文派叶子白标展示，并接入统一菜单与诊断。", "wpslug"),
-                "requires_plugin" => "wp-china-yes",
-                "requires_plugin_args" => [
-                    "feature_desc" => __("启用文派叶子后解锁全套白标与统一诊断。", "wpslug"),
-                    "active_desc" => __("已联动文派叶子，白标与诊断同步已就绪。", "wpslug"),
-                    "cta_label" => __("了解文派叶子", "wpslug"),
-                    "manage_label" => __("打开设置", "wpslug"),
-                ],
-            ],
-            "wpmind_semantic_route" => [
-                "label" => __("AI 语义拼音与多语言智能路由", "wpslug"),
-                "desc" => __("复用文派心思模型路由执行语义拼音与多语言翻译。", "wpslug"),
-                "requires_plugin" => "wpmind",
-                "requires_plugin_args" => [
-                    "feature_desc" => __("启用文派心思后解锁语义拼音与 AI 别名路由。", "wpslug"),
-                    "active_desc" => __("已联动文派心思统一模型路由。", "wpslug"),
-                    "cta_label" => __("了解文派心思", "wpslug"),
-                    "manage_label" => __("打开设置", "wpslug"),
-                ],
-            ],
             "enabled_post_types" => [
                 "type" => "multiselect",
                 "label" => __("Post Types", "wpslug"),
@@ -326,10 +304,10 @@ trait WPSlug_Settings_Schema_Trait
     public static function fieldTabs()
     {
         $map = [
-            "simple" => ["enable_conversion", "conversion_mode", "auto_convert", "convert_on_publish_only", "force_lowercase", "wpcy_suite_sync"],
+            "simple" => ["enable_conversion", "conversion_mode", "auto_convert", "convert_on_publish_only", "force_lowercase"],
             "pinyin" => ["pinyin_format", "pinyin_separator", "preserve_english", "preserve_numbers"],
             "translit" => ["transliteration_method"],
-            "translate" => ["wpmind_semantic_route", "translation_service", "translation_source_lang", "translation_target_lang", "google_api_key", "baidu_app_id", "baidu_secret_key"],
+            "translate" => ["translation_service", "translation_source_lang", "translation_target_lang", "google_api_key", "baidu_app_id", "baidu_secret_key"],
             "seo" => ["enable_seo_optimization", "smart_punctuation", "mixed_content_optimization", "remove_stop_words", "seo_max_words", "stop_words_list"],
             "media" => ["disable_file_convert", "media_conversion_mode", "media_file_prefix", "preserve_media_extension"],
             "types" => ["enabled_post_types", "post_type_modes", "enabled_taxonomies", "show_slug_column", "show_editor_panel"],
@@ -366,14 +344,13 @@ trait WPSlug_Settings_Schema_Trait
         if ($wpmind_ready) {
             return [
                 "level" => "ok",
-                "text" => __("Active", "wpslug"),
-                // Pill already says Active; keep one short line (matches overview card tone).
+                "text" => __("已联动", "wpslug"),
                 "desc" => [
-                    __("Top up and manage keys in WenPai XinSi. This page does not sell credits.", "wpslug"),
+                    __("在文派心思中统一管理模型密钥与通道。", "wpslug"),
                 ],
                 "link" => [
                     "url" => $wpmind_url,
-                    "label" => __("XinSi settings", "wpslug"),
+                    "label" => __("打开设置", "wpslug"),
                 ],
             ];
         }
@@ -387,7 +364,7 @@ trait WPSlug_Settings_Schema_Trait
                 ],
                 "link" => [
                     "url" => $wpmind_url,
-                    "label" => __("配置心思", "wpslug"),
+                    "label" => __("打开设置", "wpslug"),
                 ],
             ];
         }
@@ -397,16 +374,18 @@ trait WPSlug_Settings_Schema_Trait
 
         $status = [
             "level" => "warn",
-            "text" => __("Not active", "wpslug"),
+            "text" => __("未启用", "wpslug"),
             "desc" => [
-                __("WenPai XinSi is off. Local pinyin still works.", "wpslug"),
+                __("未启用文派心思时，本地拼音仍可正常使用。", "wpslug"),
             ],
         ];
         if (!$hide_links) {
+            $mind_url = class_exists("Wenpai_Admin_UI", false) && method_exists("Wenpai_Admin_UI", "outbound_url")
+                ? Wenpai_Admin_UI::outbound_url("https://wpcy.com/mind/", "wpslug", "wpmind_status")
+                : "https://wpcy.com/mind/";
             $status["link"] = [
-                "url" => "https://wpcy.com/mind/",
-                "label" => __("Learn more", "wpslug"),
-                // Off-site: new tab; the kit adds rel="noopener noreferrer" and a screen-reader note.
+                "url" => $mind_url,
+                "label" => __("了解详情", "wpslug"),
                 "target" => "_blank",
             ];
         }

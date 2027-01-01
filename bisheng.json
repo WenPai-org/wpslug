@@ -1,0 +1,13 @@
+{
+  "$schema": "https://bisheng.wenpai.org/schemas/plugin-v1.schema.json",
+  "schemaVersion": 1,
+  "plugin": {
+    "slug": "wpslug",
+    "name": "文派素格",
+    "version": "1.3.3",
+    "textDomain": "wpslug"
+  },
+  "surfaces": {
+    "mode": "backend_only"
+  }
+}

@@ -15,7 +15,7 @@
   "requires_php": "7.4",
   "urls": {
     "home": "https://wpcy.com/slug",
-    "docs": "https://docs.cocobook.com/books/wpslug",
+    "docs": "https://wpcy.com/document",
     "support": "https://meta.cyberforums.com/new-topic?category_id=2&tags=wpslug"
   },
   "affiliated_plugins": [

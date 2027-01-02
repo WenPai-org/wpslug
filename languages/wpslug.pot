@@ -488,7 +488,7 @@ msgid "需要多站点网络超级管理员权限才可修改全网配置。"
 msgstr ""
 
 #: includes/class-wpslug-multisite-store.php:411
-msgid "多站点存储引擎未就绪，请检查文派核心库是否完整。"
+msgid "多站点配置模块未就绪，请检查文派核心库是否完整。"
 msgstr ""
 
 #. translators: %s: Plugin brand name.
@@ -514,7 +514,7 @@ msgid "默认转换模式"
 msgstr ""
 
 #: includes/class-wpslug-multisite-ui.php:108
-msgid "全网默认使用的转换引擎（本地拼音、语义拼音、翻译或音译）。"
+msgid "全网默认使用的转换方式（本地拼音、语义拼音、翻译或音译）。"
 msgstr ""
 
 #: includes/class-wpslug-multisite-ui.php:111

@@ -408,7 +408,7 @@ if ( ! class_exists( 'WPSlug_Multisite_Store', false ) ) {
 			if ( null === $store ) {
 				return new \WP_Error(
 					'wpslug_store_unavailable',
-					__( '多站点存储引擎未就绪，请检查文派核心库是否完整。', 'wpslug' ),
+					__( '多站点配置模块未就绪，请检查文派核心库是否完整。', 'wpslug' ),
 					array( 'status' => 500 )
 				);
 			}

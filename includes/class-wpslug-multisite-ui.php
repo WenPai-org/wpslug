@@ -107,7 +107,7 @@ if ( ! class_exists( 'WPSlug_Multisite_UI', false ) ) {
 				),
 				'conversion_mode'         => array(
 					'label' => __( '默认转换模式', 'wpslug' ),
-					'desc'  => __( '全网默认使用的转换引擎（本地拼音、语义拼音、翻译或音译）。', 'wpslug' ),
+					'desc'  => __( '全网默认使用的转换方式（本地拼音、语义拼音、翻译或音译）。', 'wpslug' ),
 				),
 				'pinyin_format'           => array(
 					'label' => __( '拼音格式', 'wpslug' ),

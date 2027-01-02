@@ -5,6 +5,7 @@ if (!defined('ABSPATH')) {
 }
 
 class WPSlug_Converter {
+    private static $is_converting_semantic = false;
     private $pinyin;
     private $transliterator;
     private $translator;
@@ -89,7 +90,12 @@ class WPSlug_Converter {
      */
     private function convertSemanticPinyin($text, $options) {
         $debug_mode = isset($options['debug_mode']) && $options['debug_mode'];
-        
+
+        if (self::$is_converting_semantic) {
+            return $this->convertPinyin($text, $options);
+        }
+        self::$is_converting_semantic = true;
+
         try {
             // 1. 检查是否是中文
             if ($this->detectLanguage($text) !== 'zh') {
@@ -148,6 +154,8 @@ class WPSlug_Converter {
                 $this->settings->logError('Semantic pinyin error: ' . $e->getMessage());
             }
             return $this->convertPinyin($text, $options);
+        } finally {
+            self::$is_converting_semantic = false;
         }
     }
 

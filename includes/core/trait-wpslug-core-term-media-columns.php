@@ -22,7 +22,13 @@ trait WPSlug_Core_Term_Media_Columns_Trait {
                 $slug = $this->optimizer->optimize($slug, $options);
 
                 if (!empty($slug)) {
-                    $data['slug'] = $slug;
+                    $term_args = is_array($args) ? $args : array();
+                    if (!isset($term_args['taxonomy'])) {
+                        $term_args['taxonomy'] = $taxonomy;
+                    }
+                    $data['slug'] = function_exists('wp_unique_term_slug')
+                        ? wp_unique_term_slug($slug, (object) $term_args)
+                        : $slug;
                 }
             }
 
@@ -55,7 +61,13 @@ trait WPSlug_Core_Term_Media_Columns_Trait {
                 $slug = $this->optimizer->optimize($slug, $options);
 
                 if (!empty($slug)) {
-                    $data['slug'] = wp_unique_term_slug($slug, (object) $args);
+                    $term_args = is_array($args) ? $args : array();
+                    if (!isset($term_args['taxonomy'])) {
+                        $term_args['taxonomy'] = $taxonomy;
+                    }
+                    $data['slug'] = function_exists('wp_unique_term_slug')
+                        ? wp_unique_term_slug($slug, (object) $term_args)
+                        : $slug;
                 }
             }
 

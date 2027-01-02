@@ -2,6 +2,9 @@
   "name": "wenpai/wpslug",
   "description": "Development quality tools for WPSlug.",
   "type": "wordpress-plugin",
+  "require": {
+    "php": ">=7.4"
+  },
   "require-dev": {
     "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
     "phpstan/phpstan": "^2.1",
@@ -15,6 +18,9 @@
   "config": {
     "allow-plugins": {
       "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "platform": {
+      "php": "7.4.0"
     },
     "sort-packages": true
   },

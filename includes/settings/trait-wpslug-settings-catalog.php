@@ -325,20 +325,69 @@ trait WPSlug_Settings_Catalog_Trait
             'acf-post-type',
             'acf-taxonomy',
             'acf-ui-options-page',
+            'revision',
+            'nav_menu_item',
+            'custom_css',
+            'customize_changeset',
+            'oembed_cache',
+            'user_request',
+            'wp_block',
+            'wp_template',
+            'wp_template_part',
+            'wp_global_styles',
+            'wp_navigation',
+            'wp_font_family',
+            'wp_font_face',
+            'attachment',
+            'shop_order',
+            'shop_order_refund',
+            'shop_coupon',
+            'product_variation',
+            'shop_order_placehold',
         );
         if (in_array($post_type, $excluded, true)) {
             return false;
         }
         $enabled_post_types = $this->getOption("enabled_post_types", []);
-        return empty($enabled_post_types) ||
-            in_array($post_type, $enabled_post_types);
+        if (empty($enabled_post_types)) {
+            if (function_exists('get_post_type_object')) {
+                $obj = get_post_type_object($post_type);
+                if (is_object($obj) && empty($obj->public)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return in_array($post_type, $enabled_post_types, true);
     }
 
     public function isTaxonomyEnabled($taxonomy)
     {
+        $excluded = array(
+            'nav_menu',
+            'link_category',
+            'post_format',
+            'wp_theme',
+            'wp_template_part_area',
+            'wp_pattern_category',
+            'product_type',
+            'product_visibility',
+            'product_shipping_class',
+        );
+        if (in_array($taxonomy, $excluded, true)) {
+            return false;
+        }
         $enabled_taxonomies = $this->getOption("enabled_taxonomies", []);
-        return empty($enabled_taxonomies) ||
-            in_array($taxonomy, $enabled_taxonomies);
+        if (empty($enabled_taxonomies)) {
+            if (function_exists('get_taxonomy')) {
+                $tax_obj = get_taxonomy($taxonomy);
+                if (is_object($tax_obj) && empty($tax_obj->public)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return in_array($taxonomy, $enabled_taxonomies, true);
     }
 
     public function exportOptions()

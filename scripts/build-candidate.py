@@ -27,7 +27,7 @@ RUNTIME_ROOTS = (
     "lib/wenpai-admin-ui/",
     "templates/",
 )
-RUNTIME_FILES = {"readme.txt", "wpslug.php", "uninstall.php", "LICENSE"}
+RUNTIME_FILES = {"readme.txt", "wpslug.php", "uninstall.php", "LICENSE", "bisheng.json"}
 SKIP_FILES = {
     "lib/wenpai-admin-ui/phpcs.xml.dist",
     "lib/wenpai-admin-ui/VENDOR_MANIFEST.sha256",
@@ -57,6 +57,7 @@ REQUIRED_RUNTIME_PATHS = (
     "uninstall.php",
     "readme.txt",
     "LICENSE",
+    "bisheng.json",
     "templates/admin/page.php",
     "includes/class-wenpai-updater.php",
     "includes/class-wpslug-eco-services.php",

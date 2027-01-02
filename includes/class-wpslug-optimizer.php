@@ -27,14 +27,14 @@ class WPSlug_Optimizer {
             $text = $this->applySEOOptimizations($text, $options);
         }
 
-        if ($max_length > 0 && strlen($text) > $max_length) {
+        if ($max_length > 0 && $this->utf8Length($text) > $max_length) {
             $text = $this->truncateSlug($text, $max_length);
         }
 
         $text = $this->finalCleanup($text);
 
         if ($force_lowercase) {
-            $text = strtolower($text);
+            $text = function_exists('mb_strtolower') ? mb_strtolower($text, 'UTF-8') : strtolower($text);
         }
 
         return $text;
@@ -144,31 +144,68 @@ class WPSlug_Optimizer {
     }
 
     private function finalCleanup($slug) {
-        $slug = preg_replace('/[^a-zA-Z0-9\-_\p{Han}]/u', '', $slug);
-        $slug = preg_replace('/\-+/', '-', $slug);
-        $slug = preg_replace('/_+/', '_', $slug);
+        $slug = (string) $slug;
+        if (function_exists('wp_check_invalid_utf8')) {
+            $slug = wp_check_invalid_utf8($slug, true);
+        } elseif (1 !== preg_match('//u', $slug) && function_exists('mb_convert_encoding')) {
+            $slug = mb_convert_encoding($slug, 'UTF-8', 'UTF-8');
+        }
+        $cleaned = preg_replace('/[^a-zA-Z0-9\-_\p{Han}]/u', '', $slug);
+        if ($cleaned !== null) {
+            $slug = $cleaned;
+        }
+        $cleaned = preg_replace('/\-+/', '-', $slug);
+        if ($cleaned !== null) {
+            $slug = $cleaned;
+        }
+        $cleaned = preg_replace('/_+/', '_', $slug);
+        if ($cleaned !== null) {
+            $slug = $cleaned;
+        }
         $slug = trim($slug, '-_');
-        
+
         return $slug;
     }
 
     public function truncateSlug($slug, $max_length) {
-        if (strlen($slug) <= $max_length) {
+        $slug = (string) $slug;
+        $max_length = (int) $max_length;
+        if ($max_length <= 0 || $this->utf8Length($slug) <= $max_length) {
             return $slug;
         }
 
         $parts = explode('-', $slug);
         $result = '';
-        
+
         foreach ($parts as $part) {
-            if (strlen($result . '-' . $part) <= $max_length) {
-                $result .= ($result ? '-' : '') . $part;
+            $candidate = ($result === '') ? $part : ($result . '-' . $part);
+            if ($this->utf8Length($candidate) <= $max_length) {
+                $result = $candidate;
             } else {
                 break;
             }
         }
-        
-        return $result ?: substr($slug, 0, $max_length);
+
+        return $result !== '' ? $result : $this->utf8Substr($slug, 0, $max_length);
+    }
+
+    private function utf8Length($text) {
+        if (function_exists('mb_strlen')) {
+            return mb_strlen((string) $text, 'UTF-8');
+        }
+        $chars = preg_split('//u', (string) $text, -1, PREG_SPLIT_NO_EMPTY);
+        return is_array($chars) ? count($chars) : strlen((string) $text);
+    }
+
+    private function utf8Substr($text, $start, $length) {
+        if (function_exists('mb_substr')) {
+            return mb_substr((string) $text, (int) $start, (int) $length, 'UTF-8');
+        }
+        $chars = preg_split('//u', (string) $text, -1, PREG_SPLIT_NO_EMPTY);
+        if (is_array($chars)) {
+            return implode('', array_slice($chars, (int) $start, (int) $length));
+        }
+        return substr((string) $text, (int) $start, (int) $length);
     }
 
     public function generateUniqueSlug($slug, $post_id = 0, $post_type = 'post') {

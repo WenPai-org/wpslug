@@ -40,10 +40,12 @@ trait WPSlug_Core_Post_Hooks_Trait {
     }
 
     public function processPostData($data, $postarr, $unsanitized_postarr = array(), $update = null) {
-        if (empty($data['post_title'])) {
+        static $is_processing_post = false;
+        if ($is_processing_post || empty($data['post_title'])) {
             return $data;
         }
 
+        $is_processing_post = true;
         $original_postarr = func_num_args() >= 3 ? $unsanitized_postarr : $postarr;
         $is_update = func_num_args() >= 4 ? (bool) $update : !empty($postarr['ID']);
 
@@ -152,6 +154,8 @@ trait WPSlug_Core_Post_Hooks_Trait {
         } catch (Exception $e) {
             $this->settings->logError('processPostData error: ' . $e->getMessage());
             return $data;
+        } finally {
+            $is_processing_post = false;
         }
     }
 

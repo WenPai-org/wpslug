@@ -44,5 +44,8 @@ parameters:
             identifier: function.alreadyNarrowedType
             path: wpslug.php
         -
+            identifier: if.alwaysFalse
+            path: wpslug.php
+        -
             identifier: arrayValues.list
             path: wpslug.php

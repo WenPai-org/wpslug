@@ -152,6 +152,7 @@ jobs:
           unzip -q "${OUT_ZIP}" -d "${STAGE_DIR}"
           test -f "${STAGE_DIR}/${PLUGIN_SLUG}/wpslug.php"
           test -f "${STAGE_DIR}/${PLUGIN_SLUG}/uninstall.php"
+          test -f "${STAGE_DIR}/${PLUGIN_SLUG}/bisheng.json"
           if command -v wp >/dev/null 2>&1 && wp plugin is-installed plugin-check 2>/dev/null; then
             bash scripts/plugin-check.sh --zip="${OUT_ZIP}"
           else

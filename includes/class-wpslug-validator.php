@@ -45,6 +45,22 @@ class WPSlug_Validator {
         
         return $string_value;
     }
+
+    public static function validateMediaFilePrefix($value, $max_length = 50) {
+        if (!is_scalar($value)) {
+            return '';
+        }
+
+        $string_value = sanitize_text_field((string) $value);
+        $clean = preg_replace('/[^A-Za-z0-9_-]/', '', $string_value);
+        $clean = is_string($clean) ? $clean : '';
+
+        if (strlen($clean) > $max_length) {
+            return substr($clean, 0, $max_length);
+        }
+
+        return $clean;
+    }
     
     public static function validateTextarea($value) {
         return sanitize_textarea_field($value);

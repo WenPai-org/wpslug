@@ -305,7 +305,7 @@ trait WPSlug_Settings_Validation_Trait
                     break;
 
                 case "media_file_prefix":
-                    $validated[$key] = WPSlug_Validator::validateString(
+                    $validated[$key] = WPSlug_Validator::validateMediaFilePrefix(
                         $value,
                         50
                     );

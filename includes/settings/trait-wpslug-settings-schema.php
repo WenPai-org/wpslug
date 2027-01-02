@@ -34,7 +34,7 @@ trait WPSlug_Settings_Schema_Trait
             "post_type_modes" => function ($v) use ($V) { return $V::validatePostTypeModes($v); },
             "enabled_taxonomies" => function ($v) use ($V) { return $V::validateTaxonomies($v); },
             "stop_words_list" => function ($v) use ($V) { return $V::validateTextarea($v); },
-            "media_file_prefix" => function ($v) use ($V) { return $V::validateString($v, 50); },
+            "media_file_prefix" => function ($v) use ($V) { return $V::validateMediaFilePrefix($v, 50); },
             "google_api_key" => function ($v) use ($V) { return $V::validateApiKey($v); },
             "baidu_app_id" => function ($v) use ($V) { return $V::validateApiKey($v); },
             "baidu_secret_key" => function ($v) use ($V) { return $V::validateApiKey($v); },

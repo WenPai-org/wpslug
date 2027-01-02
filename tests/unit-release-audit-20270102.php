@@ -37,6 +37,10 @@ function add_action($tag, $cb, $prio = 10, $args = 1) { unset($tag, $cb, $prio, 
 function __($text, $domain = 'default') { unset($domain); return (string) $text; }
 function is_wp_error($thing) { return false; }
 function wp_strip_all_tags($text) { return strip_tags((string) $text); }
+function sanitize_text_field($str) { return trim(wp_strip_all_tags((string) $str)); }
+function sanitize_textarea_field($str) { return trim(wp_strip_all_tags((string) $str)); }
+function get_post_types($args = array(), $output = 'names') { unset($args, $output); return array('post' => 'post', 'page' => 'page', 'product' => 'product'); }
+function get_taxonomies($args = array(), $output = 'names') { unset($args, $output); return array('category' => 'category', 'post_tag' => 'post_tag', 'product_cat' => 'product_cat'); }
 function wp_check_invalid_utf8($string, $strip = false) {
     unset($strip);
     if (1 === preg_match('//u', (string) $string)) {
@@ -84,6 +88,7 @@ function wpmind_pinyin($text, $args = array()) {
     return 'semantic-ok';
 }
 
+require_once WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-validator.php';
 require_once WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-settings.php';
 require_once WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-pinyin.php';
 require_once WPSLUG_PLUGIN_DIR . 'includes/class-wpslug-transliterator.php';
@@ -182,6 +187,32 @@ $assert(is_array($nested_post_result) && '' === $nested_post_result['post_name']
 $composer = json_decode((string) file_get_contents(WPSLUG_PLUGIN_DIR . 'composer.json'), true);
 $assert(isset($composer['require']['php']) && '>=7.4' === $composer['require']['php'], 'P1-5a composer.json defines require.php >=7.4');
 $assert(isset($composer['config']['platform']['php']) && '7.4.0' === $composer['config']['platform']['php'], 'P1-5b composer.json pins config.platform.php to 7.4.0');
+
+// 6. Strict media_file_prefix sanitization on save and defensively in processFileName().
+$saved_evil = $settings->validateOptionsLegacy(array('media_file_prefix' => '../../evil-'));
+$assert('evil-' === $saved_evil['media_file_prefix'], 'P1-6a validateOptionsLegacy strips traversal chars (../../evil- -> evil-)');
+
+$saved_ok = $settings->validateOptionsLegacy(array('media_file_prefix' => 'img_'));
+$assert('img_' === $saved_ok['media_file_prefix'], 'P1-6b validateOptionsLegacy preserves safe prefix (img_ -> img_)');
+
+$saved_long = $settings->validateOptionsLegacy(array('media_file_prefix' => '../' . str_repeat('a', 65)));
+$assert(str_repeat('a', 50) === $saved_long['media_file_prefix'] && 50 === strlen($saved_long['media_file_prefix']), 'P1-6c validateOptionsLegacy caps sanitized media_file_prefix to 50 chars');
+
+// Legacy DB value containing traversal chars must still be stripped defensively before prepending.
+$GLOBALS['wpslug_audit_options']['wpslug_options'] = array(
+    'enable_conversion'     => true,
+    'disable_file_convert'  => false,
+    'media_conversion_mode' => 'normal',
+    'media_file_prefix'     => '../../evil-',
+);
+$sanitized_file = $core->processFileName('photo.jpg');
+$assert('evil-photo.jpg' === $sanitized_file && false === strpos($sanitized_file, '/') && false === strpos($sanitized_file, '..'), 'P1-6d processFileName defensively strips ../../ from legacy DB media_file_prefix');
+
+$GLOBALS['wpslug_audit_options']['wpslug_options']['media_file_prefix'] = 'img_';
+$assert('img_photo.jpg' === $core->processFileName('photo.jpg'), 'P1-6e processFileName preserves safe media_file_prefix img_');
+
+$GLOBALS['wpslug_audit_options']['wpslug_options']['media_file_prefix'] = '../../\\..';
+$assert('photo.jpg' === $core->processFileName('photo.jpg'), 'P1-6f processFileName drops prefix containing only traversal/disallowed chars');
 
 echo "\nWPSlug release audit unit tests: {$passed} passed, {$failed} failed.\n";
 exit($failed > 0 ? 1 : 0);

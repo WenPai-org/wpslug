@@ -119,7 +119,10 @@ trait WPSlug_Core_Term_Media_Columns_Trait {
                     break;
             }
 
-            if (!empty($media_prefix)) {
+            $media_prefix = is_scalar($media_prefix)
+                ? substr((string) preg_replace('/[^A-Za-z0-9_-]/', '', (string) $media_prefix), 0, 50)
+                : '';
+            if ('' !== $media_prefix) {
                 $converted_name = $media_prefix . $converted_name;
             }
 

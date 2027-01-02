@@ -210,6 +210,10 @@ $kept_seo = $admin030->validateOptions(['enable_seo_optimization' => '0', 'smart
 check($kept_seo['enable_seo_optimization'] === false && $kept_seo['smart_punctuation'] === true, 'a disabled SEO field keeps its saved value (the switch hidden 0 does not turn it off)');
 $kept_media = $admin030->validateOptions(['disable_file_convert' => '1', 'media_file_prefix' => '']);
 check($kept_media['disable_file_convert'] === true && $kept_media['media_file_prefix'] === 'img-', 'a disabled media field keeps its saved value');
+$strict_evil = $admin030->validateOptions(['disable_file_convert' => '0', 'media_file_prefix' => '../../evil-']);
+check($strict_evil['media_file_prefix'] === 'evil-', 'kit schema save strictly sanitizes media_file_prefix (../../evil- -> evil-)');
+$strict_img = $admin030->validateOptions(['disable_file_convert' => '0', 'media_file_prefix' => 'img_']);
+check($strict_img['media_file_prefix'] === 'img_', 'kit schema save preserves safe media_file_prefix (img_ -> img_)');
 $GLOBALS['wpslug_options']['enable_seo_optimization'] = true;
 // Read-only WPMind status field.
 check($fields['wpmind_status']['type'] === 'status', 'WPMind block is the kit status field');
